@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Ôn tập - Lịch sử Đảng & Phân tích và yêu cầu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#f5f7ff; --card:#fff; --text:#17233f; --muted:#66738f;
+  --primary:#5b4bff; --primary2:#7b6cff; --line:#e3e8f5;
+  --green:#16a34a; --red:#ef4444; --yellow:#f59e0b; --blue:#2563eb;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:"Be Vietnam Pro",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--text); background:
+  radial-gradient(circle at 10% 10%,rgba(111,94,255,.10),transparent 28%),
+  radial-gradient(circle at 90% 20%,rgba(56,189,248,.10),transparent 30%),
+  var(--bg); min-height:100vh;
+}
+button{font-family:inherit}
+.topbar{
+  height:72px;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;padding:0 34px;
+  position:sticky;top:0;z-index:10;
+}
+.logo{font-size:21px;font-weight:800;color:#182542}
+.top-actions{display:flex;gap:10px;align-items:center}
+.icon-btn,.ghost-btn{
+  border:1px solid var(--line);background:#fff;color:#34415f;
+  border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer;
+}
+.icon-btn:hover,.ghost-btn:hover{background:#f7f8fd}
+.container{width:min(1180px,calc(100% - 36px));margin:0 auto}
+.home{padding:42px 0 70px}
+.hero{text-align:center;padding:22px 0 34px}
+.badge{display:inline-flex;padding:8px 14px;border-radius:999px;background:#eeecff;color:#5145d9;font-size:13px;font-weight:800;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,58px);margin:17px 0 10px;letter-spacing:-1.8px;line-height:1.08}
+.hero p{color:var(--muted);font-size:16px;max-width:760px;margin:0 auto;line-height:1.7}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:24px;
+  box-shadow:0 18px 55px rgba(37,53,94,.08);
+}
+.course-card{padding:30px;margin:0 auto 22px}
+.eyebrow{color:#5648eb;font-size:13px;font-weight:800;letter-spacing:.5px}
+.course-card h2{font-size:28px;margin:12px 0 8px}
+.course-card .count{color:var(--muted);margin-bottom:24px}
+.lesson-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.course-switch{display:flex;gap:10px;margin:0 auto 16px;width:min(720px,100%);justify-content:center}
+.course-tab{border:1px solid var(--line);background:#fff;color:#44516d;border-radius:999px;padding:11px 20px;font:inherit;font-weight:800;cursor:pointer}
+.course-tab.active{background:#eeecff;border-color:#8f86ff;color:#5145df;box-shadow:0 8px 20px rgba(91,75,255,.10)}
+.tf-input-list{display:grid;gap:14px;margin-top:6px}
+.tf-input-row{border:1px solid #e3e8f2;background:#fbfcff;border-radius:16px;padding:16px 18px}
+.tf-input-row:focus-within{border-color:#a89fff;box-shadow:0 0 0 4px rgba(91,75,255,.08)}
+.tf-input-number{font-weight:900;color:#5b4bff;margin-bottom:8px}
+.tf-input-text{font-size:15px;line-height:1.65;color:#263452}
+.tf-answer-input{margin-top:11px;width:100%;max-width:360px;border:1.5px solid #d8deeb;border-radius:11px;padding:11px 13px;font:inherit;font-weight:700;color:#1d2a47;outline:none}
+.tf-answer-input:focus{border-color:#5b4bff;box-shadow:0 0 0 3px rgba(91,75,255,.10)}
+.tf-answer-input::placeholder{color:#9aa4ba;font-weight:500}
+@media(max-width:650px){.course-switch{flex-wrap:wrap}}
+
+.lesson{
+  border:1px solid var(--line);border-radius:18px;background:#fff;padding:20px;
+  text-align:left;cursor:pointer;transition:.2s;min-height:150px;
+}
+.lesson:hover:not(.disabled){transform:translateY(-2px);border-color:#bdb6ff;box-shadow:0 10px 25px rgba(91,75,255,.10)}
+.lesson.active{border:2px solid var(--primary);background:linear-gradient(180deg,#faf9ff,#fff)}
+.lesson.all-lessons{border:2px solid #8c80ff;background:linear-gradient(120deg,#f0eeff,#f8fbff);grid-column:1/-1;min-height:112px}
+.lesson.all-lessons .lesson-number{color:#5145df}
+.lesson.disabled{opacity:.58;cursor:not-allowed}
+.lesson-number{font-weight:800;color:#5b4bff;font-size:14px}
+.lesson h3{margin:10px 0 7px;font-size:18px}
+.lesson p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.start-row{display:flex;gap:12px;margin-top:24px}
+.setup-overlay{position:fixed;inset:0;background:rgba(20,29,55,.46);display:none;align-items:center;justify-content:center;padding:20px;z-index:100;backdrop-filter:blur(5px)}
+.setup-modal{width:min(720px,100%);background:#fff;border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 90px rgba(20,30,70,.22);padding:30px}
+.setup-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:24px}.setup-head h2{margin:0;font-size:27px}.setup-head p{margin:7px 0 0;color:var(--muted);font-size:14px}.close-btn{border:1px solid var(--line);background:#fff;border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:18px}
+.setting-group{margin:20px 0}.setting-group label.title{display:block;font-size:14px;font-weight:800;margin-bottom:11px}.mode-grid,.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.setting-option{border:1px solid var(--line);background:#fafbfe;border-radius:12px;padding:11px 10px;cursor:pointer;font-weight:700;color:#35425f}.setting-option.active{border:2px solid var(--primary);background:#f0eeff;color:#4e43d9}.time-grid{grid-template-columns:repeat(5,1fr)}.time-option{padding:10px 7px;text-align:center}.custom-time{display:flex;gap:8px;margin-top:9px}.custom-time input{width:150px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font:inherit}.switch-row{display:flex;justify-content:space-between;gap:18px;align-items:center;border:1px solid var(--line);background:#fafbfe;border-radius:14px;padding:14px 16px;margin-top:9px}.switch-row span{font-weight:700;font-size:14px}.switch{width:48px;height:27px;border-radius:99px;background:#cdd3e0;position:relative;cursor:pointer;transition:.2s}.switch:after{content:;position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;top:3px;left:3px;box-shadow:0 2px 5px rgba(0,0,0,.15);transition:.2s}.switch.on{background:#5b4bff}.switch.on:after{left:24px}.setup-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:25px}.quiz-home-btn{border:1px solid var(--line);background:#fff;color:#34415f;border-radius:11px;padding:9px 13px;font-weight:800;cursor:pointer;margin-left:auto}.quiz-home-btn:hover{background:#f7f8fd}
+@media(max-width:650px){.mode-grid{grid-template-columns:1fr 1fr}.time-grid{grid-template-columns:repeat(3,1fr)}.setup-modal{padding:22px}}
+.primary{
+  border:0;background:linear-gradient(135deg,#5848f5,#7163ff);color:#fff;
+  border-radius:13px;padding:13px 22px;font-weight:800;cursor:pointer;
+  box-shadow:0 10px 25px rgba(91,75,255,.25)
+}
+.primary:hover{transform:translateY(-1px)}
+.secondary{
+  border:1px solid var(--line);background:#fff;color:#263452;border-radius:13px;
+  padding:13px 22px;font-weight:800;cursor:pointer
+}
+.features{padding:26px 30px;margin-top:20px}
+.features h3{margin:0 0 18px}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 35px}
+.feature{display:flex;gap:10px;color:#52617e;font-size:14px}
+.feature b{color:#20a35a}
+
+.quiz-shell{display:none;min-height:100vh}
+.quizbar{
+  background:#fff;border-bottom:1px solid var(--line);padding:15px 24px;
+  position:sticky;top:0;z-index:9
+}
+.quizbar-inner{width:min(1200px,100%);margin:auto}
+.quiz-info{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:700}
+.quiz-info .score{color:#5145df}.quiz-info .streak{color:#ef8d00}.quiz-info .mode{color:#e33d48}
+.progress{height:8px;background:#e9edf7;border-radius:999px;overflow:hidden;margin-top:12px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#12a6e8,#5b4bff);width:0;transition:.3s}
+.quiz-main{width:min(1040px,calc(100% - 30px));margin:26px auto 80px}
+.question-card{background:#fff;border:1px solid var(--line);border-radius:25px;padding:38px 44px;box-shadow:0 18px 55px rgba(37,53,94,.08)}
+.q-type{display:inline-flex;padding:8px 12px;border-radius:999px;background:#eeecff;color:#5145df;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.question{font-size:clamp(24px,3.2vw,36px);line-height:1.35;letter-spacing:-.5px;font-weight:800;margin:18px 0 26px}
+.helper{color:var(--muted);font-size:14px;margin:-12px 0 18px}
+.options{display:grid;gap:13px}
+.option{
+  width:100%;text-align:left;border:2px solid #e3e8f2;background:#fafbfe;
+  color:#1d2a47;border-radius:16px;padding:17px 20px;font-size:16px;
+  line-height:1.55;font-weight:600;cursor:pointer;transition:.18s;
+}
+.option:hover{border-color:#aaa3ff;background:#f8f7ff;transform:translateY(-1px)}
+.option.selected{border-color:#5b4bff;background:#f0eeff}
+.option.correct{border-color:#22a559;background:#eaf9f0;color:#116c37}
+.option.wrong{border-color:#ef4444;background:#fff0f0;color:#a51f1f}
+.option.locked{cursor:default}
+.letter{
+  display:inline-flex;width:32px;height:32px;border-radius:10px;background:#e9ecf6;
+  align-items:center;justify-content:center;margin-right:10px;font-weight:800;color:#42506e
+}
+.option.correct .letter{background:#c9efd7;color:#116c37}
+.option.wrong .letter{background:#ffd0d0;color:#a51f1f}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+.action-left{display:flex;gap:10px;align-items:center}
+.timer{
+  display:flex;align-items:center;gap:7px;background:#fff7e7;border:1px solid #ffe1a7;
+  color:#a76500;border-radius:999px;padding:9px 13px;font-weight:800;font-size:13px
+}
+.timer.danger{background:#fff0f0;border-color:#ffc5c5;color:#b42323}
+.check-btn{border:0;background:#5b4bff;color:#fff;border-radius:12px;padding:12px 24px;font-weight:800;cursor:pointer}
+.check-btn:disabled{opacity:.45;cursor:not-allowed}
+.feedback{text-align:center;font-weight:800;margin-top:16px;min-height:25px}
+.feedback.ok{color:#159447}.feedback.bad{color:#df3535}
+.streak-pop{position:fixed;right:25px;top:100px;background:#fff;border:1px solid #ffe0a1;color:#9b5e00;border-radius:15px;padding:12px 16px;font-weight:900;box-shadow:0 12px 30px rgba(0,0,0,.1);display:none;z-index:20}
+.drag-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dropzone{border:2px dashed #b9c1d6;border-radius:16px;padding:17px;background:#fafbfe;min-height:105px}
+.dropzone h4{margin:0 0 9px;color:#4e5d7b;font-size:14px}
+.drop-target{min-height:55px;border-radius:12px;background:#fff;border:1px solid #e2e7f1;padding:12px;color:#8a94aa;display:flex;align-items:center}
+.drop-target.drag-over{border-color:#5b4bff;background:#f3f1ff}
+.drop-target.filled{color:#1e2b48;border-color:#a89fff;background:#f5f3ff;font-weight:600}
+.column-target{min-height:145px;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.column-target .placed-answer{width:100%;box-sizing:border-box}
+.placed-answer{cursor:grab}
+.placed-answer:active{cursor:grabbing}
+.drop-placeholder{color:#8a94aa}
+.placed-answer{display:block;width:100%}
+.drag-bank{margin-top:18px;padding:16px;border:1px solid #dfe4f1;border-radius:16px;background:#f8f9fd}
+.drag-bank-title{font-size:14px;font-weight:800;color:#35425f;margin-bottom:10px}
+.drag-items{display:grid;gap:10px}
+.drag-item{padding:14px;border:1px solid #dce2ee;background:#fff;border-radius:13px;cursor:grab;font-weight:600;box-shadow:0 5px 15px rgba(30,45,80,.05)}
+.drag-item:hover{border-color:#a89fff;box-shadow:0 8px 20px rgba(91,75,255,.10)}
+.drag-item.dragging{opacity:.45}
+.wordbank{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.word{border:1px solid #cdd4e5;background:#fff;border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer}
+.tf-list{display:grid;gap:14px;margin-top:18px}
+.tf-row{
+  display:grid;
+  grid-template-columns:46px minmax(0,1fr) auto;
+  align-items:center;
+  gap:14px;
+  padding:18px 20px;
+  border:1px solid #e4e8f3;
+  border-radius:18px;
+  background:linear-gradient(180deg,#ffffff 0%,#fafbff 100%);
+  box-shadow:0 7px 22px rgba(39,48,90,.06);
+  transition:.18s ease;
+}
+.tf-row:hover{
+  border-color:#c9c3ff;
+  box-shadow:0 10px 28px rgba(91,75,255,.10);
+  transform:translateY(-1px);
+}
+.tf-row.answered{
+  border-color:#bdb6ff;
+  background:#fbfaff;
+}
+.tf-index{
+  width:36px;height:36px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:#eeecff;color:#5547e8;
+  font-weight:900;font-size:14px;
+}
+.tf-text{
+  font-size:16px;
+  line-height:1.55;
+  font-weight:600;
+  color:#182642;
+}
+.tf-actions{
+  display:flex;
+  gap:8px;
+  flex-shrink:0;
+}
+.tf-btn{
+  min-width:76px;
+  border:1px solid #d7dceb;
+  background:#fff;
+  color:#33415f;
+  border-radius:11px;
+  padding:9px 14px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.15s ease;
+}
+.tf-btn:hover{
+  border-color:#a9a0ff;
+  color:#5144df;
+  background:#f8f7ff;
+}
+.tf-btn.selected{
+  border-color:#5b4bff;
+  background:#5b4bff;
+  color:#fff;
+  box-shadow:0 5px 14px rgba(91,75,255,.22);
+}
+.tf-btn[data-val="Đúng"].selected{
+  border-color:#1d9b5b;
+  background:#1d9b5b;
+  box-shadow:0 5px 14px rgba(29,155,91,.20);
+}
+.tf-btn[data-val="Sai"].selected{
+  border-color:#d94a4a;
+  background:#d94a4a;
+  box-shadow:0 5px 14px rgba(217,74,74,.18);
+}
+@media(max-width:700px){
+  .tf-row{grid-template-columns:40px 1fr;gap:11px;padding:15px}
+  .tf-actions{grid-column:2}
+  .tf-btn{flex:1}
+}
+.word:hover{border-color:#5b4bff}
+.fillbox{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}
+.blank{min-width:190px;border:2px dashed #aaa3ff;background:#f8f7ff;border-radius:13px;padding:13px 16px;font-weight:800;color:#5b4bff}
+.result{display:none;padding:45px 0 80px}
+.result-card{width:min(800px,calc(100% - 30px));margin:auto;text-align:center;padding:42px}
+.result-card h1{font-size:40px;margin:10px 0}
+.result-score{font-size:72px;font-weight:900;color:#5b4bff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.stat{background:#f7f8fc;border:1px solid var(--line);border-radius:15px;padding:18px}
+.stat b{display:block;font-size:25px}.stat span{color:var(--muted);font-size:13px}
+.review{display:none;margin-top:20px;text-align:left}
+.review-item{padding:17px;border:1px solid var(--line);border-radius:15px;margin:10px 0;background:#fff}
+.review-item .q{font-weight:800;line-height:1.5}.review-item .a{margin-top:7px;font-size:14px}.right{color:#168b45}.wrongt{color:#c92e2e}
+@media(max-width:800px){
+  .topbar{padding:0 16px}.container{width:min(100% - 20px,1180px)}
+  .lesson-grid{grid-template-columns:1fr 1fr}.question-card{padding:25px 20px}
+  .question{font-size:25px}.drag-grid,.feature-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .lesson-grid{grid-template-columns:1fr}.hero h1{font-size:34px}
+  .course-card{padding:20px}.quiz-main{width:calc(100% - 16px)}
+  .quiz-info{gap:10px;font-size:12px}.question-card{padding:20px 15px}
+  .option{padding:14px 13px;font-size:15px}.stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">Quiz Ôn tập</div>
+  <div class="top-actions">
+    <button class="ghost-btn" onclick="showIntro()">Giới thiệu</button>
+    <button class="icon-btn" onclick="toggleSound()" id="soundBtn">🔊 Âm thanh</button>
+  </div>
+</header>
+
+<section id="home" class="home">
+  <div class="container">
+    <div class="hero">
+      <span class="badge">STUDY QUIZ</span>
+      <h1>Ôn tập Lịch sử Đảng</h1>
+      <p>Bộ câu hỏi đúng theo tài liệu đã cung cấp. Có trắc nghiệm, nhiều đáp án, kéo thả, điền từ, tính điểm, chuỗi liên tiếp, thời gian và hiệu ứng âm thanh.</p>
+    </div>
+
+    <div class="course-switch">
+      <button class="course-tab active" id="courseHistoryTab" onclick="selectCourse('history')">Lịch sử Đảng</button>
+      <button class="course-tab" id="coursePtycTab" onclick="selectCourse('ptyc')">Phân tích và yêu cầu</button>
+    </div>
+
+    <div class="card course-card">
+      <div class="eyebrow">CHỌN BÀI</div>
+      <h2 id="courseTitle">Lịch sử Đảng Cộng sản Việt Nam</h2>
+      <div class="count" id="courseCount">Đã mở Bài 1, Bài 2, Bài 3, Bài 4 và Bài 5 · 199 câu hỏi</div>
+
+      <div class="lesson-grid" id="lessonGrid"></div>
+
+      <div class="start-row">
+        <button class="primary" onclick="openSetup()">Bắt đầu làm bài</button>
+        <button class="secondary" onclick="openSetup('exam')">Thi thử</button>
+      </div>
+    </div>
+
+    <div class="card features">
+      <h3>Chức năng</h3>
+      <div class="feature-grid">
+        <div class="feature"><b>✓</b> Tự động chuyển câu khi trả lời</div>
+        <div class="feature"><b>✓</b> Chuỗi 🔥 khi đúng liên tiếp</div>
+        <div class="feature"><b>✓</b> Thời gian cho từng câu</div>
+        <div class="feature"><b>✓</b> Âm thanh đúng / sai / hết giờ</div>
+        <div class="feature"><b>✓</b> Hỗ trợ 1 đáp án và nhiều đáp án</div>
+        <div class="feature"><b>✓</b> Bài 5 có 33 câu, gồm trắc nghiệm, nhiều đáp án và kéo thả</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="setup-overlay" id="setupOverlay" onclick="if(event.target===this)closeSetup()">
+  <div class="setup-modal">
+    <div class="setup-head">
+      <div><h2 id="setupTitle">Thiết lập Bài 1</h2><p>Chọn cách làm bài trước khi bắt đầu.</p></div>
+      <button class="close-btn" onclick="closeSetup()">×</button>
+    </div>
+
+    <div class="setting-group">
+      <label class="title">Chế độ</label>
+      <div class="mode-grid">
+        <button class="setting-option active" id="modePractice" onclick="chooseMode('practice')">Luyện tập</button>
+        <button class="setting-option" id="modeExam" onclick="chooseMode('exam')">Thi thử</button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <label class="title">Thời gian cho mỗi câu</label>
+      <div class="time-grid" id="timeGrid"></div>
+      <div class="custom-time"><input id="customTime" type="number" min="5" max="600" placeholder="Tự nhập (giây)"><button class="secondary" onclick="chooseTime(Number(document.getElementById('customTime').value))">Áp dụng</button></div>
+    </div>
+
+    <div class="setting-group">
+      <label class="title">Trộn câu hỏi và đáp án</label>
+      <div class="switch-row"><span>Đảo thứ tự câu hỏi</span><div class="switch" id="shuffleQuestions" onclick="toggleSetting('shuffleQuestions')"></div></div>
+      <div class="switch-row"><span>Đảo thứ tự đáp án</span><div class="switch on" id="shuffleAnswers" onclick="toggleSetting('shuffleAnswers')"></div></div>
+    </div>
+
+    <div class="setup-actions">
+      <button class="secondary" onclick="closeSetup()">Hủy</button>
+      <button class="primary" onclick="startConfiguredQuiz()">Bắt đầu làm bài</button>
+    </div>
+  </div>
+</div>
+
+<section id="quizShell" class="quiz-shell">
+  <div class="quizbar">
+    <div class="quizbar-inner">
+      <div class="quiz-info">
+        <span id="qCounter">Câu 1/42</span>
+        <span class="score">Điểm: <span id="score">0</span></span>
+        <span class="streak">🔥 Chuỗi: <span id="streak">0</span></span>
+        <span class="mode" id="modeLabel">Luyện tập</span>
+        <button class="quiz-home-btn" onclick="goHomeFromQuiz()">Trang chủ</button>
+      </div>
+      <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <main class="quiz-main">
+    <div class="question-card" id="questionCard"></div>
+    <div class="streak-pop" id="streakPop"></div>
+  </main>
+</section>
+
+<section id="result" class="result">
+  <div class="card result-card">
+    <div class="eyebrow">KẾT QUẢ</div>
+    <h1 id="resultTitle">Hoàn thành bài 1</h1>
+    <div class="result-score" id="finalScore">0</div>
+    <p id="resultText"></p>
+    <div class="stats">
+      <div class="stat"><b id="correctCount">0</b><span>Câu đúng</span></div>
+      <div class="stat"><b id="wrongCount">0</b><span>Câu sai</span></div>
+      <div class="stat"><b id="bestStreak">0</b><span>Chuỗi cao nhất</span></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="primary" onclick="location.reload()">↻ Làm lại</button>
+      <button class="secondary" onclick="showReview()">Xem đáp án</button>
+      <button class="secondary" onclick="goHome()">← Về chọn bài</button>
+    </div>
+    <div class="review" id="review"></div>
+  </div>
+</section>
+
+<script>
+const QUESTIONS = [{"id": 1, "question": "Nhiệm vụ của môn học Lịch sử Đảng Cộng sản Việt Nam là gì?", "options": [{"key": "A", "text": "Trình bày có hệ thống đường lối, Cương lĩnh của Đảng. Tái hiện, tổng kết tiến trình lịch sử lãnh đạo, đấu tranh của Đảng.", "correct": true}, {"key": "B", "text": "Trình bày có hệ thống đường lối, Cương lĩnh của Đảng, phân tích các vấn đề chính trị - xã hội.", "correct": false}, {"key": "C", "text": "Tổng kết lịch sử của Đảng, lãnh đạo cách mạng.", "correct": false}, {"key": "D", "text": "Tái hiện tiến trình lịch sử lãnh đạo, đấu tranh của Đảng, phân tích các vấn đề chính trị.", "correct": false}], "type": "single"}, {"id": 2, "question": "Các phương pháp cơ bản trong nghiên cứu môn Lịch sử Đảng Cộng sản Việt Nam là gì?", "options": [{"key": "A", "text": "Phương pháp lịch sử, phương pháp logic, phương pháp tổng kết thực tiễn lịch sử, phương pháp so sánh, phương pháp làm việc nhóm.", "correct": true}, {"key": "B", "text": "Phương pháp nêu vấn đề, phương pháp thống kê.", "correct": false}, {"key": "C", "text": "Phương pháp liệt kê, phương pháp nêu vấn đề.", "correct": false}, {"key": "D", "text": "Phương pháp thống kê, phương pháp thuyết trình, phương pháp tổng kết thực tiễn lịch sử, phương pháp so sánh.", "correct": false}], "type": "single"}, {"id": 3, "question": "Chức năng của môn học Lịch sử Đảng Cộng sản Việt Nam là:", "options": [{"key": "A", "text": "Chức năng tổng kết, chức năng giáo dục.", "correct": false}, {"key": "B", "text": "Chức năng định hướng, chức năng biện luận, chức năng dự báo và phê phán.", "correct": false}, {"key": "C", "text": "Chức năng biện luận, chức năng dự báo và phê phán.", "correct": false}, {"key": "D", "text": "Chức năng nhận thức, chức năng giáo dục, chức năng dự báo và phê phán.", "correct": true}], "type": "single"}, {"id": 4, "question": "Ba thời kỳ nổi bật của lịch sử Đảng Cộng sản Việt Nam là những thời kỳ nào?", "options": [{"key": "A", "text": "1930–1945; 1945–1975 và 1975 đến nay.", "correct": true}, {"key": "B", "text": "1930–1945; 1945–1954 và 1954–1975.", "correct": false}, {"key": "C", "text": "1930–1945; 1975–1986 và 1986 đến nay.", "correct": false}, {"key": "D", "text": "1930–1945; 1945–1954 và 1975 đến nay.", "correct": false}], "type": "single"}, {"id": 5, "question": "Phương pháp cơ bản để nghiên cứu môn học Lịch sử Đảng Cộng sản Việt Nam là gì?", "options": [{"key": "A", "text": "Phương pháp so sánh, tổng hợp.", "correct": false}, {"key": "B", "text": "Phương pháp tổng kết thực tiễn, phương pháp thống kê.", "correct": false}, {"key": "C", "text": "Phương pháp lịch sử, phương pháp phân tích.", "correct": false}, {"key": "D", "text": "Phương pháp lịch sử, phương pháp logic.", "correct": true}], "type": "single"}, {"id": 6, "question": "Ngày lễ kỷ niệm thành lập Đảng Cộng sản Việt Nam là ngày nào?", "options": [{"key": "A", "text": "Ngày 24/2.", "correct": false}, {"key": "B", "text": "Ngày 6/1.", "correct": false}, {"key": "C", "text": "Ngày 6/2.", "correct": false}, {"key": "D", "text": "Ngày 3/2.", "correct": true}], "type": "single"}, {"id": 7, "question": "Cương lĩnh chính trị đầu tiên của Đảng do Nguyễn Ái Quốc soạn thảo xác định phương hướng chiến lược của cách mạng Việt Nam là gì?", "options": [{"key": "A", "text": "Cách mạng tư sản dân quyền và thổ địa cách mạng để đi tới xã hội cộng sản.", "correct": true}, {"key": "B", "text": "Cách mạng ruộng đất và cách mạng tư sản.", "correct": false}, {"key": "C", "text": "Cách mạng tư sản và cách mạng dân chủ tư sản.", "correct": false}, {"key": "D", "text": "Cách mạng vô sản, cách mạng xã hội chủ nghĩa bỏ qua tư bản chủ nghĩa.", "correct": false}], "type": "single"}, {"id": 8, "question": "Phan Bội Châu là đại diện cho xu hướng nào trong phong trào đấu tranh theo khuynh hướng dân chủ tư sản ở Việt Nam đầu thế kỷ XX?", "options": [{"key": "A", "text": "Xu hướng bạo động.", "correct": true}, {"key": "B", "text": "Xu hướng đấu tranh bằng phương pháp hòa bình.", "correct": false}, {"key": "C", "text": "Xu hướng cải cách.", "correct": false}, {"key": "D", "text": "Xu hướng quốc gia cải lương.", "correct": false}], "type": "single"}, {"id": 9, "question": "Cơ quan ngôn luận của Hội Việt Nam Cách mạng Thanh niên là:", "options": [{"key": "A", "text": "Báo Đời sống công nhân.", "correct": false}, {"key": "B", "text": "Báo Nhân đạo.", "correct": false}, {"key": "C", "text": "Báo Thanh niên.", "correct": true}, {"key": "D", "text": "Báo Lao động.", "correct": false}], "type": "single"}, {"id": 10, "question": "Tổng Bí thư đầu tiên của Đảng Cộng sản Đông Dương là ai?", "options": [{"key": "A", "text": "Lê Hồng Phong.", "correct": false}, {"key": "B", "text": "Hồ Chí Minh.", "correct": false}, {"key": "C", "text": "Trần Phú.", "correct": true}, {"key": "D", "text": "Hà Huy Tập.", "correct": false}], "type": "single"}, {"id": 11, "question": "Phong trào công nhân Việt Nam phát triển từ tự phát lên tự giác vào thời gian nào?", "options": [{"key": "A", "text": "Năm 1930 (Đảng Cộng sản Việt Nam ra đời).", "correct": true}, {"key": "B", "text": "Năm 1925 (cuộc bãi công Ba Son).", "correct": false}, {"key": "C", "text": "Năm 1920 (tổ chức công hội ở Sài Gòn được thành lập).", "correct": false}, {"key": "D", "text": "Năm 1929 (sự ra đời ba tổ chức cộng sản).", "correct": false}], "type": "single"}, {"id": 12, "question": "Trong giai đoạn hiện nay, vai trò của Đảng Cộng sản Việt Nam được xác định là:", "options": [{"key": "A", "text": "Động lực cách mạng.", "correct": false}, {"key": "B", "text": "Vai trò định hướng cho cách mạng Việt Nam.", "correct": false}, {"key": "C", "text": "Vai trò nòng cốt.", "correct": false}, {"key": "D", "text": "Lãnh đạo cách mạng.", "correct": true}], "type": "single"}, {"id": 13, "question": "Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam đã kết hợp đúng vấn đề:", "options": [{"key": "A", "text": "Kinh tế và chính trị.", "correct": false}, {"key": "B", "text": "Phong kiến và tư sản.", "correct": false}, {"key": "C", "text": "Dân tộc và giai cấp.", "correct": true}, {"key": "D", "text": "Dân tộc và quân chủ.", "correct": false}], "type": "single"}, {"id": 14, "question": "Nguyên nhân trực tiếp đặt ra yêu cầu thành lập chi bộ cộng sản đầu tiên của Việt Nam?", "options": [{"key": "A", "text": "Do Bắc Kỳ là trung tâm cuộc khai thác thuộc địa lần thứ hai.", "correct": false}, {"key": "B", "text": "Do sự phát triển của phong trào cách mạng, tình thế cấp bách của công nhân cao.", "correct": true}, {"key": "C", "text": "Do chủ nghĩa Mác – Lênin được truyền bá vào Việt Nam.", "correct": false}, {"key": "D", "text": "Do Bắc Kỳ tập trung nhiều trung tâm công nghiệp.", "correct": false}], "type": "single"}, {"id": 15, "question": "Nội dung nào sau đây phản ánh không đúng ý nghĩa thành lập Đảng Cộng sản Việt Nam?", "options": [{"key": "A", "text": "Là sự chuẩn bị tất yếu đầu tiên có tính chất quyết định cho những bước phát triển nhảy vọt mới trong lịch sử dân tộc Việt Nam.", "correct": false}, {"key": "B", "text": "Là bước ngoặt vĩ đại trong lịch sử cách mạng Việt Nam, chấm dứt thời kỳ khủng hoảng, bế tắc về đường lối và giai cấp lãnh đạo cách mạng.", "correct": false}, {"key": "C", "text": "Là một xu thế khách quan của cuộc vận động giải phóng dân tộc theo con đường cách mạng tư sản.", "correct": true}, {"key": "D", "text": "Là sản phẩm của sự kết hợp giữa chủ nghĩa Mác – Lênin với phong trào công nhân và phong trào yêu nước ở Việt Nam trong thời đại mới.", "correct": false}], "type": "single"}, {"id": 16, "question": "Chọn đáp án đúng và đầy đủ nhất cho câu hỏi: Đảng lãnh đạo cách mạng giải phóng dân tộc, xây dựng và phát triển đất nước bằng gì?", "options": [{"key": "A", "text": "Chính sách cụ thể đặt ra trong từng thời kỳ lịch sử", "correct": false}, {"key": "B", "text": "Cương lĩnh chính trị đầu tiên của Đảng", "correct": false}, {"key": "C", "text": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội", "correct": false}, {"key": "D", "text": "Cương lĩnh, đường lối, chủ trương, chính sách lớn của Đảng", "correct": true}], "type": "single"}, {"id": 17, "question": "“Làm rõ vai trò, sức chiến đấu của hệ thống tổ chức đảng từ Trung ương đến cơ sở trong lãnh đạo, tổ chức thực tiễn” là:", "options": [{"key": "A", "text": "Một nhiệm vụ của khoa học Lịch sử Đảng Cộng sản Việt Nam", "correct": true}, {"key": "B", "text": "Một vai trò của khoa học Lịch sử Đảng Cộng sản Việt Nam", "correct": false}, {"key": "C", "text": "Một chức năng của khoa học Lịch sử Đảng Cộng sản Việt Nam", "correct": false}, {"key": "D", "text": "Một đối tượng của khoa học Lịch sử Đảng Cộng sản Việt Nam", "correct": false}], "type": "single"}, {"id": 18, "question": "Năm 1929 ở Việt Nam đã xuất hiện các tổ chức cộng sản nào?", "options": [{"key": "A", "text": "Tân Việt, An Nam Cộng sản Đảng", "correct": false}, {"key": "B", "text": "Tổ chức Việt Minh, Đông Dương Cộng sản liên đoàn", "correct": false}, {"key": "C", "text": "An Nam Cộng sản Đảng, Đông Dương Cộng sản Đảng và Đông Dương Cộng sản liên đoàn", "correct": true}, {"key": "D", "text": "Việt Nam cách mạng thanh niên, Việt Nam độc lập đồng minh", "correct": false}], "type": "single"}, {"id": 19, "question": "Nguyễn Ái Quốc lựa chọn con đường giải phóng dân tộc theo khuynh hướng chính trị nào?", "options": [{"key": "A", "text": "Khuynh hướng dân chủ tư sản", "correct": false}, {"key": "B", "text": "Khuynh hướng tư sản", "correct": false}, {"key": "C", "text": "Khuynh hướng vô sản", "correct": true}, {"key": "D", "text": "Khuynh hướng phong kiến", "correct": false}], "type": "single"}, {"id": 20, "question": "Đâu không phải là luận điểm chứng minh việc thành lập Đảng Cộng sản Việt Nam là một bước ngoặt vĩ đại của lịch sử Việt Nam?", "options": [{"key": "A", "text": "Chấm dứt cuộc khủng hoảng về đường lối cách mạng", "correct": false}, {"key": "B", "text": "Đánh dấu phong trào công nhân hoàn toàn trở thành một phong trào tự giác", "correct": false}, {"key": "C", "text": "Là sự chuẩn bị tất yếu đầu tiên có tính quyết định cho những bước phát triển tiếp theo", "correct": false}, {"key": "D", "text": "Đánh dấu khối liên minh công - nông đã được hình thành trong thực tế", "correct": true}], "type": "single"}, {"id": 21, "question": "Quy luật ra đời và phát triển của Đảng Cộng sản Việt Nam là:", "options": [{"key": "A", "text": "Phong trào yêu nước kết hợp với tư tưởng Hồ Chí Minh", "correct": false}, {"key": "B", "text": "Chủ nghĩa Mác - Lênin và phong trào yêu nước", "correct": false}, {"key": "C", "text": "Chủ nghĩa Mác - Lênin kết hợp với phong trào công nhân và phong trào yêu nước", "correct": true}, {"key": "D", "text": "Chủ nghĩa Mác - Lênin và phong trào công nhân", "correct": false}], "type": "single"}, {"id": 22, "question": "Hội nghị thành lập Đảng năm 1930 do ai chủ trì?", "options": [{"key": "A", "text": "Trịnh Đình Cửu", "correct": false}, {"key": "B", "text": "Nguyễn Ái Quốc", "correct": true}, {"key": "C", "text": "Nguyễn Đức Cảnh", "correct": false}, {"key": "D", "text": "Trần Phú", "correct": false}], "type": "single"}, {"id": 23, "question": "Tháng 6/1925, từ lực lượng nòng cốt là nhóm Cộng sản Đoàn, Nguyễn Ái Quốc đã thành lập tổ chức nào?", "options": [{"key": "A", "text": "Tâm tâm xã", "correct": false}, {"key": "B", "text": "Việt Nam Quốc dân Đảng", "correct": false}, {"key": "C", "text": "Tân Việt cách mạng Đảng", "correct": false}, {"key": "D", "text": "Hội Việt Nam cách mạng Thanh niên", "correct": true}], "type": "single"}, {"id": 24, "question": "Hội Việt Nam Cách mạng Thanh niên phát động phong trào “vô sản hoá” vào thời gian nào?", "options": [{"key": "A", "text": "Cuối năm 1926", "correct": false}, {"key": "B", "text": "Cuối năm 1929", "correct": false}, {"key": "C", "text": "Cuối năm 1927", "correct": false}, {"key": "D", "text": "Cuối năm 1928", "correct": true}], "type": "single"}, {"id": 25, "question": "Tổ chức tiền thân của Đảng Cộng sản Việt Nam do đồng chí Nguyễn Ái Quốc sáng lập là:", "options": [{"key": "A", "text": "Đông Dương Cộng sản Liên đoàn", "correct": false}, {"key": "B", "text": "Hội Việt Nam Cách mạng Thanh niên", "correct": true}, {"key": "C", "text": "An Nam Cộng sản Đảng", "correct": false}, {"key": "D", "text": "Đông Dương Cộng sản Đảng", "correct": false}], "type": "single"}, {"id": 26, "question": "Sự kiện quan trọng mở ra thời kì mới của phong trào cách mạng Đông Dương đầu thế kỉ XX là:", "options": [{"key": "A", "text": "Đảng Cộng sản Việt Nam ra đời", "correct": true}, {"key": "B", "text": "Liên minh công-nông hình thành", "correct": false}, {"key": "C", "text": "Chủ nghĩa Tôn Trung Sơn được truyền bá", "correct": false}, {"key": "D", "text": "Sự ra đời của Tân Việt cách mạng Đảng", "correct": false}], "type": "single"}, {"id": 27, "question": "Nhân tố hàng đầu mang tính quyết định cho những thắng lợi về sau của cách mạng Việt Nam là:", "options": [{"key": "A", "text": "Sự giúp đỡ của các lực lượng dân chủ thế giới", "correct": false}, {"key": "B", "text": "Tinh thần đại đoàn kết của các tầng lớp nhân dân", "correct": false}, {"key": "C", "text": "Sự phát triển mạnh mẽ của đất nước về kinh tế, chính trị", "correct": false}, {"key": "D", "text": "Sự lãnh đạo đúng đắn của Đảng Cộng sản Việt Nam", "correct": true}], "type": "single"}, {"id": 28, "question": "Đối tượng nghiên cứu của môn học Lịch sử Đảng Cộng sản Việt Nam là:", "options": [{"key": "A", "text": "Sự ra đời, phát triển và hoạt động lãnh đạo của Đảng qua các thời kỳ lịch sử", "correct": true}, {"key": "B", "text": "Sự phát triển của các hình thái kinh tế xã hội", "correct": false}, {"key": "C", "text": "Tư tưởng Hồ Chí Minh", "correct": false}, {"key": "D", "text": "Chủ nghĩa Mác- Lênin", "correct": false}], "type": "single"}, {"id": 29, "question": "Mâu thuẫn cơ bản và chủ yếu ở Việt Nam đầu thế kỷ XX là:", "options": [{"key": "A", "text": "Mâu thuẫn giữa công nhân và nông dân với đế quốc và phong kiến", "correct": false}, {"key": "B", "text": "Mâu thuẫn giữa dân tộc Việt Nam với đế quốc xâm lược và tay sai của chúng", "correct": true}, {"key": "C", "text": "Mâu thuẫn giữa giai cấp nông dân với giai cấp địa chủ phong kiến", "correct": false}, {"key": "D", "text": "Mâu thuẫn giữa giai cấp công nhân với giai cấp tư sản", "correct": false}], "type": "single"}, {"id": 30, "question": "Đảng Cộng sản Việt Nam ra đời là kết quả của: (chọn đáp án đúng và đầy đủ nhất)", "options": [{"key": "A", "text": "Các phong trào yêu nước của dân tộc phát triển mạnh mẽ", "correct": false}, {"key": "B", "text": "Cuộc đấu tranh dân tộc và giai cấp quyết liệt của nhân dân Việt Nam", "correct": true}, {"key": "C", "text": "Sự phát triển mạnh của phong trào yêu nước theo khuynh hướng vô sản", "correct": false}, {"key": "D", "text": "Cuộc đấu tranh mạnh mẽ của giai cấp công nhân Việt Nam", "correct": false}], "type": "single"}, {"id": 31, "question": "Trong Hội nghị thành lập Đảng tháng 2/1930, Nguyễn Ái Quốc nêu ra những điểm cần thảo luận, thống nhất là (chọn 3 đáp án đúng):", "options": [{"key": "A", "text": "Thảo Chính cương và Điều lệ sơ lược của Đảng", "correct": true}, {"key": "B", "text": "Định tên Đảng là Đảng Cộng sản Việt Nam", "correct": true}, {"key": "C", "text": "Định tên Đảng là Đảng Cộng sản Đông Dương", "correct": false}, {"key": "D", "text": "Định kế hoạch thực hiện việc thống nhất trong nước", "correct": true}], "type": "single"}, {"id": 32, "question": "Kéo thả đáp án vào các ô tương ứng để làm rõ nội dung của Cương lĩnh chính trị tháng 2/1930:", "options": [], "type": "drag", "pairs": [["Lãnh đạo cách mạng", "“Đảng là đội tiên phong của giai cấp vô sản, phải thu phục cho được đại bộ phận của giai cấp mình.”"], ["Nhiệm vụ chủ yếu trước mắt của cách mạng", "“Đánh đổ đế quốc chủ nghĩa Pháp và bọn phong kiến, làm cho nước Nam được hoàn toàn độc lập.”"], ["Đường lối chiến lược", "“Chủ trương làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản.”"], ["Lực lượng cách mạng", "“Phải thu phục cho được đại bộ phận giai cấp mình, phải thu phục cho được đại bộ phận dân cày.”"]]}, {"id": 33, "question": "Hội nghị thành lập Đảng tháng 2/1930 đã thông qua các văn kiện quan trọng do lãnh tụ Nguyễn Ái Quốc soạn thảo là: (chọn 3 đáp án đúng)", "options": [{"key": "A", "text": "Bản án chế độ thực dân Pháp", "correct": false}, {"key": "B", "text": "Chánh cương vắn tắt của Đảng, Sách lược vắn tắt của Đảng", "correct": true}, {"key": "C", "text": "Chương trình tóm tắt của Đảng", "correct": true}, {"key": "D", "text": "Điều lệ tóm tắt của Đảng Cộng sản Việt Nam", "correct": true}], "type": "single"}, {"id": 34, "question": "Ý nghĩa sự ra đời của Đảng Cộng sản Việt Nam là: (chọn 2 đáp án đúng)", "options": [{"key": "A", "text": "Cách mạng Việt Nam trở thành một bộ phận khăng khít của cách mạng vô sản thế giới", "correct": true}, {"key": "B", "text": "Đánh dấu sự trưởng thành của giai cấp công nhân sang giai đoạn tự phát", "correct": false}, {"key": "C", "text": "Dân tộc sự ra đời của nước Việt Nam dân chủ Cộng hòa", "correct": false}, {"key": "D", "text": "Chấm dứt sự khủng hoảng về đường lối cứu nước", "correct": true}], "type": "single"}, {"id": 35, "question": "Sự ra đời của Đảng Cộng sản Việt Nam mang ý nghĩa: (chọn 3 đáp án đúng)", "options": [{"key": "A", "text": "Sự đoàn kết, nhất trí của những chiến sĩ cách mạng tiên phong vì lợi ích của giai cấp và dân tộc", "correct": true}, {"key": "B", "text": "Thể hiện vai trò lãnh đạo của Quốc tế cộng sản", "correct": false}, {"key": "C", "text": "Thể hiện sự chuẩn bị tích cực, sáng tạo, bền bỉ của lãnh tụ Nguyễn Ái Quốc", "correct": true}, {"key": "D", "text": "Là kết quả của sự vận động, phát triển và thống nhất của phong trào cách mạng trong cả nước", "correct": true}], "type": "single"}, {"id": 36, "question": "Vì sao nói sự ra đời của Đảng Cộng sản Việt Nam là bước ngoặt lịch sử của cách mạng Việt Nam? (chọn 2 đáp án đúng)", "options": [{"key": "A", "text": "Xóa bỏ mâu thuẫn giai cấp trong xã hội Việt Nam", "correct": false}, {"key": "B", "text": "Đưa Việt Nam trở thành một cường quốc trên trường quốc tế", "correct": false}, {"key": "C", "text": "Vì đây là nhân tố hàng đầu quyết định đưa cách mạng Việt Nam đi từ thắng lợi này đến thắng lợi khác", "correct": true}, {"key": "D", "text": "Là yếu tố quyết định sự phát triển của dân tộc và chấm dứt khủng hoảng về đường lối lãnh đạo", "correct": true}], "type": "single"}, {"id": 37, "question": "Điểm sáng tạo của Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam do Nguyễn Ái Quốc soạn thảo là gì? (chọn 2 đáp án đúng)", "options": [{"key": "A", "text": "Đánh giá đúng khả năng cách mạng của tiểu tư sản, tư sản dân tộc, trung tiểu địa chủ", "correct": true}, {"key": "B", "text": "Xác định đúng đắn mối quan hệ giữa cách mạng Việt Nam với cách mạng thế giới, đặc biệt là cách mạng vô sản ở Pháp", "correct": true}, {"key": "C", "text": "Xác định lực lượng lãnh đạo là công nhân, nông dân", "correct": false}, {"key": "D", "text": "Nhấn mạnh thực hiện nhiệm vụ “thổ địa cách mạng”", "correct": false}], "type": "single"}, {"id": 38, "question": "Nội dung nào phản ánh không đúng về đóng góp của Nguyễn Ái Quốc trong Hội nghị hợp nhất các tổ chức cộng sản ở Việt Nam đầu 1930? (chọn 2 đáp án)", "options": [{"key": "A", "text": "Soạn thảo Luận cương chính trị tháng 10/1930", "correct": true}, {"key": "B", "text": "Soạn thảo Cương lĩnh Chính trị đầu tiên của Đảng", "correct": false}, {"key": "C", "text": "Tuyên truyền chủ nghĩa Mác Lê-nin cho những người cộng sản Việt Nam", "correct": true}, {"key": "D", "text": "Là người tổ chức hội nghị thành lập Đảng", "correct": false}], "type": "single"}, {"id": 39, "question": "Nội dung nào sau đây KHÔNG phải là mục tiêu đấu tranh của Cương lĩnh chính trị tháng 2/1930? (chọn 2 đáp án đúng)", "options": [{"key": "A", "text": "Lập ra chính phủ dân chủ cộng hòa, tư sản dân quyền", "correct": true}, {"key": "B", "text": "Lật đổ đế quốc Pháp, giành độc lập dân tộc", "correct": false}, {"key": "C", "text": "Đánh đổ địa chủ, phong kiến, giành quyền lợi cho nông dân", "correct": false}, {"key": "D", "text": "Xây dựng nước Việt Nam dân chủ cộng hòa", "correct": true}], "type": "single"}, {"id": 40, "question": "Nguyễn Ái Quốc đã chỉ rõ tinh thần đoàn kết quốc tế được xác định trong Cương lĩnh tháng 2/1930 là (chọn 2 đáp án đúng)", "options": [{"key": "A", "text": "Cách mạng Việt Nam có mối liên hệ mật thiết với giai cấp vô sản các nước, trừ giai cấp vô sản Pháp", "correct": false}, {"key": "B", "text": "Tranh thủ sự đoàn kết, ủng hộ của các dân tộc bị áp bức và giai cấp vô sản thế giới, nhất là giai cấp vô sản Pháp", "correct": true}, {"key": "C", "text": "Cách mạng Việt Nam chỉ có mối liên hệ với các nước xã hội chủ nghĩa", "correct": false}, {"key": "D", "text": "Cách mạng Việt Nam liên lạc mật thiết và là một bộ phận của cách mạng vô sản thế giới", "correct": true}], "type": "single"}, {"id": 41, "question": "Điền từ còn thiếu vào chỗ trống: “Nhiệm vụ chủ yếu, trước mắt của cách mạng Việt Nam được xác định trong cương lĩnh chính trị tháng 2/1930 là: “Đánh đổ ... và bọn phong kiến, làm cho nước Nam được hoàn toàn độc lập””", "options": [{"key": "A", "text": "đế quốc Mỹ", "correct": false}, {"key": "B", "text": "chủ nghĩa tư bản", "correct": false}, {"key": "C", "text": "thực dân Pháp", "correct": false}, {"key": "D", "text": "chủ nghĩa đế quốc", "correct": false}], "type": "fill", "answerText": "đế quốc chủ nghĩa Pháp"}, {"id": 42, "question": "Điền từ còn thiếu vào chỗ trống để hoàn thiện nhận định sau: “Đảng là đội tiên phong của _ giai cấp phải thu phục cho được đại bộ phận giai cấp mình, phải làm cho giai cấp mình lãnh đạo được dân chúng”.", "options": [{"key": "A", "text": "nông dân", "correct": false}, {"key": "B", "text": "tư sản", "correct": false}, {"key": "C", "text": "công nhân", "correct": false}, {"key": "D", "text": "trí thức", "correct": false}], "type": "fill", "answerText": "Vô sản"}];
+
+
+const QUESTIONS_B2 = [{"id": 1, "question": "Chọn khẳng định đúng:", "options": [{"key": "A", "text": "Luận cương chính trị của Đảng Cộng sản Đông Dương, Án Nghị quyết của Trung ương toàn thể Đại hội, Điều lệ Đảng (tháng 10/1930) hợp thành Lời kêu gọi của Đảng", "correct": false}, {"key": "B", "text": "Luận cương chính trị của Đảng Cộng sản Đông Dương, Án Nghị quyết của Trung ương toàn thể Đại hội, Điều lệ Đảng (tháng 10/1930) hợp thành Chỉ thị của Đảng", "correct": false}, {"key": "C", "text": "Luận cương chính trị của Đảng Cộng sản Đông Dương, Án nghị quyết của Trung ương toàn thể Đại hội, Điều lệ Đảng (tháng 10/1930) hợp thành Cương lĩnh của Đảng", "correct": true}, {"key": "D", "text": "Luận cương chính trị của Đảng Cộng sản Đông Dương, Án Nghị quyết của Trung ương toàn thể Đại hội, Điều lệ Đảng (tháng 10/1930) hợp thành Nghị quyết của Đảng", "correct": false}], "type": "single"}, {"id": 2, "question": "Luận cương chính trị của Đảng Cộng sản Đông Dương khẳng định: nhiệm vụ cốt yếu của cách mạng tư sản dân quyền là gì?", "options": [{"key": "A", "text": "Đánh đổ đế quốc Pháp, giành độc lập dân tộc; Đánh đổ giai cấp địa chủ phong kiến, đem lại ruộng đất cho nông dân và phát triển chế độ dân chủ nhân dân, gây cơ sở cho chủ nghĩa xã hội", "correct": false}, {"key": "B", "text": "Đánh đổ đế quốc Mỹ, giành độc lập dân tộc", "correct": false}, {"key": "C", "text": "Đánh đổ triều đình phong kiến nhà Trần, đem lại ruộng đất cho nông dân", "correct": false}, {"key": "D", "text": "Đánh đổ đế quốc Pháp, làm cho Đông Dương hoàn toàn độc lập và đánh đổ giai cấp địa chủ phong kiến, đem lại ruộng đất cho nông dân", "correct": true}], "type": "single"}, {"id": 3, "question": "Luận cương chính trị của Đảng Cộng sản Đông Dương khẳng định: động lực chính của cách mạng tư sản dân quyền là gì?", "options": [{"key": "A", "text": "Tất cả các giai cấp, tầng lớp trong xã hội Việt Nam", "correct": false}, {"key": "B", "text": "Nhân dân Việt Nam, trừ bộ phận là tay sai của thực dân Pháp", "correct": false}, {"key": "C", "text": "Giai cấp vô sản và giai cấp nông dân", "correct": true}, {"key": "D", "text": "Liên minh công nhân, nông dân và trí thức", "correct": false}], "type": "single"}, {"id": 4, "question": "Cuộc họp Hội nghị của Ban Chấp hành Trung ương Đảng ngày 26/7/1936 xác định nhiệm vụ trước mắt của cách mạng Đông Dương là gì?", "options": [{"key": "A", "text": "Chống phong kiến, giành ruộng đất cho dân cày", "correct": false}, {"key": "B", "text": "Chống phản động thuộc địa và bè lũ tay sai, giành độc lập cho dân tộc", "correct": false}, {"key": "C", "text": "Chống phát xít, chống chiến tranh đế quốc, chống phản động thuộc địa và tay sai, đòi tự do, dân chủ, cơm áo và hòa bình", "correct": true}, {"key": "D", "text": "Chống thực dân Pháp, giành độc lập cho dân tộc", "correct": false}], "type": "single"}, {"id": 5, "question": "Hội nghị Trung ương Đảng (ngày 29 30/3/1938) quyết định thành lập mặt trận nào?", "options": [{"key": "A", "text": "Mặt trận thống nhất nhân dân phản đế Đông Dương", "correct": false}, {"key": "B", "text": "Mặt trận phản đế đồng minh Đông Dương", "correct": false}, {"key": "C", "text": "Mặt trận dân chủ Đông Dương", "correct": true}, {"key": "D", "text": "Mặt trận nhân dân phản đế Đông Dương", "correct": false}], "type": "single"}, {"id": 6, "question": "Tháng 6/1945, căn cứ địa chính của cách mạng cả nước là gì?", "options": [{"key": "A", "text": "Khu giải phóng miền núi phía Bắc", "correct": false}, {"key": "B", "text": "Khu giải phóng Bắc Kỳ", "correct": false}, {"key": "C", "text": "Khu giải phóng Tây Bắc", "correct": false}, {"key": "D", "text": "Khu giải phóng Việt Bắc", "correct": true}], "type": "single"}, {"id": 7, "question": "Chọn nội dung có trong Hội nghị Trung ương 8 (tháng 5/1941) của Đảng:", "options": [{"key": "A", "text": "Nhiệm vụ trước mắt của cách mạng là giành ruộng đất cho dân cày, tạm gác nhiệm vụ giải phóng dân tộc", "correct": false}, {"key": "B", "text": "Nhiệm vụ trước mắt của cách mạng: thực hiện đồng thời 2 nhiệm vụ là giải phóng dân tộc và giành ruộng đất cho dân cày", "correct": false}, {"key": "C", "text": "Cuộc cách mạng trước mắt của Việt Nam là một cuộc cách mạng tư sản dân quyền, có tính chất thổ địa và phản đế", "correct": false}, {"key": "D", "text": "Cuộc cách mạng trước mắt của Việt Nam là một cuộc cách mạng giải phóng dân tộc, hoãn cách mạng ruộng đất", "correct": true}], "type": "single"}, {"id": 8, "question": "Thời cơ cách mạng thực hiện Tổng khởi nghĩa (tháng 8/1945) tồn tại khi nào?", "options": [{"key": "A", "text": "Từ khi diễn ra Hội nghị Pốtxđam (tháng 7/1945) đến khi phát xít Nhật tuyên bố đầu hàng (ngày 13/8/1945)", "correct": false}, {"key": "B", "text": "Từ khi phát xít Nhật tuyên bố đầu hàng (ngày 13/8/1945) đến trước khi quân Đồng Minh vào Đông Dương tước khí giới quân Nhật (nửa cuối tháng 8/1945)", "correct": true}, {"key": "C", "text": "Từ khi phát xít Đức đầu hàng Liên Xô và Đồng minh (9/5/1945) đến khi phát xít Nhật tuyên bố đầu hàng (13/8/1945)", "correct": false}, {"key": "D", "text": "Từ khi diễn ra Hội nghị Pốtxđam (tháng 7/1945) đến trước khi quân Đồng Minh vào Đông Dương tước khí giới quân Nhật (nửa cuối tháng 8/1945)", "correct": false}], "type": "single"}, {"id": 9, "question": "Hội nghị Ban Chấp hành Trung ương Đảng (họp ngày 26/7/1936) chủ trương thành lập tổ chức nào để đấu tranh đòi quyền dân chủ?", "options": [{"key": "A", "text": "Mặt trận nhân dân phản đế", "correct": true}, {"key": "B", "text": "Mặt trận nông dân phản đế", "correct": false}, {"key": "C", "text": "Mặt trận công – nông phản đế", "correct": false}, {"key": "D", "text": "Mặt trận vô sản phản đế", "correct": false}], "type": "single"}, {"id": 10, "question": "Đảng Cộng sản Đông Dương xác định mục tiêu chủ yếu trước mắt của cách mạng giai đoạn 1936 1939 là gì?", "options": [{"key": "A", "text": "Đấu tranh chống chống thực dân Pháp, chống phong kiến nhằm giải phóng dân tộc và giành ruộng đất cho nông dân", "correct": false}, {"key": "B", "text": "Đấu tranh chống phong kiến, giành lại ruộng đất cho dân cày", "correct": false}, {"key": "C", "text": "Đấu tranh chống phát xít, chống chiến tranh đế quốc, chống phản động thuộc địa và tay sai, đòi tự do, dân chủ, cơm áo và hòa bình", "correct": true}, {"key": "D", "text": "Đấu tranh chống phát xít, chống chiến tranh đế quốc, chống phản động thuộc địa và tay sai nhằm giải phóng dân tộc", "correct": false}], "type": "single"}, {"id": 11, "question": "Sau 30 năm hoạt động ở nước ngoài, đầu năm 1941, lãnh tụ Nguyễn Ái Quốc về nước và làm việc ở đâu?", "options": [{"key": "A", "text": "Cao Bằng", "correct": true}, {"key": "B", "text": "Hà Giang", "correct": false}, {"key": "C", "text": "Lạng Sơn", "correct": false}, {"key": "D", "text": "Thái Nguyên", "correct": false}], "type": "single"}, {"id": 12, "question": "Hội nghị lần thứ tám Ban Chấp hành Trung ương Đảng (tháng 5/1941) xác định đối tượng của cách mạng Việt Nam là gì?", "options": [{"key": "A", "text": "Đế quốc Pháp và phát xít Nhật", "correct": true}, {"key": "B", "text": "Phát xít Nhật", "correct": false}, {"key": "C", "text": "Đế quốc Pháp, phát xít Nhật và địa chủ phong kiến tay sai", "correct": false}, {"key": "D", "text": "Đế quốc Pháp", "correct": false}], "type": "single"}, {"id": 13, "question": "Tính chất của cuộc Cách mạng Tháng Tám năm 1945 là gì?", "options": [{"key": "A", "text": "Là một cuộc cách mạng giải phóng dân tộc mang tính chất dân chủ mới, toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính", "correct": false}, {"key": "B", "text": "Là một cuộc cách mạng dân tộc dân chủ nhân dân có tính chất toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính", "correct": false}, {"key": "C", "text": "Là một cuộc cách mạng giải phóng dân tộc mang tính chất dân chủ mới", "correct": true}, {"key": "D", "text": "Là một cuộc đấu tranh chính nghĩa có tính chất toàn dân, toàn diện, lâu dài", "correct": false}], "type": "single"}, {"id": 14, "question": "Liệt kê các hình thức mặt trận ở Việt Nam theo thứ tự thời gian thành lập?", "options": [{"key": "A", "text": "Mặt trận Dân chủ Đông Dương, Mặt trận Việt Minh, Mặt trận Liên Việt, Mặt trận Tổ quốc Việt Nam", "correct": true}, {"key": "B", "text": "Mặt trận Việt Minh, Mặt trận Dân chủ Đông Dương, Mặt trận Liên Việt, Mặt trận Tổ quốc Việt Nam", "correct": false}, {"key": "C", "text": "Mặt trận Liên Việt, Mặt trận Dân chủ Đông Dương, Mặt trận Việt Minh, Mặt trận Tổ quốc Việt Nam", "correct": false}, {"key": "D", "text": "Mặt trận Liên Việt, Mặt trận Việt Minh, Mặt trận Dân chủ Đông Dương, Mặt trận Tổ quốc Việt Nam", "correct": false}], "type": "single"}, {"id": 15, "question": "Nội dung nào sau đây không phải là giải pháp để xây dựng Đảng trong giai đoạn hiện nay?", "options": [{"key": "A", "text": "Tăng cường đổi mới nội dung, phương thức và nâng cao chất lượng công tác giáo dục chính trị, tư tưởng", "correct": false}, {"key": "B", "text": "Kiên định và tiếp tục nghiên cứu phát triển, vận dụng sáng tạo chủ nghĩa Mác Lênin, tư tưởng Hồ Chí Minh phù hợp thực tiễn Việt Nam", "correct": false}, {"key": "C", "text": "Tập trung xây dựng đội ngũ cán bộ các cấp, nhất là cấp chiến lược và người đứng đầu gắn với đổi mới, sắp xếp tổ chức bộ máy của hệ thống chính trị tinh gọn, hoạt động hiệu lực, hiệu quả", "correct": false}, {"key": "D", "text": "Hoàn thiện hệ thống pháp luật Việt Nam và cơ chế thực hiện pháp luật hiệu quả, bảo đảm nguyên tắc “thượng tôn” Hiến pháp và pháp luật", "correct": true}], "type": "single"}, {"id": 16, "question": "Luận cương chính trị của Đảng Cộng sản Đông Dương (tháng 10/1930) xác định mâu thuẫn chủ yếu của xã hội Việt Nam thuộc địa là:", "options": [{"key": "A", "text": "Mâu thuẫn giữa dân tộc Việt Nam và thực dân Pháp", "correct": false}, {"key": "B", "text": "Có 2 mâu thuẫn chủ yếu: Mâu thuẫn giữa dân tộc Việt Nam và thực dân Pháp; Mâu thuẫn giữa giai cấp nông dân và địa chủ phong kiến", "correct": false}, {"key": "C", "text": "Luận cương không nêu rõ mâu thuẫn chủ yếu của xã hội Việt Nam thuộc địa", "correct": true}, {"key": "D", "text": "Mâu thuẫn giữa giai cấp nông dân và địa chủ phong kiến", "correct": false}], "type": "single"}, {"id": 17, "question": "Luận cương chính trị của Đảng Cộng sản Đông Dương (tháng 10/1930) do ai soạn thảo?", "options": [{"key": "A", "text": "Lãnh tụ Nguyễn Ái Quốc", "correct": false}, {"key": "B", "text": "Tổng Bí thư Trần Phú", "correct": true}, {"key": "C", "text": "Tổng Bí thư Lê Hồng Phong", "correct": false}, {"key": "D", "text": "Tổng Bí thư Trường Chinh", "correct": false}], "type": "single"}, {"id": 18, "question": "Đảng Cộng sản Đông Dương xác định đối tượng của cách mạng giai đoạn 1936 – 1939 là gì?", "options": [{"key": "A", "text": "Đế quốc xâm lược", "correct": false}, {"key": "B", "text": "Địa chủ phong kiến", "correct": false}, {"key": "C", "text": "Một bộ phận đế quốc xâm lược và tay sai", "correct": true}, {"key": "D", "text": "Địa chủ phong kiến và đế quốc xâm lược", "correct": false}], "type": "single"}, {"id": 19, "question": "Hội nghị lần thứ tám Ban Chấp hành Trung ương Đảng (tháng 5/1941) chủ trương giải quyết vấn đề dân tộc trong khuôn khổ từng nước ở Đông Dương, thi hành chính sách nào?", "options": [{"key": "A", "text": "\"Dân tộc tự quyết\"", "correct": true}, {"key": "B", "text": "\"Khu vực tự quyết\"", "correct": false}, {"key": "C", "text": "\"Nhân dân tự quyết\"", "correct": false}, {"key": "D", "text": "\"Vô sản tự quyết\"", "correct": false}], "type": "single"}, {"id": 20, "question": "Tại Hội nghị cán bộ Trung ương (tháng 11-1940), Ban Chấp hành Trung ương Đảng nhận định điều gì?", "options": [{"key": "A", "text": "Cách mạng phản đế và cách mạng thổ địa không thể đồng thời tiến, cách mạng phản đế làm trước, cách mạng thổ địa làm sau", "correct": true}, {"key": "B", "text": "Làm tư sản dân quyền cách mạng có tính chất thổ địa và phản đế, đòi tự do, dân chủ, cơm áo, hòa bình", "correct": false}, {"key": "C", "text": "Cách mạng phản đế và cách mạng thổ địa phải đồng thời tiến, không thể cái làm trước, cái làm sau", "correct": false}, {"key": "D", "text": "Cách mạng phản đế và cách mạng thổ địa không thể đồng thời tiến, cách mạng thổ địa làm trước, cách mạng phản đế làm sau", "correct": false}], "type": "single"}, {"id": 21, "question": "Hội nghị toàn quốc của Đảng (họp ngày 14 – 15/8/1945 tại Tân Trào) quyết định phát động toàn dân nổi dậy tổng khởi nghĩa giành chính quyền với những nguyên tắc chỉ đạo là gì?", "options": [{"key": "A", "text": "Đánh nhanh, thắng nhanh", "correct": false}, {"key": "B", "text": "Tập trung, thống nhất và kịp thời", "correct": true}, {"key": "C", "text": "Đánh chắc, thắng chắc", "correct": false}, {"key": "D", "text": "Đoàn kết, quyết tâm và kịp thời", "correct": false}], "type": "single"}, {"id": 22, "question": "Bài học “phải giương cao ngọn cờ độc lập dân tộc” rút ra từ cuộc Cách mạng Tháng Tám năm 1945 được thể hiện chủ yếu như thế nào trong giai đoạn hiện nay?", "options": [{"key": "A", "text": "Giải quyết đúng đắn mối quan hệ giữa hai nhiệm vụ phát triển nền kinh tế thị trường định hướng xã hội chủ nghĩa và vận dụng cách mạng công nghiệp", "correct": false}, {"key": "B", "text": "Quyết tâm thực hiện hai nhiệm vụ chống chủ nghĩa tư bản và xóa bỏ tàn dư của xã hội phong kiến", "correct": false}, {"key": "C", "text": "Giải quyết đúng đắn mối quan hệ giữa hai nhiệm vụ độc lập dân tộc và cách mạng ruộng đất", "correct": false}, {"key": "D", "text": "Kết hợp chặt chẽ giữa hai nhiệm vụ xây dựng và bảo vệ Tổ quốc xã hội chủ nghĩa", "correct": true}], "type": "single"}, {"id": 23, "question": "Hội nghị lần thứ nhất của Ban Chấp hành Trung ương Đảng (tháng 10/1930) quyết định đổi tên Đảng Cộng sản Việt Nam thành Đảng Cộng sản Đông Dương là do:", "options": [{"key": "A", "text": "Phạm vi Đảng rộng rãi hơn và vô sản An Nam, Cao Miên, Lào cần phải liên hệ mật thiết với nhau", "correct": true}, {"key": "B", "text": "Thành lập một Đảng mới ra đời để tăng cường tổ chức lãnh đạo cuộc đấu tranh của khu vực Đông Dương", "correct": false}, {"key": "C", "text": "An Nam, Cao Miên và Lào tuy tiếng nói, phong tục khác nhau nhưng có nét tương đồng về kinh tế và chính trị, kỳ thực chỉ thành một dân tộc mà thôi", "correct": false}, {"key": "D", "text": "Theo yêu cầu của Tổng Bí thư Trần Phú", "correct": false}], "type": "single"}, {"id": 24, "question": "Điều kiện nào tạo ra khả năng đấu tranh công khai, hợp pháp cho phong trào cách mạng Đông Dương giai đoạn 1936 – 1939?", "options": [{"key": "A", "text": "Đảng Cộng sản Đông Dương lãnh đạo", "correct": false}, {"key": "B", "text": "Sự xuất hiện của chủ nghĩa phát xít và nguy cơ chiến tranh thế giới", "correct": false}, {"key": "C", "text": "Mặt trận Nhân dân Pháp lên cầm quyền", "correct": true}, {"key": "D", "text": "Chủ trương chuyển hướng chiến lược cách mạng thế giới của Quốc tế Cộng sản", "correct": false}], "type": "single"}, {"id": 25, "question": "Chính phủ Mặt trận nhân dân Pháp ra đời (năm 1936) tác động như thế nào đến điều kiện cách mạng ở Đông Dương?", "options": [{"key": "A", "text": "Tạo không khí chính trị thuận lợi cho cuộc đấu tranh đòi các quyền tự do, dân chủ, cải thiện đời sống của nhân dân các nước Đông Dương", "correct": true}, {"key": "B", "text": "Thúc đẩy mâu thuẫn trở nên gay gắt giữa nhân dân Pháp và nhân dân ở Đông Dương", "correct": false}, {"key": "C", "text": "Tạo điều kiện chín muồi cho cuộc đấu tranh giải phóng dân tộc ở các nước Đông Dương", "correct": false}, {"key": "D", "text": "Tăng cường áp bức chính trị và bóc lột kinh tế đối với nhân dân các nước Đông Dương", "correct": false}], "type": "single"}, {"id": 26, "question": "Hội nghị Ban Chấp hành Trung ương Đảng (tháng 11/1939) chủ trương thành lập Mặt trận dân tộc thống nhất phản đế Đông Dương nhằm mục đích gì?", "options": [{"key": "A", "text": "Tập hợp các giai cấp, tầng lớp trong xã hội Việt Nam đấu tranh đánh đổ đế quốc Pháp và tay sai, giành độc lập cho dân tộc, giành ruộng đất cho nông dân", "correct": false}, {"key": "B", "text": "Tập hợp tất cả các dân tộc, các giai cấp, đảng phái và cá nhân yêu nước ở Đông Dương đấu tranh đánh đổ đế quốc Pháp và tay sai, giành lại độc lập hoàn toàn cho các dân tộc Đông Dương", "correct": true}, {"key": "C", "text": "Tập hợp các giai cấp, tầng lớp trong xã hội Việt Nam đấu tranh đánh đổ đế quốc Pháp và tay sai, giành độc lập cho dân tộc", "correct": false}, {"key": "D", "text": "Tập hợp tất cả các dân tộc, các giai cấp, đảng phái và cá nhân yêu nước trong khu vực Đông Dương đấu tranh đánh đổ đế quốc phát xít Pháp Nhật, giành độc lập hoàn toàn cho các dân tộc Đông Dương", "correct": false}], "type": "single"}, {"id": 27, "question": "Phát huy bài học kinh nghiệm của Đảng Cộng sản Việt Nam về xây dựng lực lượng trong Cách mạng Tháng Tám năm 1945 được thể hiện chủ yếu như thế nào trong giai đoạn hiện nay?", "options": [{"key": "A", "text": "Xây dựng, hoàn thiện hệ thống pháp luật", "correct": false}, {"key": "B", "text": "Xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc", "correct": false}, {"key": "C", "text": "Xây dựng, hoàn thiện Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam", "correct": false}, {"key": "D", "text": "Nâng cao vai trò nòng cốt chính trị của Mặt trận Tổ quốc Việt Nam", "correct": true}], "type": "single"}, {"id": 28, "question": "Chủ trương điều chỉnh chiến lược cách mạng của Đảng được bắt đầu từ Hội nghị nào?", "options": [{"key": "A", "text": "Hội nghị Trung ương 7 (tháng 11/1940)", "correct": false}, {"key": "B", "text": "Hội nghị Trung ương 8 (tháng 5/1941)", "correct": false}, {"key": "C", "text": "Hội nghị Trung ương 6 (tháng 11/1939)", "correct": true}, {"key": "D", "text": "Hội nghị Trung ương 5 (tháng 3/1938)", "correct": false}], "type": "single"}, {"id": 29, "question": "Để đề ra chủ trương lãnh đạo phong trào cách mạng 1936–1939, Ban Chấp hành Trung ương Đảng xác định mối quan hệ giữa nhiệm vụ phản đế và điền địa như thế nào?", "options": [{"key": "A", "text": "Nhiệm vụ phản đế và điền địa có mối quan hệ khăng khít với nhau, trong đó nhiệm vụ phản đế quan trọng hơn, cần giải quyết trước.", "correct": false}, {"key": "B", "text": "Nhiệm vụ phản đế và điền địa có mối quan hệ khăng khít với nhau, dựa vào hoàn cảnh thực tiễn để lựa chọn nhiệm vụ nào quan trọng hơn mà giải quyết trước.", "correct": true}, {"key": "C", "text": "Nhiệm vụ phản đế và điền địa có mối quan hệ khăng khít với nhau, trong đó nhiệm vụ điền địa quan trọng hơn, cần giải quyết trước.", "correct": false}, {"key": "D", "text": "Nhiệm vụ phản đế và điền địa có mối quan hệ khăng khít với nhau và có tầm quan trọng ngang nhau.", "correct": false}], "type": "single"}, {"id": 30, "question": "Ngay sau khi Cách mạng Tháng Tám năm 1945 thành công, đã thành lập chính quyền nhà nước nào sau đây?", "options": [{"key": "A", "text": "Chính quyền nhà nước theo hình thức Xô viết.", "correct": false}, {"key": "B", "text": "Chính quyền nhà nước chuyên chính vô sản.", "correct": false}, {"key": "C", "text": "Chính quyền nhà nước quân chủ lập hiến.", "correct": false}, {"key": "D", "text": "Chính quyền nhà nước dân chủ nhân dân.", "correct": true}], "type": "single"}, {"id": 31, "question": "Đại hội đại biểu lần thứ nhất của Đảng (tháng 3/1935) xác định nhiệm vụ trước mắt của cách mạng là: (Chọn 3 đáp án đúng)", "options": [{"key": "A", "text": "Mở rộng tuyên truyền chống đế quốc, chống chiến tranh.", "correct": true}, {"key": "B", "text": "Đẩy mạnh cuộc vận động tập hợp quần chúng.", "correct": true}, {"key": "C", "text": "Thực hiện cải cách ruộng đất.", "correct": false}, {"key": "D", "text": "Củng cố và phát triển Đảng.", "correct": true}], "type": "multi"}, {"id": 32, "question": "Các tổ chức mặt trận được thành lập để tập hợp, đoàn kết các giai cấp, tầng lớp dân tộc là: (Chọn 2 đáp án đúng)", "options": [{"key": "A", "text": "Tân Việt cách mạng Đảng (tháng 7/1928).", "correct": false}, {"key": "B", "text": "Hội Phản đế đồng minh (tháng 11/1930).", "correct": true}, {"key": "C", "text": "Việt Nam Quốc dân Đảng (tháng 12/1927).", "correct": false}, {"key": "D", "text": "Việt Minh (tháng 5/1941).", "correct": true}], "type": "multi"}, {"id": 33, "question": "Những hạn chế của Luận cương chính trị (tháng 10/1930) là: (Chọn 3 đáp án đúng)", "options": [{"key": "A", "text": "Không đề ra được một chiến lược liên minh dân tộc và giai cấp rộng rãi.", "correct": true}, {"key": "B", "text": "Không vạch ra được điều kiện cốt yếu cho sự thắng lợi của cách mạng ở Đông Dương là cần phải có một Đảng Cộng sản lãnh đạo.", "correct": false}, {"key": "C", "text": "Không nêu rõ mâu thuẫn chủ yếu của xã hội Việt Nam thuộc địa.", "correct": true}, {"key": "D", "text": "Không nhấn mạnh nhiệm vụ giải phóng dân tộc.", "correct": true}], "type": "multi"}, {"id": 34, "question": "Ý nghĩa lịch sử của Cao trào cách mạng 1930–1931 đối với cách mạng Việt Nam là: (Chọn 2 đáp án đúng)", "options": [{"key": "A", "text": "Khẳng định trong thực tế năng lực lãnh đạo cách mạng của Đảng Cộng sản Việt Nam.", "correct": true}, {"key": "B", "text": "Để lại cho Đảng những kinh nghiệm quý báu về kết hợp hai nhiệm vụ phản đế và phản phong.", "correct": true}, {"key": "C", "text": "Để lại cho Đảng những kinh nghiệm quý báu về thực hiện liên minh công nông dưới sự lãnh đạo của giai cấp nông dân.", "correct": false}, {"key": "D", "text": "Để lại cho Đảng những kinh nghiệm quý báu về thực hiện chiến tranh nhân dân", "correct": false}], "type": "multi"}, {"id": 35, "question": "Luận cương chính trị (10/1930) xác định nhiệm vụ cốt yếu của cách mạng tư sản dân quyền là gì? (Chọn 2 đáp án đúng)", "options": [{"key": "A", "text": "Đánh đổ đế quốc Pháp, giành độc lập hoàn toàn.", "correct": true}, {"key": "B", "text": "Xây dựng chủ nghĩa xã hội ngay lập tức.", "correct": false}, {"key": "C", "text": "Đánh đổ phong kiến và thực hiện cách mạng thổ địa triệt để.", "correct": true}, {"key": "D", "text": "Thực hiện công nghiệp hóa đất nước.", "correct": false}], "type": "multi"}, {"id": 36, "question": "Luận cương chính trị (tháng 10/1930) khẳng định: (Chọn 2 đáp án đúng)", "options": [{"key": "A", "text": "Giải quyết vấn đề thổ địa là cơ sở để Đảng giành quyền lãnh đạo dân cày.", "correct": true}, {"key": "B", "text": "Vấn đề thổ địa là cái cốt của cách mạng tư sản dân quyền.", "correct": true}, {"key": "C", "text": "Đặt nhiệm vụ giải phóng dân tộc lên hàng đầu.", "correct": false}, {"key": "D", "text": "Cách mạng phản đế và cách mạng thổ địa phải đồng thời tiến, không thể cái làm trước, cái làm sau.", "correct": false}], "type": "multi"}, {"id": 37, "question": "Hội nghị Trung ương Đảng (29–30/3/1938) quyết định những nội dung nào? (Chọn 2 đáp án đúng)", "options": [{"key": "A", "text": "Bầu đồng chí Trường Chinh làm Tổng Bí thư của Đảng.", "correct": false}, {"key": "B", "text": "Bầu đồng chí Nguyễn Văn Cừ làm Tổng Bí thư của Đảng.", "correct": true}, {"key": "C", "text": "Lập Mặt trận Việt Minh để tập hợp rộng rãi lực lượng, phát triển phong trào.", "correct": false}, {"key": "D", "text": "Lập Mặt trận Dân chủ Đông Dương để tập hợp rộng rãi lực lượng, phát triển phong trào.", "correct": true}], "type": "multi"}, {"id": 38, "question": "Phong trào đấu tranh đòi tự do, dân chủ, cơm áo, hòa bình (1936–1939) được thực hiện dưới các hình thức nào? (Chọn 3 đáp án đúng)", "options": [{"key": "A", "text": "Đấu tranh trên mặt trận báo chí.", "correct": true}, {"key": "B", "text": "Đấu tranh nghị trường.", "correct": true}, {"key": "C", "text": "Tổ chức các cuộc mít tinh để tập hợp “dân nguyện”.", "correct": true}, {"key": "D", "text": "Đấu tranh trên mặt trận quân sự.", "correct": false}], "type": "multi"}, {"id": 39, "question": "Xác định tính ĐÚNG/SAI của các khẳng định sau: Hội nghị Trung ương lần thứ nhất (10/1930) quyết định:", "type": "tf", "statements": [{"text": "Đổi tên Đảng Cộng sản Việt Nam thành Đảng Cộng sản Đông Dương.", "answer": "Đúng"}, {"text": "Đảng ra hoạt động công khai, tách thành 3 Đảng, ở Việt Nam, Đảng có tên là Đảng Lao động Việt Nam", "answer": "Sai"}, {"text": "Đổi tên Đảng Cộng sản Việt Nam thành Đông Dương Cộng sản liên đoàn", "answer": "Sai"}, {"text": "Đổi tên Đảng Cộng sản Việt Nam thành An Nam Cộng sản Đảng", "answer": "Sai"}]}, {"id": 40, "question": "Sắp xếp tên tác giả tương ứng với các văn kiện Đảng:", "type": "drag", "pairs": [["Cương lĩnh chính trị đầu tiên của Đảng (tháng 2/1930)", "Nguyễn Ái Quốc"], ["Chung quanh vấn đề chiến sách mới (tháng 10/1936)", "Ban Chấp hành Trung ương Đảng Cộng sản Đông Dương"], ["Cuốn “Tờrốtxky và phản cách mạng” (tháng 5/1937)", "Hà Huy Tập"], ["Luận cương chính trị (tháng 10/1930)", "Trần Phú"]]}, {"id": 41, "question": "Lựa chọn và điền cụm từ thích hợp vào chỗ trống để hoàn thiện nội dung phương hướng chiến lược của cách mạng được Đảng xác định trong Luận cương chính trị (tháng 10/1930):", "type": "fill", "prompt": "Tính chất của cách mạng Đông Dương lúc đầu là một cuộc _____ có tính chất _____. Sau đó sẽ tiếp tục phát triển, bỏ qua thời kỳ tư bổn mà tranh đấu thẳng lên con đường xã hội chủ nghĩa", "choices": ["Cách mạng dân tộc dân chủ nhân dân – thổ địa và phản đế", "Cách mạng tư sản dân quyền – độc lập dân tộc và phản đế", "Cách mạng dân tộc dân chủ nhân dân – độc lập dân tộc và phản đế", "Cách mạng tư sản dân quyền – thổ địa và phản đế"], "answerText": "Cách mạng tư sản dân quyền – thổ địa và phản đế"}, {"id": 42, "question": "Sắp xếp các mốc thời gian tương ứng với các sự kiện đã diễn ra:", "type": "drag", "pairs": [["Quốc tế Cộng sản họp Đại hội VII tại Mátxcơva (Liên Xô)", "Tháng 7/1935"], ["Khủng hoảng kinh tế thế giới", "Từ năm 1929 đến năm 1933"], ["Chính phủ Mặt trận nhân dân Pháp được thành lập", "Năm 1936"], ["Mặt trận nhân dân Pháp được thành lập", "Tháng 5/1935"]]}, {"id": 43, "question": "Lựa chọn và điền cụm từ thích hợp vào chỗ trống:", "type": "fillmulti", "prompt": "“Tháng 5/1941, Nguyễn Ái Quốc chủ trì Hội nghị lần thứ tám Ban Chấp hành Trung ương Đảng. Hội nghị khẳng định: ‘Vấn đề chính là nhận định cuộc cách mạng trước mắt của Việt Nam là ___(1)___, lập ___(2)___, khẩu hiệu chính là ___(3)___, chống Nhật, chống Pháp, tranh lại độc lập; ___(4)___.”", "choices": ["Một cuộc cách mạng giải phóng dân tộc", "Mặt trận Việt Minh", "Đoàn kết toàn dân", "Hoãn cách mạng ruộng đất"], "answers": ["Một cuộc cách mạng giải phóng dân tộc", "Mặt trận Việt Minh", "Đoàn kết toàn dân", "Hoãn cách mạng ruộng đất"], "blanks": [{"answer": "Một cuộc cách mạng giải phóng dân tộc"}, {"answer": "Mặt trận Việt Minh"}, {"answer": "Đoàn kết toàn dân"}, {"answer": "Hoãn cách mạng ruộng đất"}]}, {"id": 44, "question": "Kéo thả thời gian tương ứng với từng sự kiện dưới đây:", "type": "drag", "pairs": [["Mỹ ném bom nguyên tử xuống thành phố Hiroshima.", "Ngày 6/8/1945"], ["Mỹ ném bom nguyên tử xuống thành phố Nagasaki.", "Ngày 9/8/1945"], ["Chính phủ Nhật tuyên bố đầu hàng Đồng minh không điều kiện.", "Ngày 15/8/1945"], ["Ủy ban Khởi nghĩa toàn quốc ban bố “Quân lệnh số 1”, phát đi lệnh tổng khởi nghĩa trong cả nước.", "Ngày 13/8/1945"]]}];
+const QUESTIONS_B3 = [{"id": 1, "question": "Tình hình nước Việt Nam Dân chủ Cộng hòa sau Cách mạng tháng Tám năm 1945 được ví như:", "options": [{"key": "A", "text": "Nước sôi lửa nóng", "correct": false}, {"key": "B", "text": "Trứng nước", "correct": false}, {"key": "C", "text": "Ngàn cân treo sợi tóc", "correct": true}, {"key": "D", "text": "Nước sôi lửa bỏng", "correct": false}], "type": "single"}, {"id": 2, "question": "Những thuận lợi cơ bản của nước Việt Nam Dân chủ Cộng hòa sau Cách mạng tháng Tám năm 1945 là:", "options": [{"key": "A", "text": "Hệ thống chính quyền dày dặn kinh nghiệm quản lý", "correct": false}, {"key": "B", "text": "Kinh tế ổn định", "correct": false}, {"key": "C", "text": "Phong trào cách mạng trong nước phát triển mạnh mẽ", "correct": false}, {"key": "D", "text": "Việt Nam trở thành quốc gia độc lập tự do", "correct": true}], "type": "single"}, {"id": 3, "question": "Kẻ thù chính của Cách mạng Việt Nam được xác định trong Chỉ thị Kháng chiến kiến quốc ngày 25/11/1945 là:", "options": [{"key": "A", "text": "Giặc đói và giặc dốt", "correct": false}, {"key": "B", "text": "Thực dân Anh xâm lược", "correct": false}, {"key": "C", "text": "Thực dân Pháp xâm lược", "correct": true}, {"key": "D", "text": "Tưởng giới thạch và tay sai", "correct": false}], "type": "single"}, {"id": 4, "question": "Để củng cố chính quyền, Nhà nước Việt Nam tổ chức cuộc bầu cử toàn quốc lần đầu tiên vào năm nào?", "options": [{"key": "A", "text": "1946", "correct": true}, {"key": "B", "text": "1975", "correct": false}, {"key": "C", "text": "1954", "correct": false}, {"key": "D", "text": "1945", "correct": false}], "type": "single"}, {"id": 5, "question": "Những nhiệm vụ trước mắt được Đảng xác định trong bản Chỉ thị kháng chiến kiến quốc ngày 25/11/1945 là:", "options": [{"key": "A", "text": "Củng cố chính quyền, chống thực dân Pháp, bài trừ nội phản, cải thiện đời sống của nhân dân", "correct": true}, {"key": "B", "text": "Đánh đuổi quân Tưởng", "correct": false}, {"key": "C", "text": "Hòa hoãn với thực dân Pháp", "correct": false}, {"key": "D", "text": "Mở lớp học các cấp", "correct": false}], "type": "single"}, {"id": 6, "question": "Chọn câu trả lời đúng và đầy đủ nhất: Cách mạng Việt Nam giai đoạn từ 1945 - 1947 với nội dung cơ bản của đường lối kháng chiến là:", "options": [{"key": "A", "text": "Kháng chiến toàn dân", "correct": false}, {"key": "B", "text": "Dựa trên sức mạnh toàn dân, toàn diện, lâu dài và dựa vào sức mình là chính", "correct": true}, {"key": "C", "text": "Lâu dài, toàn diện", "correct": false}, {"key": "D", "text": "Kháng chiến trường kỳ", "correct": false}], "type": "single"}, {"id": 7, "question": "Tại Đại hội đại biểu toàn quốc lần thứ II (2/1951), Đảng ra hoạt động công khai và quyết định đổi tên thành:", "options": [{"key": "A", "text": "Đảng Cộng sản Đông Dương", "correct": false}, {"key": "B", "text": "Hội nghiên cứu Chủ nghĩa Mác - Lê nin", "correct": false}, {"key": "C", "text": "Đảng Cộng sản Việt Nam", "correct": false}, {"key": "D", "text": "Đảng Lao động Việt Nam", "correct": true}], "type": "single"}, {"id": 8, "question": "Ai đã được cử làm Tư lệnh kiêm Bí thư Đảng ủy chiến dịch Điện Biên Phủ?", "options": [{"key": "A", "text": "Võ Nguyên Giáp", "correct": true}, {"key": "B", "text": "Phạm Văn Đồng", "correct": false}, {"key": "C", "text": "Văn Tiến Dũng", "correct": false}, {"key": "D", "text": "Nguyễn Chí Thanh", "correct": false}], "type": "single"}, {"id": 9, "question": "Phương châm \"Đánh chắc, tiến chắc\" và \"đánh chắc thắng\" xuất hiện trong chiến dịch nào sau đây:", "options": [{"key": "A", "text": "Chiến dịch Biên giới", "correct": false}, {"key": "B", "text": "Chiến dịch Điện Biên Phủ", "correct": true}, {"key": "C", "text": "Chiến dịch Việt Bắc", "correct": false}, {"key": "D", "text": "Chiến dịch Hồ Chí Minh", "correct": false}], "type": "single"}, {"id": 10, "question": "Ngay sau khi chiến dịch Điện Biên Phủ kết thúc, Hội nghị quốc tế về chấm dứt chiến tranh ở Đông Dương đã diễn ra tại đâu:", "options": [{"key": "A", "text": "Pari", "correct": false}, {"key": "B", "text": "New York", "correct": false}, {"key": "C", "text": "Postdam", "correct": false}, {"key": "D", "text": "Giơnevơ", "correct": true}], "type": "single"}, {"id": 11, "question": "Nhiệm vụ chính của cách mạng Việt Nam giai đoạn 1951 - 1954 là đánh đuổi:", "options": [{"key": "A", "text": "Đế quốc Pháp xâm lược", "correct": true}, {"key": "B", "text": "Bọn phong kiến phản động", "correct": false}, {"key": "C", "text": "Giai cấp công nhân", "correct": false}, {"key": "D", "text": "Giai cấp tư sản", "correct": false}], "type": "single"}, {"id": 12, "question": "Chính cương của Đảng Lao động Việt Nam được thông qua tại Đại hội II (2/1951) đã xác định nền tảng của cách mạng là:", "options": [{"key": "A", "text": "Giai cấp nông dân, giai cấp tư sản, lao động trí óc", "correct": false}, {"key": "B", "text": "Giai cấp công nhân, giai cấp nông dân, lao động trí óc", "correct": true}, {"key": "C", "text": "Giai cấp công nhân, tầng lớp trí thức và phong kiến", "correct": false}, {"key": "D", "text": "Giai cấp nông dân, phong kiến và lao động trí óc", "correct": false}], "type": "single"}, {"id": 13, "question": "Miền Bắc bắt đầu tiến lên chủ nghĩa xã hội từ năm bao nhiêu?", "options": [{"key": "A", "text": "1954", "correct": true}, {"key": "B", "text": "1945", "correct": false}, {"key": "C", "text": "1975", "correct": false}, {"key": "D", "text": "1986", "correct": false}], "type": "single"}, {"id": 14, "question": "Trong giai đoạn hiện nay, để bảo vệ thành quả của các cuộc cách mạng, đất nước ta cần đặt dưới sự lãnh đạo của:", "options": [{"key": "A", "text": "Giai cấp nông dân", "correct": false}, {"key": "B", "text": "Giai cấp công nhân", "correct": false}, {"key": "C", "text": "Nhà nước xã hội chủ nghĩa", "correct": false}, {"key": "D", "text": "Đảng Cộng sản", "correct": true}], "type": "single"}, {"id": 15, "question": "Kết quả của cuộc kháng chiến chống thực dân Pháp và can thiệp Mỹ là:", "options": [{"key": "A", "text": "Thành lập Đảng Cộng sản Việt Nam", "correct": false}, {"key": "B", "text": "Giải phóng hoàn toàn miền Bắc", "correct": true}, {"key": "C", "text": "Giải phóng hoàn toàn miền Nam", "correct": false}, {"key": "D", "text": "Thành lập nhà nước Việt Nam dân chủ cộng hòa", "correct": false}], "type": "single"}, {"id": 16, "question": "Một trong những khó khăn, thách thức đối với nước Việt Nam Dân chủ Cộng Hòa sau Cách mạng tháng Tám năm 1945 là:", "options": [{"key": "A", "text": "Chủ nghĩa xã hội rơi vào khủng hoảng ở nhiều nước xã hội chủ nghĩa", "correct": false}, {"key": "B", "text": "Khoảng 95% dân số mù chữ", "correct": true}, {"key": "C", "text": "Tình trạng vi phạm pháp luật, vượt biên trái phép diễn ra phổ biến", "correct": false}, {"key": "D", "text": "Thực dân Pháp quay trở lại xâm lược miền Bắc Việt Nam", "correct": false}], "type": "single"}, {"id": 17, "question": "Chỉ thị Kháng chiến kiến quốc của Ban chấp hành Trung ương Đảng ra đời năm nào?", "options": [{"key": "A", "text": "1947", "correct": false}, {"key": "B", "text": "1945", "correct": true}, {"key": "C", "text": "1946", "correct": false}, {"key": "D", "text": "1948", "correct": false}], "type": "single"}, {"id": 18, "question": "Mục tiêu của cuộc cách mạng Đông Dương năm 1945 là:", "options": [{"key": "A", "text": "Xây dựng chủ nghĩa xã hội", "correct": false}, {"key": "B", "text": "Dân tộc giải phóng", "correct": true}, {"key": "C", "text": "Giải phóng giai cấp nông dân", "correct": false}, {"key": "D", "text": "Giải phóng dân cày", "correct": false}], "type": "single"}, {"id": 19, "question": "Sau 2/9/1945, nhiệm vụ lớn, quan trọng, cấp bách mà Đảng, Chính phủ và chủ tịch Hồ Chí Minh chỉ ra là (chọn nhiều đáp án): (Sinh viên chọn 2 phương án đúng nhất)", "options": [{"key": "A", "text": "Chống giặc nội phản", "correct": true}, {"key": "B", "text": "Chống đế quốc Mỹ", "correct": false}, {"key": "C", "text": "Chống lại phong kiến, phản động", "correct": false}, {"key": "D", "text": "Chống giặc đói, đẩy lùi nạn đói", "correct": true}], "type": "multi"}, {"id": 20, "question": "Chính cương của Đảng Lao động Việt Nam được thông qua tại Đại hội II (2/1951) đã xác định xã hội Việt Nam gồm 3 tính chất, đó là:", "options": [{"key": "A", "text": "Thuộc địa, dân chủ, xã hội chủ nghĩa", "correct": false}, {"key": "B", "text": "Dân tộc, dân chủ, xã hội chủ nghĩa", "correct": false}, {"key": "C", "text": "Dân chủ nhân dân, một phần thuộc địa và nửa phong kiến", "correct": true}, {"key": "D", "text": "Phong kiến, dân tộc, dân chủ", "correct": false}], "type": "single"}, {"id": 21, "question": "Cuộc chiến đấu mở đầu cho cuộc kháng chiến chống Pháp của quân và dân ta tại Hà Nội diễn ra trong bao nhiêu ngày?", "options": [{"key": "A", "text": "60 ngày đêm", "correct": true}, {"key": "B", "text": "30 ngày đêm", "correct": false}, {"key": "C", "text": "90 ngày đêm", "correct": false}, {"key": "D", "text": "12 ngày đêm", "correct": false}], "type": "single"}, {"id": 22, "question": "Chính cương của Đảng Lao động Việt Nam được thông qua tại Đại hội II (2/1951) đã xác định động lực của cách mạng gồm 4 giai cấp, tầng lớp đó là:", "options": [{"key": "A", "text": "Nông dân, tư sản, tiểu tư sản, địa chủ phong kiến", "correct": false}, {"key": "B", "text": "Công nhân, trí thức, địa chủ phong kiến, tư sản", "correct": false}, {"key": "C", "text": "Công nhân, nông dân, trí thức, địa chủ phong kiến", "correct": false}, {"key": "D", "text": "Công nhân, nông dân, tiểu tư sản, tư sản dân tộc", "correct": true}], "type": "single"}, {"id": 23, "question": "Bài học kinh nghiệm nào của Đảng trong lãnh đạo kháng chiến chống thực dân Pháp xâm lược có thể được áp dụng cho cách mạng Việt Nam trong giai đoạn hiện nay?", "options": [{"key": "A", "text": "Phải luôn thực hiện kháng chiến trường kỳ", "correct": false}, {"key": "B", "text": "Đề ra đường lối đúng đắn, sáng tạo, phù hợp với thực tiễn lịch sử của cuộc kháng chiến ngay từ những ngày đầu", "correct": true}, {"key": "C", "text": "Cần có tầng lớp trí thức lãnh đạo cách mạng", "correct": false}, {"key": "D", "text": "Cần có giai cấp nông dân lên lãnh đạo", "correct": false}], "type": "single"}, {"id": 24, "question": "Đại hội đại biểu toàn quốc lần thứ II (2/1951), đã thông qua bản Chính cương của Đảng lao động Việt Nam do ai soạn thảo:", "options": [{"key": "A", "text": "Chủ tịch Hồ Chí Minh", "correct": false}, {"key": "B", "text": "Võ Nguyên Giáp", "correct": false}, {"key": "C", "text": "Lê Duẩn", "correct": false}, {"key": "D", "text": "Trường Chinh", "correct": true}], "type": "single"}, {"id": 25, "question": "Cuộc kháng chiến chống Pháp giai đoạn 1951 - 1954 nhằm giải quyết mâu thuẫn:", "options": [{"key": "A", "text": "Nhân dân Việt Nam với giai cấp tư sản", "correct": false}, {"key": "B", "text": "Nhân dân Việt Nam với chủ nghĩa đế quốc xâm lược", "correct": true}, {"key": "C", "text": "Giai cấp công nhân với giai cấp nông dân", "correct": false}, {"key": "D", "text": "Giai cấp công nhân với giai cấp tư sản", "correct": false}], "type": "single"}, {"id": 26, "question": "Chọn câu trả lời đúng và đầy đủ nhất: Năm 1945, Chính phủ lâm thời họp phiên đầu tiên dưới sự chủ trì của chủ tịch Hồ Chí Minh xác định nhiệm vụ trước mắt là:", "options": [{"key": "A", "text": "Diệt giặc dốt", "correct": false}, {"key": "B", "text": "Diệt giặc đói, diệt giặc dốt, diệt giặc ngoại xâm", "correct": true}, {"key": "C", "text": "Diệt giặc đói", "correct": false}, {"key": "D", "text": "Diệt giặc ngoại xâm", "correct": false}], "type": "single"}, {"id": 27, "question": "Bài học kinh nghiệm nào của Đảng trong lãnh đạo kháng chiến chống thực dân Pháp xâm lược có thể được áp dụng cho cách mạng Việt Nam trong giai đoạn hiện nay", "options": [{"key": "A", "text": "Luôn coi trọng công tác xây dựng, chỉnh đốn Đảng", "correct": true}, {"key": "B", "text": "Luôn đề cao vai trò lãnh đạo của Nhà nước", "correct": false}, {"key": "C", "text": "Luôn phát triển giai cấp nông dân đông đảo nhất trong xã hội", "correct": false}, {"key": "D", "text": "Luôn đề cao vai trò lãnh đạo của giai cấp công nhân", "correct": false}], "type": "single"}, {"id": 28, "question": "Cuộc cách mạng nào đã đưa Việt Nam bước sang kỷ nguyên mới – Kỷ nguyên độc lập dân tộc gắn liền với chủ nghĩa xã hội?", "options": [{"key": "A", "text": "Cách mạng tháng Tám", "correct": true}, {"key": "B", "text": "Cách mạng Xô viết Nghệ Tĩnh", "correct": false}, {"key": "C", "text": "Cách mạng giải phóng miền Nam", "correct": false}, {"key": "D", "text": "Chiến dịch Điện Biên Phủ", "correct": false}], "type": "single"}, {"id": 29, "question": "Vận dụng kiến thức đã được học, em hãy cho biết chiến dịch nào đã đưa cuộc kháng chiến chống thực dân Pháp của nhân dân ta từ thế bị động chuyển sang thế chủ động trên chiến trường:", "options": [{"key": "A", "text": "Chiến dịch Điện Biên Phủ", "correct": false}, {"key": "B", "text": "Chiến dịch Quang Trung", "correct": false}, {"key": "C", "text": "Chiến dịch Biên Giới", "correct": true}, {"key": "D", "text": "Chiến dịch Việt Bắc", "correct": false}], "type": "single"}, {"id": 30, "question": "Hiệp ước Trùng Khánh (Hiệp ước Hoa – Pháp) ký ngày 28/2/1946 có nội dung gì tác động đến cách mạng Việt Nam?", "options": [{"key": "A", "text": "Đưa quân đội Pháp vào xâm chiếm Việt Nam", "correct": false}, {"key": "B", "text": "Quân Pháp đưa quân đội ra Bắc vĩ tuyến 16 thay thế cho quân Tưởng làm nhiệm vụ giải giáp quân đội Nhật", "correct": true}, {"key": "C", "text": "Quân Tưởng cho 20.000 quân vào giải giáp quân đội Nhật từ vĩ tuyến 16 trở vào Nam", "correct": false}, {"key": "D", "text": "Quân Tưởng và quân Pháp cùng thực hiện nhiệm vụ giải giáp quân đội Nhật", "correct": false}], "type": "single"}, {"id": 31, "question": "Tình hình Việt Nam sau Cách mạng Tháng Tám năm 1945 là (Chọn 2 đáp án đúng): (Sinh viên chọn 2 phương án đúng nhất)", "options": [{"key": "A", "text": "Nền văn hóa xã hội ngày càng ổn định và phát triển", "correct": false}, {"key": "B", "text": "Hệ thống chính quyền mới được thiết lập, còn rất non trẻ, thiếu thốn, yếu kém về nhiều mặt", "correct": true}, {"key": "C", "text": "Việt Nam trở thành quốc gia độc lập, tự do", "correct": true}, {"key": "D", "text": "Kinh tế phát triển về mọi mặt", "correct": false}], "type": "multi"}, {"id": 32, "question": "Những khó khăn của Việt Nam sau Cách mạng Tháng Tám năm 1945 là: (Chọn 2 đáp án đúng) (Sinh viên chọn 2 phương án đúng nhất)", "options": [{"key": "A", "text": "Các nước trên thế giới hầu hết công nhận sự tồn tại của Nhà nước Việt Nam dân chủ cộng hòa", "correct": false}, {"key": "B", "text": "Không có nước nào ủng hộ lập trường độc lập và công nhận pháp lý của Nhà nước Việt Nam dân chủ cộng hòa", "correct": true}, {"key": "C", "text": "Hệ thống chính quyền mới được thiết lập, còn rất non trẻ, thiếu thốn, yếu kém về nhiều mặt", "correct": true}, {"key": "D", "text": "Việt Nam nhận được sự viện trợ và giúp đỡ của bạn bè trên thế giới", "correct": false}], "type": "multi"}, {"id": 33, "question": "Kéo thả đáp án đúng vào cột dưới đây:", "type": "drag", "pairs": [["Phát động phong trào Bình dân học vụ", "1) Chống giặc dốt, xóa nạn mù chữ"], ["Toàn dân xây dựng nếp sống mới, đời sống văn hóa mới để đẩy lùi các tệ nạn hủ tục, thói quen cũ", "1) Chống giặc dốt, xóa nạn mù chữ"], ["Tăng gia sản xuất ngay", "2) Chống giặc đói, đẩy lùi nạn đói"], ["Lập hũ gạo tiết kiệm", "2) Chống giặc đói, đẩy lùi nạn đói"]]}, {"id": 34, "question": "Tìm ra đáp án ĐÚNG/SAI trong các nhận định về mục tiêu của cuộc kháng chiến giai đoạn 1945–1946 mà Đảng ta xác định:", "type": "tf", "statements": [{"text": "Đánh đổ thực dân Pháp xâm lược, giành nền độc lập, tự do, thống nhất hoàn toàn", "answer": "Đúng"}, {"text": "Xây dựng nền kinh tế xã hội chủ nghĩa", "answer": "Sai"}, {"text": "Xây dựng chế độ Tư bản chủ nghĩa", "answer": "Sai"}, {"text": "Vì nền tự do dân chủ và góp phần bảo vệ hòa bình thế giới", "answer": "Đúng"}]}, {"id": 35, "question": "Kéo thả đáp án đúng vào cột dưới đây:", "type": "drag", "pairs": [["Đem toàn bộ sức dân, tài dân, lực dân", "1) Kháng chiến toàn dân"], ["Động viên toàn dân tích cực tham gia kháng chiến", "1) Kháng chiến toàn dân"], ["Đánh địch trên mọi lĩnh vực không chỉ bằng quân sự mà cả chính trị, kinh tế, văn hóa, tư tưởng, ngoại giao", "2) Kháng chiến toàn diện"], ["Động viên và phát huy mọi tiềm năng, sức mạnh của dân tộc, mọi nguồn lực vật chất và tinh thần", "2) Kháng chiến toàn diện"]]}, {"id": 36, "question": "Xác định đáp án ĐÚNG/SAI trong các nhận định sau về nội dung: Năm 1945 chính phủ lâm thời họp phiên đầu tiên dưới sự chủ trì của Chủ tịch Hồ Chí Minh đã xác định nhiệm vụ trước mắt là:", "type": "tf", "statements": [{"text": "Diệt giặc đói, diệt giặc dốt và diệt giặc ngoại xâm.", "answer": "Đúng"}, {"text": "Tiêu diệt đế quốc Mỹ xâm lược.", "answer": "Sai"}, {"text": "Thực hiện xây dựng xây dựng đất nước theo chủ nghĩa tư bản.", "answer": "Sai"}, {"text": "Khẩn trương xây dựng một xã hội dân giàu nước mạnh, dân chủ, công bằng, văn minh.", "answer": "Sai"}]}, {"id": 37, "question": "Tìm ra đáp án ĐÚNG/SAI trong nội dung Chỉ thị Kháng chiến kiến quốc năm 1945 của Ban chấp hành trung ương Đảng:", "type": "tf", "statements": [{"text": "Củng cố và xây dựng Nhà nước phong kiến", "answer": "Sai"}, {"text": "Xóa bỏ cơ chế tập trung quan liêu, bao cấp", "answer": "Sai"}, {"text": "Chống giặc đói, đẩy lùi nạn đói là nhiệm vụ lớn, quan trọng, cấp bách lúc bấy giờ", "answer": "Đúng"}, {"text": "Khẩn trương xây dựng, củng cố chính quyền cách mạng", "answer": "Đúng"}]}, {"id": 38, "question": "Tìm ra đáp án ĐÚNG/SAI về những thuận lợi của Việt Nam sau cách mạng Tháng Tám năm 1945:", "type": "tf", "statements": [{"text": "Hệ thống chính quyền cách mạng mới được thiết lập, còn rất non trẻ, thiếu thốn, yếu kém về nhiều mặt.", "answer": "Sai"}, {"text": "Đảng Cộng sản trở thành Đảng cầm quyền lãnh đạo cách mạng trong cả nước.", "answer": "Đúng"}, {"text": "Các hủ tục lạc hậu, thói hư, tật xấu, tệ nạn xã hội chưa được khắc phục.", "answer": "Sai"}, {"text": "Hình thành hệ thống chính quyền cách mạng với bộ máy thống nhất từ cấp trung ương đến cơ sở, ra sức phục vụ lợi ích của Tổ quốc, nhân dân.", "answer": "Đúng"}]}, {"id": 39, "question": "Tìm ra đáp án ĐÚNG/SAI trong nội dung đường lối kháng chiến chống thực dân Pháp:", "type": "tf", "statements": [{"text": "Kêu gọi tất cả các giai cấp tham gia vào cuộc kháng chiến.", "answer": "Sai"}, {"text": "Chỉ tiến hành kháng chiến trên lĩnh vực văn hóa.", "answer": "Sai"}, {"text": "Kháng chiến dựa vào sức mình là chính.", "answer": "Đúng"}, {"text": "Tiến hành kháng chiến toàn dân, toàn diện lâu dài.", "answer": "Đúng"}]}, {"id": 40, "question": "Kéo thả đáp án đúng vào cột dưới đây:", "type": "drag", "pairs": [["Lấy thời gian là lực lượng vật chất chuyển hóa yếu thành mạnh", "1. Kháng chiến lâu dài"], ["Tranh thủ chớp thời cơ thúc đẩy cuộc kháng chiến có bước nhảy vọt về chất", "1. Kháng chiến lâu dài"], ["Đem toàn bộ sức dân, tài dân, lực dân", "2. Kháng chiến toàn dân"], ["Động viên toàn dân tích cực tham gia kháng chiến", "2. Kháng chiến toàn dân"]]}];
+const QUESTIONS_B4 = [{"id": 1, "question": "Sau 1954, Cương lĩnh của Trung ương Đảng đã xác định chủ trương chuyển miền Bắc sang giai đoạn mới khi:", "options": [{"key": "A", "text": "Kết thúc cách mạng dân chủ tư sản, mở đầu cuộc cách mạng xã hội chủ nghĩa", "correct": false}, {"key": "B", "text": "Kết thúc cách mạng dân tộc dân chủ nhân dân, mở đầu cách mạng dân chủ tư sản", "correct": false}, {"key": "C", "text": "Kết thúc cách mạng dân tộc dân chủ nhân dân, mở đầu cuộc cách mạng xã hội chủ nghĩa", "correct": true}, {"key": "D", "text": "Kết thúc cuộc cách mạng xã hội chủ nghĩa, mở đầu cuộc cách mạng dân tộc dân chủ nhân dân", "correct": false}], "type": "single"}, {"id": 2, "question": "Sau ngày hiệp định Giơnevơ (7/1954) được ký kết, đặc điểm lớn nhất của cách mạng Việt Nam là:", "options": [{"key": "A", "text": "Cả nước tiến lên con đường chủ nghĩa xã hội", "correct": false}, {"key": "B", "text": "Miền Nam đi theo con đường chủ nghĩa xã hội", "correct": false}, {"key": "C", "text": "Đất nước bị chia cắt làm hai miền, có hai chế độ chính trị khác nhau", "correct": true}, {"key": "D", "text": "Miền Bắc bị đế quốc Mỹ xâm lược", "correct": false}], "type": "single"}, {"id": 3, "question": "Sau 1954 Đế quốc Mỹ với âm mưu biến miền Nam Việt Nam thành:", "options": [{"key": "A", "text": "Căn cứ địa cách mạng của Pháp", "correct": false}, {"key": "B", "text": "Thuộc địa kiểu mới của đế quốc Mỹ", "correct": true}, {"key": "C", "text": "Tay sai của thực dân Pháp", "correct": false}, {"key": "D", "text": "Thành trì của chủ nghĩa xã hội", "correct": false}], "type": "single"}, {"id": 4, "question": "Ai là người soạn thảo: “Đề cương đường lối cách mạng Việt Nam ở miền Nam” (8/1956)?", "options": [{"key": "A", "text": "Phạm Văn Đồng", "correct": false}, {"key": "B", "text": "Lê Duẩn", "correct": true}, {"key": "C", "text": "Trường Chinh", "correct": false}, {"key": "D", "text": "Phạm Hùng", "correct": false}], "type": "single"}, {"id": 5, "question": "Đảng Cộng sản phát động cuộc kháng chiến chống đế quốc Mỹ trên phạm vi toàn quốc bắt đầu từ năm nào?", "options": [{"key": "A", "text": "1968", "correct": false}, {"key": "B", "text": "1970", "correct": false}, {"key": "C", "text": "1965", "correct": true}, {"key": "D", "text": "1973", "correct": false}], "type": "single"}, {"id": 6, "question": "Đường lối Cách mạng xã hội chủ nghĩa ở miền Bắc được thông qua tại Đại hội Đảng lần thứ mấy?", "options": [{"key": "A", "text": "Đại hội đại biểu toàn quốc lần thứ IV (12/1976)", "correct": false}, {"key": "B", "text": "Đại hội đại biểu toàn quốc lần thứ II (2/1951)", "correct": false}, {"key": "C", "text": "Đại hội đại biểu toàn quốc lần thứ V (3/1982)", "correct": false}, {"key": "D", "text": "Đại hội đại biểu toàn quốc lần thứ III (9/1960)", "correct": true}], "type": "single"}, {"id": 7, "question": "Đế quốc Mỹ đã quyết định đưa quân viễn chinh Mỹ và quân các nước đồng minh vào chiến trường miền Nam trong chiến lược chiến tranh nào?", "options": [{"key": "A", "text": "Chiến lược Việt Nam hóa chiến tranh", "correct": false}, {"key": "B", "text": "Chiến lược chiến tranh đơn phương", "correct": false}, {"key": "C", "text": "Chiến lược chiến tranh cục bộ", "correct": true}, {"key": "D", "text": "Chiến lược chiến tranh đặc biệt", "correct": false}], "type": "single"}, {"id": 8, "question": "Sự kiện chiến lược “Vịnh Bắc Bộ” ngày 5/8/1964 của đế quốc Mỹ nhằm mục đích gì?", "options": [{"key": "A", "text": "Đánh phá phong trào cách mạng ở miền Nam Việt Nam", "correct": false}, {"key": "B", "text": "Lấy cớ dùng hải quân và không quân đánh phá miền Bắc Việt Nam, thực hiện chiến tranh phá hoại lần thứ nhất", "correct": true}, {"key": "C", "text": "Đánh vào bệnh viện Bạch Mai", "correct": false}, {"key": "D", "text": "Đánh phá vào miền Trung của Việt Nam", "correct": false}], "type": "single"}, {"id": 9, "question": "Đế quốc Mỹ buộc phải chấm dứt không điều kiện đánh phá miền Bắc bằng không quân và hải quân vào thời gian nào?", "options": [{"key": "A", "text": "1966", "correct": false}, {"key": "B", "text": "1967", "correct": false}, {"key": "C", "text": "1965", "correct": false}, {"key": "D", "text": "1968", "correct": true}], "type": "single"}, {"id": 10, "question": "Khẩu hiệu: “Thần tốc, thần tốc hơn nữa, táo bạo táo bạo hơn nữa, tranh thủ từng giờ, từng phút xốc tới mặt trận, giải phóng miền Nam. Quyết chiến và toàn thắng” xuất hiện trong chiến dịch nào?", "options": [{"key": "A", "text": "Chiến dịch Tây Nguyên", "correct": false}, {"key": "B", "text": "Chiến dịch Huế - Đà Nẵng", "correct": false}, {"key": "C", "text": "Chiến dịch Điện Biên Phủ", "correct": false}, {"key": "D", "text": "Chiến dịch Hồ Chí Minh", "correct": true}], "type": "single"}, {"id": 11, "question": "Lá cờ chiến thắng đã được cắm trên Dinh Độc Lập vào ngày tháng năm nào?", "options": [{"key": "A", "text": "2/9/1975", "correct": false}, {"key": "B", "text": "1/6/1975", "correct": false}, {"key": "C", "text": "30/4/1975", "correct": true}, {"key": "D", "text": "1/5/1975", "correct": false}], "type": "single"}, {"id": 12, "question": "Miền Bắc được lập lại hòa bình sau sự kiện nào?", "options": [{"key": "A", "text": "Giải phóng hoàn toàn miền Nam thống nhất đất nước (30/4/1975)", "correct": false}, {"key": "B", "text": "“Điện Biên Phủ trên không” (12/1972)", "correct": false}, {"key": "C", "text": "Tổng tiến công nổi dậy tết Mậu Thân (31/1/1968)", "correct": false}, {"key": "D", "text": "Hiệp định Pari được ký kết (27/1/1973)", "correct": true}], "type": "single"}, {"id": 13, "question": "Vì sao nói thắng lợi của phong trào “Đồng Khởi” (1960) là bước nhảy vọt có ý nghĩa lịch sử của cách mạng miền Nam?", "options": [{"key": "A", "text": "Vì đã chuyển cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công", "correct": true}, {"key": "B", "text": "Vì đã đánh bại âm mưu xâm lược của đế quốc Mỹ", "correct": false}, {"key": "C", "text": "Vì đã đánh dấu sự thất bại hoàn toàn của đế quốc Mỹ ở miền Nam Việt Nam", "correct": false}, {"key": "D", "text": "Vì đã làm lung lay tận gốc chính quyền của Việt Nam Cộng hòa", "correct": false}], "type": "single"}, {"id": 14, "question": "Cuộc kháng chiến nào của Việt Nam đã làm thất bại âm mưu và thủ đoạn của chủ nghĩa đế quốc tiến công vào chủ nghĩa xã hội và cách mạng thế giới?", "options": [{"key": "A", "text": "Kháng chiến chống quân Nguyên – Mông", "correct": false}, {"key": "B", "text": "Kháng chiến chống phát xít Nhật", "correct": false}, {"key": "C", "text": "Kháng chiến chống Mỹ", "correct": true}, {"key": "D", "text": "Kháng chiến chống thực dân Pháp", "correct": false}], "type": "single"}, {"id": 15, "question": "Chọn câu trả lời đúng và đầy đủ nhất: Bài học kinh nghiệm của cuộc Tổng tiến công và nổi dậy mùa xuân năm 1975 đối với cách mạng Việt Nam hiện nay là:", "options": [{"key": "A", "text": "Coi trọng công tác xây dựng Đảng ở từng miền Bắc – Trung - Nam", "correct": false}, {"key": "B", "text": "Hết sức coi trọng công tác xây dựng Đảng, xây dựng lực lượng cách mạng ở miền Nam và lực lượng chiến đấu trong cả nước", "correct": true}, {"key": "C", "text": "Giương cao ngọn cờ độc lập dân tộc và lãnh đạo miền Nam tiến hành xây dựng chủ nghĩa xã hội", "correct": false}, {"key": "D", "text": "Giương cao ngọn cờ độc lập dân tộc và phát huy vai trò hậu phương miền Nam vững chắc", "correct": false}], "type": "single"}, {"id": 16, "question": "Sau 7/1954 Đảng ta xác định kẻ thù trực tiếp của nhân dân Việt Nam là:", "options": [{"key": "A", "text": "Chế độ Thực dân phong kiến", "correct": false}, {"key": "B", "text": "Thực dân Pháp", "correct": false}, {"key": "C", "text": "Đế quốc Mỹ", "correct": true}, {"key": "D", "text": "Phát xít Nhật", "correct": false}], "type": "single"}, {"id": 17, "question": "Mặt trận dân tộc giải phóng miền Nam Việt Nam ra đời khi nào?", "options": [{"key": "A", "text": "1960", "correct": true}, {"key": "B", "text": "1954", "correct": false}, {"key": "C", "text": "1965", "correct": false}, {"key": "D", "text": "1945", "correct": false}], "type": "single"}, {"id": 18, "question": "Năm 1960, Đại hội đại biểu toàn quốc lần thứ III của Đảng đã xác định mục tiêu trước mắt của cả nước là:", "options": [{"key": "A", "text": "Giải phóng miền Bắc, hòa bình, thống nhất Tổ quốc", "correct": false}, {"key": "B", "text": "Giải phóng miền Nam, hòa bình, thống nhất Tổ quốc", "correct": true}, {"key": "C", "text": "Xây dựng chủ nghĩa xã hội ở miền Nam", "correct": false}, {"key": "D", "text": "Giải phóng hai miền Nam – Bắc", "correct": false}], "type": "single"}, {"id": 19, "question": "Câu nói: “Chiến tranh có thể kéo dài 5 năm, 10 năm, 20 năm hoặc lâu hơn nữa... Hà Nội, Hải Phòng và một số thành phố, xí nghiệp có thể bị tàn phá, song nhân dân Việt Nam quyết không sợ! Không có gì quý hơn độc lập tự do” được Chủ tịch Hồ Chí Minh nói trong bài viết nào?", "options": [{"key": "A", "text": "Bản Di chúc của Chủ tịch Hồ Chí Minh", "correct": false}, {"key": "B", "text": "Lời kêu gọi toàn quốc kháng chiến (19/12/1946)", "correct": false}, {"key": "C", "text": "Lời kêu gọi kháng chiến chống Mỹ (17/7/1966)", "correct": true}, {"key": "D", "text": "Thư chúc Tết (1/1/1969)", "correct": false}], "type": "single"}, {"id": 20, "question": "Khẩu hiệu “Thóc không thiếu một cân, quân không thiếu một người” dùng để chỉ hoạt động nào sau đây:", "options": [{"key": "A", "text": "Miền bắc chống phá thực dân Pháp xâm lược", "correct": false}, {"key": "B", "text": "Sự gian khổ của miền Bắc khi chống lại chiến tranh phá hoại của đế quốc Mỹ", "correct": false}, {"key": "C", "text": "Sự chi viện của miền Nam cho miền Bắc chống chiến tranh phá hoại của đế quốc Mỹ", "correct": false}, {"key": "D", "text": "Sự chi viện của hậu phương miền Bắc đối với tiền tuyến miền Nam trong những năm kháng chiến chống Mỹ", "correct": true}], "type": "single"}, {"id": 21, "question": "Hiệp định Pari về chấm dứt chiến tranh lập lại hòa bình ở Việt Nam được ký khi nào?", "options": [{"key": "A", "text": "1972", "correct": false}, {"key": "B", "text": "1971", "correct": false}, {"key": "C", "text": "1973", "correct": true}, {"key": "D", "text": "1974", "correct": false}], "type": "single"}, {"id": 22, "question": "Đại hội đại biểu toàn quốc lần thứ III (9/1960) của Đảng Cộng sản đã đưa ra đường lối chiến lược chung của cách mạng cả nước là:", "options": [{"key": "A", "text": "Cách mạng tư sản dân quyền và thổ địa cách mạng", "correct": false}, {"key": "B", "text": "Cách mạng dân tộc dân chủ nhân dân", "correct": false}, {"key": "C", "text": "Tiến hành đồng thời và kết hợp chặt chẽ hai chiến lược cách mạng: Cách mạng xã hội chủ nghĩa ở miền Bắc và cách mạng dân tộc dân chủ nhân dân ở miền Nam", "correct": true}, {"key": "D", "text": "Tiến hành ba cuộc cách mạng: Cách mạng về quan hệ sản xuất, cách mạng khoa học kỹ thuật và cách mạng về tư tưởng văn hóa", "correct": false}], "type": "single"}, {"id": 23, "question": "Chiến dịch nào là chiến dịch mở đầu cho cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975?", "options": [{"key": "A", "text": "Chiến dịch Tây Nguyên", "correct": true}, {"key": "B", "text": "Chiến dịch Hồ Chí Minh", "correct": false}, {"key": "C", "text": "Chiến dịch Huế - Đà Nẵng", "correct": false}, {"key": "D", "text": "Chiến dịch Điện Biên Phủ", "correct": false}], "type": "single"}, {"id": 24, "question": "Bài học kinh nghiệm lãnh đạo nào của Đảng trong thời kỳ 1954-1975 có thể vận dụng trong giai đoạn hiện nay?", "options": [{"key": "A", "text": "Giương cao ngọn cờ độc lập dân tộc và thực hiện xây dựng hai miền Nam Bắc với các chế độ khác nhau", "correct": false}, {"key": "B", "text": "Giương cao ngọn cờ độc lập dân tộc và lãnh đạo miền Nam tiến hành xây dựng chủ nghĩa xã hội", "correct": false}, {"key": "C", "text": "Giương cao ngọn cờ độc lập dân tộc và chủ nghĩa xã hội nhằm phát huy sức mạnh toàn dân đánh Mỹ, cả nước đánh Mỹ", "correct": true}, {"key": "D", "text": "Giương cao ngọn cờ độc lập dân tộc và phát huy vai trò hậu phương miền Nam vững chắc", "correct": false}], "type": "single"}, {"id": 25, "question": "Thắng lợi nào của cách mạng Việt Nam đã mở ra kỷ nguyên mới cho dân tộc: kỷ nguyên cả nước hòa bình, thống nhất, cùng đi lên chủ nghĩa xã hội?", "options": [{"key": "A", "text": "Tổng tiến công và nổi dậy mùa xuân 1975", "correct": true}, {"key": "B", "text": "Chiến tranh cục bộ năm 1968", "correct": false}, {"key": "C", "text": "Thắng lợi cách mạng Tháng Tám 1945", "correct": false}, {"key": "D", "text": "Chiến dịch Điện Biên Phủ 1954", "correct": false}], "type": "single"}, {"id": 26, "question": "Hiệp định Giơnevơ về chấm dứt chiến tranh, lập lại hòa bình ở Đông Dương đã quy định:", "options": [{"key": "A", "text": "Pháp và các nước tham dự Hội nghị cam kết tôn trọng các quyền cơ bản của Việt Nam, Lào và Campuchia là độc lập, chủ quyền và toàn vẹn lãnh thổ, không can thiệp vào nội bộ của các nước đó", "correct": true}, {"key": "B", "text": "Nước Mỹ thay chân nước Pháp tiếp quản miền Nam Việt Nam, xây dựng chế độ mới ở niền Nam Việt Nam", "correct": false}, {"key": "C", "text": "Pháp công nhận Việt Nam, Lào, Campuchia là 3 nước tự do và cam kết ko can thiệp vào công việc của các nước này", "correct": false}, {"key": "D", "text": "Pháp công nhận sự tồn tại của nhà nước phong kiến Việt Nam, chế độ phong kiến mới do vua Bảo Đại là người đứng đầu", "correct": false}], "type": "single"}, {"id": 27, "question": "Trong quá trình chỉ đạo thực tiễn của Đảng Cộng sản cần tránh những biểu hiện nào?", "options": [{"key": "A", "text": "Lạc quan vào thành công", "correct": false}, {"key": "B", "text": "Tin vào tương lai tươi sáng", "correct": false}, {"key": "C", "text": "Tin tưởng vào thành công của cách mạng", "correct": false}, {"key": "D", "text": "Biểu hiện nóng vội, chủ quan, duy ý chí trong xây dựng chủ nghĩa xã hội", "correct": true}], "type": "single"}, {"id": 28, "question": "Chủ trương xuyên suốt quá trình lãnh đạo của Đảng Cộng sản Việt Nam trong cuộc kháng chiến chống Mỹ cứu nước và trong giai đoạn hiện nay là:", "options": [{"key": "A", "text": "Xây dựng chính quyền nhân dân", "correct": false}, {"key": "B", "text": "Giương cao ngọn cờ độc lập dân tộc và chủ nghĩa xã hội", "correct": true}, {"key": "C", "text": "Xây dựng chế độ xã hội mới", "correct": false}, {"key": "D", "text": "Giương cao tinh thần đấu tranh chống giặc nội xâm", "correct": false}], "type": "single"}, {"id": 29, "question": "Thắng lợi vĩ đại của cuộc Tổng tiến công và nổi dậy mùa xuân năm 1975 đã kết thúc cuộc cách mạng:", "options": [{"key": "A", "text": "Cách mạng tư sản trên phạm vi cả nước", "correct": false}, {"key": "B", "text": "Cách mạng xã hội chủ nghĩa trên phạm vi cả nước", "correct": false}, {"key": "C", "text": "Cách mạng dân tộc dân chủ nhân dân trên phạm vi cả nước", "correct": true}, {"key": "D", "text": "Cách mạng vô sản trên phạm vi cả nước", "correct": false}], "type": "single"}, {"id": 30, "question": "Những thuận lợi trong nước Sau ngày Hiệp định Giơnevơ được ký kết (7/1954) là: (Chọn 02 đáp án)\nSinh viên chọn 2 phương án đúng nhất", "options": [{"key": "A", "text": "Kinh tế miền Bắc nghèo nàn lạc hậu", "correct": false}, {"key": "B", "text": "Miền Bắc hoàn toàn giải phóng, làm căn cứ địa hậu phương cho cả nước", "correct": true}, {"key": "C", "text": "Nhân dân cả nước có ý chí độc lập thống nhất đất nước", "correct": true}, {"key": "D", "text": "Đất nước bị chia cắt làm hai miền, có chế độ chính trị khác nhau", "correct": false}], "type": "single"}, {"id": 31, "question": "Kéo thả đáp án đúng vào cột dưới đây: Sau năm 1954 tình hình đất nước Việt Nam có những thuận lợi và khó khăn là:", "type": "drag", "pairs": [["Thế và lực của cách mạng đã lớn mạnh hơn trước sau chín năm kháng chiến", "1) Những thuận lợi của Việt Nam sau 1954"], ["Miền Bắc hoàn toàn giải phóng, làm căn cứ địa hậu phương cho cả nước", "1) Những thuận lợi của Việt Nam sau 1954"], ["Đất nước chia làm hai miền, có chế độ chính trị khác nhau", "2) Những khó khăn của Việt Nam sau 1954"], ["Kinh tế miền Bắc nghèo nàn, lạc hậu", "2) Những khó khăn của Việt Nam sau 1954"]]}, {"id": 32, "question": "Đại hội III (1960) đã đề ra đường lối chung trong thời kỳ quá độ lên chủ nghĩa xã hội ở miền Bắc là: (Chọn 03 đáp án đúng)\nSinh viên chọn 3 phương án đúng nhất", "options": [{"key": "A", "text": "Đoàn kết toàn dân, phát huy truyền thống yêu nước, lao động cần cù của nhân dân", "correct": true}, {"key": "B", "text": "Xây dựng cuộc sống ấm no, hạnh phúc ở miền Bắc", "correct": true}, {"key": "C", "text": "Phát triển nền kinh tế tư bản chủ nghĩa ở miền Bắc", "correct": false}, {"key": "D", "text": "Đoàn kết với các nước xã hội chủ nghĩa, đưa miền Bắc tiến nhanh, tiến mạnh, tiến vững chắc", "correct": true}], "type": "single"}, {"id": 33, "question": "Điền từ còn thiếu vào chỗ trống để hoàn thiện câu nói sau trong Lời kêu gọi của chủ tịch Hồ Chí Minh, ngày 17/7/1966:\n\n\"Chiến tranh có thể kéo dài 5 năm, 10 năm, 20 năm hoặc lâu hơn nữa. Hà Nội, Hải Phòng và một số thành phố, xí nghiệp có thể bị tàn phá, song nhân dân Việt Nam quyết không sợ! Không có gì quý hơn _____, _____.\"", "type": "fillmulti", "answers": ["độc lập", "tự do"], "prompt": "Chọn từng cụm từ để điền vào các chỗ trống theo thứ tự.", "choices": ["độc lập", "tự do"]}, {"id": 34, "question": "Chọn đáp án 03 đáp án đúng về những phong trào thực hiện nghị quyết của Đảng và theo Lời kêu gọi của chủ tịch Hồ Chí Minh giai đoạn 1965 – 1968:\nSinh viên chọn 3 phương án đúng nhất", "options": [{"key": "A", "text": "Phong trào \"nhằm thẳng quân thù mà bắn\"", "correct": true}, {"key": "B", "text": "Phong trào \"Thanh niên làm theo lời Bác\"", "correct": false}, {"key": "C", "text": "Phong trào \"Tay cày, tay súng\"", "correct": true}, {"key": "D", "text": "Phong trào \"Ba sẵn sàng\"", "correct": true}], "type": "single"}, {"id": 35, "question": "Quân dân miền Bắc đã tập tan cuộc tập kích chiến lược bằng B52 trên bầu trời Hà Nội tạo nên trận “Điện Biên Phủ trên không” vào thời gian nào?", "options": [{"key": "A", "text": "1973", "correct": false}, {"key": "B", "text": "1972", "correct": true}, {"key": "C", "text": "1970", "correct": false}, {"key": "D", "text": "1971", "correct": false}], "type": "single"}, {"id": 36, "question": "Lựa chọn đáp án ĐÚNG/SAI trong nội dung sau khi miền bắc hoàn toàn giải phóng (1954), trung ương Đảng có chủ trương là:", "type": "tf", "statements": [{"text": "Xây dựng chế độ xã hội tư bản chủ nghĩa", "answer": "Sai"}, {"text": "Xây dựng chế độ chủ nghĩa xã hội ở miền Nam", "answer": "Sai"}, {"text": "Kết thúc cách mạng xã hội chủ nghĩa, tiến tới cuộc cách mạng dân tộc dân chủ nhân dân", "answer": "Sai"}, {"text": "Kết thúc cách mạng dân tộc dân chủ nhân dân, mở đầu cuộc cách mạng xã hội chủ nghĩa", "answer": "Đúng"}]}, {"id": 37, "question": "Hãy xác định đáp án ĐÚNG/SAI về vị trí, vai trò, nhiệm vụ cụ thể chiến lược cách mạng ở mỗi miền giai đoạn 1961 – 1965 là:", "type": "tf", "statements": [{"text": "Cách mạng xã hội chủ nghĩa ở miền Nam, tiến tới thống nhất đất nước", "answer": "Sai"}, {"text": "Cách mạng xã hội chủ nghĩa ở miền Bắc có nhiệm vụ xây dựng tiềm lực và bảo vệ căn cứ địa của cả nước, hậu thuẫn cho cách mạng miền Nam", "answer": "Đúng"}, {"text": "Cách mạng chủ nghĩa xã hội trên toàn lãnh thổ Việt Nam, hướng tới mục tiêu dân giàu nước mạnh", "answer": "Sai"}, {"text": "Cách mạng dân tộc dân chủ nhân dân ở miền Nam giữ vai trò quyết định trực tiếp đối với sự nghiệp giải phóng miền Nam, thực hiện hòa bình, thống nhất nước nhà", "answer": "Đúng"}]}, {"id": 38, "question": "Xác định đáp án ĐÚNG/SAI về tinh thần của nhân dân trong cuộc đấu tranh chống chiến tranh phá hoại của đế quốc Mỹ xâm lược:", "type": "tf", "statements": [{"text": "“Vì chủ nghĩa xã hội”", "answer": "Đúng"}, {"text": "“Tất cả vì miền Nam ruột thịt”", "answer": "Đúng"}, {"text": "“Quyết tâm đánh thắng giặc Mỹ xâm lược”", "answer": "Đúng"}, {"text": "“Đấu tranh vì giai cấp công – nông”", "answer": "Sai"}]}, {"id": 39, "question": "Sau ngày Hiệp định Giơnevơ được ký kết (7/1954) tình hình đất nước ta là: (Chọn 02 đáp án đúng)", "options": [{"key": "A", "text": "Miền Nam trở thành thuộc địa kiểu mới của đế quốc Mỹ", "correct": true}, {"key": "B", "text": "Cả nước được hoàn toàn thống nhất và độc lập", "correct": false}, {"key": "C", "text": "Miền Bắc phát triển theo chế độ tư bản chủ nghĩa", "correct": false}, {"key": "D", "text": "Miền Bắc được hoàn toàn giải phóng phát triển theo con đường xã hội chủ nghĩa", "correct": true}], "type": "single"}, {"id": 40, "question": "Lựa chọn đáp án ĐÚNG/SAI trong nhiệm vụ chủ yếu của Đảng, Chính phủ đề ra sau 1954 là:", "type": "tf", "statements": [{"text": "Tăng cường và mở rộng hoạt động quan hệ quốc tế", "answer": "Đúng"}, {"text": "Miền Bắc hàn gắn vết thương chiến tranh, phục hồi kinh tế quốc dân, ổn định đời sống nhân dân", "answer": "Đúng"}, {"text": "Đưa miền Nam tiến lên xây dựng chủ nghĩa xã hội", "answer": "Sai"}, {"text": "Phát triển nền kinh tế - xã hội ở miền Nam", "answer": "Sai"}]}];
+const QUESTIONS_PTYC = [{"id": 1, "question": "Kỹ nghệ yêu cầu (Requirements Engineering) KHÔNG bao gồm hoạt động nào sau đây?", "options": [{"key": "A", "text": "Quản lý thay đổi yêu cầu (Requirement Change Management)", "correct": false}, {"key": "B", "text": "Đặc tả yêu cầu (Requirements Specification)", "correct": false}, {"key": "C", "text": "Thu thập yêu cầu (Elicitation)", "correct": false}, {"key": "D", "text": "Lập trình giao diện người dùng (UI Programming)", "correct": true}], "type": "single"}, {"id": 2, "question": "Hai mảng chính của Kỹ nghệ yêu cầu là gì?", "options": [{"key": "A", "text": "Đặc tả yêu cầu và Lập trình", "correct": false}, {"key": "B", "text": "Phát triển yêu cầu và Quản lý yêu cầu", "correct": true}, {"key": "C", "text": "Phân tích nghiệp vụ và Thiết kế hệ thống", "correct": false}, {"key": "D", "text": "Thu thập yêu cầu và Kiểm thử yêu cầu", "correct": false}], "type": "single"}, {"id": 3, "question": "Quy tắc 1:10:100 trong RE nói về điều gì?", "options": [{"key": "A", "text": "Số lượng yêu cầu tối đa cho dự án: nhỏ : vừa : lớn", "correct": false}, {"key": "B", "text": "Tỉ lệ chi phí sửa lỗi yêu cầu tăng dần qua các giai đoạn: phân tích : phát triển : triển khai", "correct": true}, {"key": "C", "text": "Tỉ lệ phân bổ thời gian cho ba pha: elicitation : analysis : specification", "correct": false}, {"key": "D", "text": "Tỉ lệ số lượng yêu cầu cần thu thập từ mỗi stakeholder tăng qua các giai đoạn: phân tích : thiết kế : lập trình", "correct": false}], "type": "single"}, {"id": 4, "question": "Trong mô hình Agile/Scrum, yêu cầu được quản lý chủ yếu dưới dạng _______?", "options": [{"key": "A", "text": "Fully-dressed Use Case", "correct": false}, {"key": "B", "text": "User story trong Product Backlog", "correct": true}, {"key": "C", "text": "Business Requirements Document (BRD)", "correct": false}, {"key": "D", "text": "Software Requirements Specification (SRS)", "correct": false}], "type": "single"}, {"id": 5, "question": "Yêu cầu phi chức năng (Non-functional Requirement) mô tả điều gì?", "options": [{"key": "A", "text": "Hệ thống do ai xây dựng, và khi nào xây dựng", "correct": false}, {"key": "B", "text": "Hệ thống phải làm gì", "correct": false}, {"key": "C", "text": "Hệ thống tốn bao nhiêu tiền xây dựng", "correct": false}, {"key": "D", "text": "Hệ thống phải như thế nào", "correct": true}], "type": "single"}, {"id": 6, "question": "Phát biểu nào mô tả ĐÚNG NHẤT mối quan hệ giữa ba mức yêu cầu: Mức yêu cầu nghiệp vụ (Business), mức yêu cầu người dùng (User), và mức yêu cầu hệ thống (System)?", "options": [{"key": "A", "text": "Mức User bắt buộc, hai mức còn lại tùy chọn", "correct": false}, {"key": "B", "text": "Mức Business chi tiết nhất, mức System khái quát nhất", "correct": false}, {"key": "C", "text": "Ba mức độc lập, không liên quan đến nhau", "correct": false}, {"key": "D", "text": "Mức Business khái quát nhất, và yêu cầu được cụ thể hóa dần qua mức User đến mức System", "correct": true}], "type": "single"}, {"id": 7, "question": "Xét yêu cầu: \"Hệ thống phải phản hồi trong vòng dưới 2 giây với 5.000 người dùng đồng thời\". Cho biết yêu cầu này thuộc loại nào trong FURPS+?", "options": [{"key": "A", "text": "Functionality", "correct": false}, {"key": "B", "text": "Reliability", "correct": false}, {"key": "C", "text": "Performance", "correct": true}, {"key": "D", "text": "Usability", "correct": false}], "type": "single"}, {"id": 8, "question": "Kỹ thuật Prompt Engineering mà \"Cung cấp 2–3 ví dụ về định dạng đầu ra mong muốn trong prompt\" được gọi là: ________?", "options": [{"key": "A", "text": "Chain-of-thought prompting", "correct": false}, {"key": "B", "text": "Role-based prompting", "correct": false}, {"key": "C", "text": "Few-shot prompting", "correct": true}, {"key": "D", "text": "Constraint-based prompting", "correct": false}], "type": "single"}, {"id": 9, "question": "Mối quan hệ giữa AI và RE được mô tả là: ________?", "options": [{"key": "A", "text": "Không có mối quan hệ nào", "correct": false}, {"key": "B", "text": "Một chiều: RE phục vụ AI", "correct": false}, {"key": "C", "text": "Hai chiều: AI cho RE và RE cho AI systems", "correct": true}, {"key": "D", "text": "Một chiều: AI phục vụ RE", "correct": false}], "type": "single"}, {"id": 10, "question": "Hãy điền đáp án Đúng hoặc Sai cho mỗi phát biểu dưới đây?", "type": "tfinput", "statements": [{"text": "Trong RUP, RE tập trung chủ yếu ở pha Construction.", "answer": "Sai"}, {"text": "Trong DevOps, yêu cầu được kiểm chứng liên tục trong CI/CD pipeline.", "answer": "Đúng"}, {"text": "Trong Waterfall, toàn bộ RE được thực hiện ở giai đoạn đầu dự án.", "answer": "Đúng"}, {"text": "Trong Agile, yêu cầu được khám phá tăng dần qua từng sprint.", "answer": "Đúng"}]}, {"id": 11, "question": "Hãy điền đáp án Đúng, hoặc Sai cho mỗi phát biểu về Ba nguyên tắc cốt lõi của RE?", "type": "tfinput", "statements": [{"text": "“Làm đúng ngay từ đầu” có nghĩa là cố gắng dự đoán mọi thứ trong tương lai.", "answer": "Sai"}, {"text": "Giao tiếp là trung tâm của RE — BA/RE là cầu nối giữa thế giới nghiệp vụ và kỹ thuật.", "answer": "Đúng"}, {"text": "Mỗi yêu cầu viết ra phải trả lời được câu hỏi: “Làm thế nào để biết yêu cầu này đã được thực hiện đúng?”.", "answer": "Đúng"}, {"text": "RE chỉ quan trọng trong mô hình Waterfall, không cần thiết trong Agile.", "answer": "Sai"}]}, {"id": 12, "question": "Các phát biểu sau đây đúng hay sai?", "type": "tfinput", "statements": [{"text": "LLM không thể đóng vai trò “người phỏng vấn ảo”, không thể đặt câu hỏi thăm dò để làm rõ yêu cầu mơ hồ. Chỉ con người mới có thể làm điều này.", "answer": "Sai"}, {"text": "LLM có khả năng phân loại tự động yêu cầu theo FURPS+, phát hiện xung đột và trùng lặp giữa các yêu cầu, đề xuất phân rã yêu cầu từ mức NEED xuống FEAT và UC theo Tháp yêu cầu.", "answer": "Đúng"}, {"text": "AI có thể hỗ trợ phân tích tự động phản hồi người dùng từ nhiều kênh (app reviews, support tickets, mạng xã hội, khảo sát) để trích xuất các nhu cầu ẩn (latent needs) mà người dùng không phát biểu trực tiếp.", "answer": "Đúng"}, {"text": "AI không thể hỗ trợ phân tích tính khả thi và ước lượng độ phức tạp dựa trên dữ liệu lịch sử.", "answer": "Sai"}]}, {"id": 13, "question": "Các phát biểu sau đây đúng hay sai? (nhập đáp án Đúng, hoặc Sai)", "type": "tfinput", "statements": [{"text": "LLM có thể mô phỏng “góc nhìn stakeholder” để kiểm tra xem một tập yêu cầu có bỏ sót nhu cầu của nhóm người dùng nào không.", "answer": "Đúng"}, {"text": "AI không thay thế được việc ra quyết định và phán đoán nghiệp vụ.", "answer": "Đúng"}, {"text": "LLM có thể sinh bản nháp SRS từ danh sách UC, viết user story theo chuẩn INVEST, tự động tạo acceptance criteria, và kiểm tra tính nhất quán giữa các phần của tài liệu đặc tả.", "answer": "Đúng"}, {"text": "AI không thể hỗ trợ kiểm tra tự động các tiêu chuẩn chất lượng (SMART, INVEST), phát hiện yêu cầu mơ hồ hoặc không kiểm chứng được.", "answer": "Sai"}]}, {"id": 14, "question": "Các phát biểu sau đây đúng hay sai? (nhập đáp án Đúng, hoặc Sai)", "type": "tfinput", "statements": [{"text": "Jira chưa có tính năng nào tích hợp AI để sinh mô tả issue và gợi ý người được gán.", "answer": "Sai"}, {"text": "Vai trò của người làm RE không biến mất — nó chuyển dịch: từ việc tự tay làm mọi thứ sang việc định hướng, kiểm chứng và ra quyết định dựa trên đầu ra do AI hỗ trợ.", "answer": "Đúng"}, {"text": "AI áp dụng trong RE hiện nay là công cụ hỗ trợ (augmentation), không phải thay thế (automation).", "answer": "Đúng"}, {"text": "AI có thể dự đoán tác động của thay đổi yêu cầu (impact analysis), tự động phân loại và ưu tiên change request, phát hiện requirement bị “mồ côi” trong pipeline CI/CD.", "answer": "Đúng"}]}, {"id": 15, "question": "Các phát biểu sau đây đúng hay sai?", "type": "tfinput", "statements": [{"text": "AI có thể “đọc vị” ngôn ngữ cơ thể của Stakeholder trong một buổi phỏng vấn.", "answer": "Sai"}, {"text": "AI có thể thay thế con người bằng việc ngồi với một stakeholder đang tức giận, lắng nghe và xoa dịu họ.", "answer": "Sai"}, {"text": "AI không thể xây dựng lòng tin với khách hàng.", "answer": "Đúng"}, {"text": "Non-deterministic behavior nghĩa là cùng đầu vào LLM có thể cho đầu ra khác nhau.", "answer": "Đúng"}]}, {"id": 16, "question": "Các phát biểu sau đây đúng hay sai?", "type": "tfinput", "statements": [{"text": "Một yêu cầu phát biểu tốt cần đạt được các tiêu chí: cần thiết, rõ ràng, kiểm chứng được và khả thi.", "answer": "Đúng"}, {"text": "Yêu cầu “Giao diện phải thân thiện” là một yêu cầu chức năng phát biểu tốt, không chứa từ ngữ gây mơ hồ.", "answer": "Sai"}, {"text": "“Hệ thống phải chạy nhanh” là một yêu cầu được phát biểu tốt, rõ ràng, có thể nghiệm thu.", "answer": "Sai"}, {"text": "Mỗi yêu cầu nghiệp vụ thường được cụ thể hóa bởi một hoặc nhiều yêu cầu người dùng.", "answer": "Đúng"}]}, {"id": 17, "question": "Kéo/Thả thông tin thích hợp vào các chỗ trống trong phát biểu sau:\nChi phí để sửa một lỗi yêu cầu tăng theo cấp số nhân khi nó được phát hiện càng muộn. Quy tắc ___(1)___ minh họa cho điều này, cụ thể ___(2)____ .", "type": "drag", "pairs": [["5 (phân tích):10 (đặc tả):15 (tư liệu hóa)", "5:10:15"], ["1:10:100", "1 (phân tích) : 10 (phát triển) : 100 (triển khai)"]]}, {"id": 18, "question": "Hãy kéo / thả để ghép “Loại yêu cầu” với “Câu hỏi mà nó trả lời”?", "type": "drag", "pairs": [["Business Requirements", "Tại sao chúng ta xây dựng hệ thống này?"], ["User Requirements", "Người dùng cần làm gì với hệ thống?"]]}, {"id": 19, "question": "Kéo/Thả thông tin thích hợp vào các chỗ trống trong phát biểu sau:\nPrompt engineering là kỹ năng thiết kế câu lệnh đầu vào cho LLM để đạt được đầu ra mong muốn. Mô hình RICE bao gồm: R - Role, I - Instruction, C - ___(1)___, E - ___(2)___.", "type": "drag", "pairs": [["Context", "(1)"], ["Examples", "(2)"], ["Exercise", "(không dùng)"], ["Content", "(không dùng)"]]}, {"id": 20, "question": "Xét yêu cầu: \"Hệ thống phải sử dụng cơ sở dữ liệu PostgreSQL\". Hãy cho biết yêu cầu này thuộc loại nào?", "options": [{"key": "A", "text": "Ràng buộc thiết kế (Design Constraint)", "correct": true}, {"key": "B", "text": "Yêu cầu nghiệp vụ (Business Requirement)", "correct": false}, {"key": "C", "text": "Yêu cầu về khả dụng (Usability Requirement)", "correct": false}, {"key": "D", "text": "Yêu cầu chức năng (Functional Requirement)", "correct": false}], "type": "single"}, {"id": 21, "question": "Phát biểu nào là SAI về vai trò của trí tuệ nhân tạo (AI) trong kỹ nghệ yêu cầu (RE)?", "options": [{"key": "A", "text": "AI có thể phân tích sentiment từ phản hồi người dùng", "correct": false}, {"key": "B", "text": "AI có thể hỗ trợ phát hiện yêu cầu trùng lặp (phần cuối văn bản bị khuất)", "correct": false}, {"key": "C", "text": "AI có thể thay thế hoàn toàn BA/RE trong mọi dự án lớn, kể cả các dự án cần độ bảo mật cao", "correct": true}, {"key": "D", "text": "AI có thể hỗ trợ sinh bản nháp SRS từ danh sách... (phần cuối văn bản bị khuất)", "correct": false}], "type": "single"}, {"id": 22, "question": "Báo cáo CHAOS của Standish Group liên tục xếp yếu tố nào trong top nguyên nhân thất bại dự án?", "options": [{"key": "A", "text": "Phần cứng không đáp ứng", "correct": false}, {"key": "B", "text": "Thiếu ngân sách", "correct": false}, {"key": "C", "text": "Yêu cầu không đầy đủ", "correct": true}, {"key": "D", "text": "Lỗi lập trình", "correct": false}], "type": "single"}, {"id": 23, "question": "Kéo/Thả để ghép mô hình SDLC với cách tổ chức hoạt động RE trong mô hình đó:", "type": "drag", "pairs": [["Agile/Scrum", "RE khám phá dần các yêu cầu qua sprint, user story lưu trong backlog."], ["RUP", "RE tập trung ở pha Elaboration, dùng Use Case làm trung tâm."]]}, {"id": 24, "question": "Mô hình FURPS+ nhóm các yêu cầu phi chức năng thành bao nhiêu loại chính (không tính dấu \"+\")?", "options": [{"key": "A", "text": "5 loại", "correct": true}, {"key": "B", "text": "6 loại", "correct": false}, {"key": "C", "text": "7 loại", "correct": false}, {"key": "D", "text": "3 loại", "correct": false}], "type": "single"}, {"id": 25, "question": "Kéo/Thả thông tin thích hợp vào các chỗ trống trong phát biểu sau:\n“Yêu cầu nghiệp vụ (Business Requirements) trả lời câu hỏi: \"___(1)___\" và thường được thể hiện trong tài liệu ___(2)___”", "type": "drag", "pairs": [["Tại sao chúng ta xây dựng hệ thống này?", "(1)"], ["BRD (Business Requirements Document)", "(2)"], ["UC specification", "(không dùng)"], ["Hệ thống này bao gồm những tính năng gì?", "(không dùng)"]]}];
+const QUESTIONS_B5 = [{"id":1,"question":"Đại hội nào của Đảng Cộng sản Việt Nam đã tổng kết nguyên nhân thắng lợi, ý nghĩa lịch sử và những kinh nghiệm của cuộc kháng chiến chống Mỹ, cứu nước?","options":[{"key":"A","text":"Đại hội III","correct":false},{"key":"B","text":"Đại hội V","correct":false},{"key":"C","text":"Đại hội IV","correct":true},{"key":"D","text":"Đại hội VI","correct":false}],"type":"single"},{"id":2,"question":"Tên nước Cộng hòa Xã hội chủ nghĩa Việt Nam ra đời từ khi nào?","options":[{"key":"A","text":"Tại Đại hội đại biểu toàn quốc lần thứ IV của Đảng (12/1976)","correct":false},{"key":"B","text":"Trong “Tuyên ngôn độc lập” (02/09/1945)","correct":false},{"key":"C","text":"Tại Hội nghị lần thứ 24 Ban Chấp hành Trung ương Đảng (9/1975)","correct":false},{"key":"D","text":"Tại Kì họp đầu tiên Quốc hội khóa VI (7/1976)","correct":true}],"type":"single"},{"id":3,"question":"Một trong những đặc điểm lớn của cách mạng Việt Nam trong giai đoạn mới được đặt ra trong Đại hội lần thứ IV (1976) của Đảng ta là:","options":[{"key":"A","text":"Nền kinh tế phổ biến sản xuất nhỏ tiến thẳng lên chủ nghĩa xã hội, bỏ qua giai đoạn phát triển tư bản chủ nghĩa","correct":true},{"key":"B","text":"Nền kinh tế đạt được nhiều thành tựu rực rỡ","correct":false},{"key":"C","text":"Thực hiện nền kinh tế tập trung, quan liêu, bao cấp","correct":false},{"key":"D","text":"Miền Bắc bắt tay vào xây dựng chủ nghĩa xã hội","correct":false}],"type":"single"},{"id":4,"question":"Ngày 25/4/1976, ở Việt Nam đã diễn ra sự kiện lịch sử quan trọng gì?","options":[{"key":"A","text":"Hội nghị hiệp thương chính trị thống nhất đất nước","correct":false},{"key":"B","text":"Kì họp thứ nhất Quốc hội khóa VI","correct":false},{"key":"C","text":"Tổng tuyển cử bầu Quốc hội chung","correct":true},{"key":"D","text":"Đại hội đại biểu toàn quốc lần thứ IV của Đảng Cộng sản Việt Nam","correct":false}],"type":"single"},{"id":5,"question":"Nội dung nào dưới đây không phải là ý nghĩa của việc hoàn thành thống nhất đất nước về mặt nhà nước?","options":[{"key":"A","text":"Tạo khả năng to lớn để bảo vệ tổ quốc và mở rộng quan hệ ngoại giao","correct":false},{"key":"B","text":"Tiếp tục hoàn thành thống nhất đất nước trên tất cả các lĩnh vực","correct":false},{"key":"C","text":"Hoàn thành cách mạng xã hội chủ nghĩa","correct":true},{"key":"D","text":"Hoàn thành cách mạng dân tộc dân chủ nhân dân","correct":false}],"type":"single"},{"id":6,"question":"Đâu không phải là thuận lợi cơ bản của Việt Nam sau năm 1975?","options":[{"key":"A","text":"Các thế lực thù địch chống phá cách mạng đã được dẹp yên","correct":true},{"key":"B","text":"Đất nước đã hoà bình, thống nhất","correct":false},{"key":"C","text":"Uy tín Việt Nam trên thế giới được nâng cao","correct":false},{"key":"D","text":"Cách mạng dân tộc dân chủ nhân dân hoàn thành trên phạm vi cả nước","correct":false}],"type":"single"},{"id":7,"question":"Nội dung nào dưới đây phản ánh không đúng về ý nghĩa của việc hoàn thành thống nhất đất nước về mặt nhà nước (1975 - 1976)?","options":[{"key":"A","text":"Tạo điều kiện thuận lợi để tiếp tục hoàn thành thống nhất trên các lĩnh vực còn lại","correct":false},{"key":"B","text":"Tạo điều kiện thuận lợi để Việt Nam gia nhập ASEAN","correct":true},{"key":"C","text":"Tạo nên những khả năng to lớn để bảo vệ Tổ quốc và mở rộng quan hệ quốc tế","correct":false},{"key":"D","text":"Tạo nên sức mạnh tổng hợp cho cả dân tộc","correct":false}],"type":"single"},{"id":8,"question":"So với việc ưu tiên phát triển công nghiệp nặng được đề ra trong Đại hội IV năm 1976, trong giai đoạn hiện nay, đường lối phát triển kinh tế đặt ra ưu tiên phát triển:","options":[{"key":"A","text":"Công nghiệp nhẹ","correct":false},{"key":"B","text":"Nông nghiệp","correct":false},{"key":"C","text":"Phát triển kinh tế công - nông - thương nghiệp, dịch vụ một cách hợp lý","correct":true},{"key":"D","text":"Công nghiệp nặng","correct":false}],"type":"single"},{"id":9,"question":"Quân đội nhân dân Việt Nam đã giúp các lực lượng cách mạng Cam-pu-chia giải phóng thủ đô Phnôm Pênh vào thời gian nào?","options":[{"key":"A","text":"Ngày 17/2/1979","correct":false},{"key":"B","text":"Ngày 22/12/1978","correct":false},{"key":"C","text":"Ngày 7/1/1979","correct":true},{"key":"D","text":"Ngày 18/3/1979","correct":false}],"type":"single"},{"id":10,"question":"Hội nghị nào của Ban chấp hành Trung ương Đảng khóa V quyết định phải dứt khoát xóa bỏ cơ chế tập trung quan liêu bao cấp, thực hiện hạch toán kinh doanh xã hội chủ nghĩa?","options":[{"key":"A","text":"Hội nghị Bộ chính trị (4/1988)","correct":false},{"key":"B","text":"Hội nghị lần thứ tám (6/1985)","correct":false},{"key":"C","text":"Hội nghị lần thứ chín (12/1985)","correct":false},{"key":"D","text":"Hội nghị lần thứ mười (5/1986)","correct":true}],"type":"single"},{"id":11,"question":"Sau đại thắng mùa Xuân 1975, nhiệm vụ cấp thiết hàng đầu của cả nước ta là gì?","options":[{"key":"A","text":"Thống nhất nước nhà về mặt Nhà nước","correct":true},{"key":"B","text":"Mở rộng quan hệ giao lưu với các nước","correct":false},{"key":"C","text":"Khắc phục hậu quả chiến tranh và phát triển kinh tế","correct":false},{"key":"D","text":"Ổn định tình hình chính trị - xã hội ở miền Nam","correct":false}],"type":"single"},{"id":12,"question":"Từ năm 1946 đến 1980, đã ba lần Quốc hội thông qua Hiến pháp, đó là những Hiến pháp nào?","options":[{"key":"A","text":"Hiến pháp 1946; Hiến pháp 1976; Hiến pháp 1980","correct":false},{"key":"B","text":"Hiến pháp 1946; Hiến pháp 1960; Hiến pháp 1980","correct":false},{"key":"C","text":"Hiến pháp 1946; Hiến pháp 1975; Hiến pháp 1980","correct":false},{"key":"D","text":"Hiến pháp 1946; Hiến pháp 1959; Hiến pháp 1980","correct":true}],"type":"single"},{"id":13,"question":"Chọn các đáp án đúng trong những đáp án dưới đây: Mục tiêu cơ bản của kế hoạch phát triển kinh tế và văn hóa (1976 - 1980) là: (Hãy chọn 2 đáp án đúng nhất !)","options":[{"key":"A","text":"Cải tạo xã hội chủ nghĩa trong các vùng mới giải phóng ở miền Nam","correct":false},{"key":"B","text":"Xây dựng một bước cơ sở vật chất - kĩ thuật của chủ nghĩa xã hội","correct":true},{"key":"C","text":"Thực hiện đường lối đổi mới","correct":false},{"key":"D","text":"Cải thiện một bước đời sống vật chất và văn hóa của nhân dân lao động","correct":true}],"type":"multi"},{"id":14,"question":"Nền kinh tế của ta sau 5 năm vẫn còn mất cân đối, sản xuất phát triển chậm, thu nhập quốc dân và năng suất lao động thấp, đời sống nhân dân còn gặp nhiều khó khăn. Đó là những hạn chế của thời kì nào?","options":[{"key":"A","text":"Thực hiện kế hoạch 5 năm (1981 - 1985)","correct":false},{"key":"B","text":"Thực hiện kế hoạch 5 năm (1976 - 1980)","correct":true},{"key":"C","text":"Thời kì khôi phục kinh tế miền Bắc (1968 - 1973)","correct":false},{"key":"D","text":"Thực hiện kế hoạch 5 năm lần 1 (1960 - 1965)","correct":false}],"type":"single"},{"id":15,"question":"Nội dung nào không phản ánh tình trạng khủng hoảng trầm trọng về kinh tế đất nước ta trong thời kì 1980 - 1985?","options":[{"key":"A","text":"Văn hóa - giáo dục chưa được coi trọng","correct":true},{"key":"B","text":"Vấn đề lương thực chưa được giải quyết","correct":false},{"key":"C","text":"Hàng tiêu dùng còn khan hiếm","correct":false},{"key":"D","text":"Đời sống nhân dân còn khó khăn, chưa ổn định","correct":false}],"type":"single"},{"id":16,"question":"Đại hội lần thứ IV của Đảng họp trong thời gian nào?","options":[{"key":"A","text":"Tháng 4/1975","correct":false},{"key":"B","text":"Tháng 12/1976","correct":true},{"key":"C","text":"Tháng 12/1975","correct":false},{"key":"D","text":"Tháng 4/1977","correct":false}],"type":"single"},{"id":17,"question":"Chủ trương quan trọng nhất đặt ra trong Hội nghị lần thứ 24 Ban Chấp hành Trung ương Đảng khóa III (8/1975)?","options":[{"key":"A","text":"Tập trung xây dựng chủ nghĩa xã hội ở miền Bắc","correct":false},{"key":"B","text":"Tích cực, khẩn trương hoàn thành thống nhất nước nhà","correct":true},{"key":"C","text":"Thực hiện đường lối đổi mới","correct":false},{"key":"D","text":"Tập trung lực lượng đánh Mỹ cứu nước","correct":false}],"type":"single"},{"id":18,"question":"Quốc hội nước Việt Nam thống nhất ra đời sau cuộc Tổng tuyển cử bầu Quốc hội chung của cả nước (25/4/1976) là Quốc hội khoá mấy?","options":[{"key":"A","text":"Khoá IV","correct":false},{"key":"B","text":"Khoá V","correct":false},{"key":"C","text":"Khoá VII","correct":false},{"key":"D","text":"Khoá VI","correct":true}],"type":"single"},{"id":19,"question":"Nội dung Hội nghị Trung ương 8 (6/1985) là gì?","options":[{"key":"A","text":"a. Giao quyền chủ động sản xuất kinh doanh và quyền tự chủ về tài chính cho các doanh nghiệp quốc doanh","correct":false},{"key":"B","text":"Giải quyết vấn đề phân phối lưu thông","correct":false},{"key":"C","text":"Xóa bỏ cơ chế tập trung, quan liêu bao cấp","correct":true},{"key":"D","text":"Khoán sản phẩm cho người lao động","correct":false}],"type":"single"},{"id":20,"question":"Nguyên nhân chủ yếu dẫn đến sự khủng hoảng trầm trọng về kinh tế - xã hội trong những năm 1980 - 1985?","options":[{"key":"A","text":"Do chính sách cấm vận của Mĩ","correct":false},{"key":"B","text":"Do sai lầm, khuyết điểm trong việc lãnh đạo, quản lí","correct":true},{"key":"C","text":"Do hậu quả chiến tranh","correct":false},{"key":"D","text":"Do quan hệ giữa Việt Nam và Trung Quốc không bình thường","correct":false}],"type":"single"},{"id":21,"question":"Tại Đại hội Đảng V, nội dung, bước đi, cách làm để thực hiện công nghiệp hóa xã hội chủ nghĩa trong chặng đường đầu tiên của thời kỳ quá độ lên CNXH ở nước ta được xác định là:","options":[{"key":"A","text":"Đổi mới cơ chế quản lý kinh tế, giải quyết vấn đề phân phối và lưu thông","correct":false},{"key":"B","text":"Tập trung phát triển nông nghiệp, coi nông nghiệp là mặt trận hàng đầu","correct":true},{"key":"C","text":"Đầu tư cơ sở vật chất kỹ thuật cho phát triển công nghiệp nhẹ","correct":false},{"key":"D","text":"Phát triển nền kinh tế nhiều thành phần dưới sự điều tiết của nhà nước","correct":false}],"type":"single"},{"id":22,"question":"Một trong những nhiệm vụ cơ bản của kế hoạch phát triển kinh tế và văn hóa (1976 - 1980) là gì?","options":[{"key":"A","text":"Thực hiện đổi mới","correct":false},{"key":"B","text":"Xây dựng nền kinh tế nhiều thành phần","correct":false},{"key":"C","text":"Xây dựng cơ sở vật chất-kỹ thuật của chủ nghĩa xã hội","correct":true},{"key":"D","text":"Xây dựng nền văn hóa đậm đà bản sắc văn hóa dân tộc","correct":false}],"type":"single"},{"id":23,"question":"Trong những năm đầu sau kháng chiến chống Mỹ thắng lợi, nhiệm vụ trọng tâm của Việt Nam là:","options":[{"key":"A","text":"Đi lên xây dựng CNXH","correct":false},{"key":"B","text":"Thành lập chính quyền ở những vùng mới giải phóng","correct":false},{"key":"C","text":"Xây dựng và củng cố chính quyền cách mạng","correct":false},{"key":"D","text":"Hoàn thành thống nhất đất nước về mặt nhà nước","correct":true}],"type":"single"},{"id":24,"question":"Đại hội lần thứ IV của Đảng đã xác định mục tiêu bao trùm của cách mạng xã hội chủ nghĩa ở Việt Nam là?","options":[{"key":"A","text":"Xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc","correct":false},{"key":"B","text":"Hoàn thành cuộc cách mạng dân chủ nhân dân","correct":false},{"key":"C","text":"Hoàn thành cách mạng xã hội chủ nghĩa","correct":false},{"key":"D","text":"Xây dựng chế độ làm chủ tập thể xã hội chủ nghĩa","correct":true}],"type":"single"},{"id":25,"question":"Ý nghĩa quan trọng nhất của kì họp thứ nhất Quốc hội nước Việt Nam thống nhất (24/6- 3/7/1976) là:","options":[{"key":"A","text":"Tạo điều kiện để hoàn thành thống nhất đất nước trên các lĩnh vực còn lại","correct":false},{"key":"B","text":"Tạo điều kiện để cả nước đi lên chủ nghĩa xã hội","correct":false},{"key":"C","text":"Đề ra chủ trương biện pháp để cả nước đi lên chủ nghĩa xã hội","correct":false},{"key":"D","text":"Hoàn thành thống nhất đất nước về mặt nhà nước","correct":true}],"type":"single"},{"id":26,"question":"Đại hội lần thứ V của Đảng đã khẳng định điều gì?","options":[{"key":"A","text":"Thực hiện công cuộc đổi mới đất nước","correct":false},{"key":"B","text":"Thực hiện công cuộc đổi mới","correct":false},{"key":"C","text":"Thực hiện công nghiệp hóa và hiện đại hóa đất nước","correct":false},{"key":"D","text":"Tiếp tục thực hiện đường lối cách mạng xã hội chủ nghĩa đã vạch ra từ Đại hội lần thứ IV","correct":true}],"type":"single"},{"id":27,"question":"(Chọn đáp án sai) Thành tựu nổi bật trong tổng kết chặng đường 10 năm (1975 - 1986) là:","options":[{"key":"A","text":"Giành thắng lợi to lớn trong sự nghiệp bảo vệ Tổ quốc và làm nghĩa vụ quốc tế","correct":false},{"key":"B","text":"Thực hiện thắng lợi chủ trương thống nhất nước nhà về mặt nhà nước","correct":true},{"key":"C","text":"Thực hiện thành công đường lối đổi mới","correct":false},{"key":"D","text":"Thành tựu quan trọng trong xây dựng chủ nghĩa xã hội","correct":false}],"type":"single"},{"id":28,"question":"Khắc phục những hạn chế trong chủ trương phát triển kinh tế đặt ra tại Đại hội V, hiện nay, Đảng chủ trương:","options":[{"key":"A","text":"Không cần thiết duy trì nền kinh tế nhiều thành phần","correct":false},{"key":"B","text":"Chủ trương phát triển nền kinh tế hàng hóa nhiều thành phần","correct":true},{"key":"C","text":"Chỉ ưu tiên, tập trung phát triển kinh tế nhà nước","correct":false},{"key":"D","text":"Ưu tiên phát triển công nghiệp nặng","correct":false}],"type":"single"},{"id":29,"question":"Đại hội IV của Đảng đã xác định mục tiêu tổng quát của cách mạng Việt Nam là gì? (chọn 3 đáp án đúng)","options":[{"key":"A","text":"Thực hiện công nghiệp hóa xã hội chủ nghĩa, đưa nước ta trở thành nước công nghiệp (Đáp án đúng)","correct":false},{"key":"B","text":"Cả nước tiến lên chủ nghĩa xã hội","correct":true},{"key":"C","text":"Đẩy mạnh công nghiệp hóa, hiện đại hóa đất nước","correct":false},{"key":"D","text":"Xây dựng đất nước thống nhất, độc lập, dân chủ và giàu mạnh","correct":true}],"type":"multi"},{"id":30,"question":"Cuộc chiến đấu bảo vệ Tổ quốc ở biên giới Tây Nam và phía Bắc vào cuối thập niên 1970 có ý nghĩa gì? (chọn 2 đáp án đúng)","options":[{"key":"A","text":"Khẳng định vai trò lãnh đạo đúng đắn của Đảng trong sự nghiệp bảo vệ Tổ quốc","correct":true},{"key":"B","text":"Thể hiện quyết tâm bảo vệ độc lập, chủ quyền và toàn vẹn lãnh thổ của dân tộc","correct":true},{"key":"C","text":"Góp phần mở rộng ảnh hưởng của Việt Nam tại khu vực Đông Nam Á","correct":false},{"key":"D","text":"Đưa Việt Nam trở thành thành viên chính thức của ASEAN","correct":false}],"type":"multi"},{"id":31,"question":"Kéo thả đáp án đúng vào các cột sau: phân loại các nội dung về Đại hội IV (1976).","type":"drag","pairs":[["Là Đại hội đầu tiên sau khi đất nước thống nhất","Ý nghĩa của Đại hội IV (1976)"],["Đề ra phương hướng, nhiệm vụ cách mạng trong thời kỳ mới","Ý nghĩa của Đại hội IV (1976)"],["Đánh dấu bước chuyển sang thời kỳ cả nước cùng tiến lên chủ nghĩa xã hội","Ý nghĩa của Đại hội IV (1976)"],["Tổng kết quá trình kháng chiến chống Mỹ, cứu nước","Nội dung Đại hội IV"],["Khẳng định thắng lợi hoàn toàn của cách mạng dân tộc, dân chủ nhân dân","Nội dung Đại hội IV"],["Thông qua kế hoạch 5 năm lần thứ hai (1976-1980)","Nội dung Đại hội IV"]]},{"id":32,"question":"Chọn đáp án đúng nói về Hội nghị Trung ương 8 (6/1985)? (chọn 3 đáp án đúng)","options":[{"key":"A","text":"Được coi là bước đột phá thứ 2 trong quá trình tìm tòi, đổi mới kinh tế của Đảng","correct":true},{"key":"B","text":"Hội nghị chủ trương xóa bỏ cơ chế tập trung quan liêu hành chính bao cấp","correct":true},{"key":"C","text":"Tập trung giải quyết một số vấn đề cấp bách về phân phối lưu thông","correct":true},{"key":"D","text":"Lấy giá-lương-tiền là khâu đột phá để chuyển sang cơ chế hoạch toán, kinh doanh xã hội chủ nghĩa","correct":false}],"type":"multi"},{"id":33,"question":"Hội nghị Bộ Chính trị khóa V(8/1986) đưa ra kết luận về cơ cấu sản xuất trong kinh tế bao gồm: (chọn 3 đáp án đúng)","options":[{"key":"A","text":"Ra sức phát triển công nghiệp nhẹ","correct":true},{"key":"B","text":"Tập trung phát triển kinh tế tư nhân","correct":false},{"key":"C","text":"Điều chỉnh cơ cấu sản xuất, cơ cấu đầu tư theo hướng lấy nông nghiệp là mặt trận hàng đầu","correct":true},{"key":"D","text":"Tập trung lực lượng thực hiện cho được ba chương trình quan trọng nhất về lương thực, thực phẩm, hàng tiêu dùng thiết yếu và hàng xuất khẩu","correct":true}],"type":"multi"}];
+const LESSON_QUESTIONS = {1: QUESTIONS, 2: QUESTIONS_B2, 3: QUESTIONS_B3 ,4: QUESTIONS_B4, 5: QUESTIONS_B5};
+const QUESTIONS_PTYC_B2 = [{"id": 1, "question": "Tầng cao nhất và trừu tượng nhất của tháp yêu cầu là: ______?", "type": "single", "options": [{"key": "A", "text": "FEAT – Tính năng sản phẩm", "correct": false}, {"key": "B", "text": "NEED – Yêu cầu nghiệp vụ", "correct": true}, {"key": "C", "text": "Design / Code / Test", "correct": false}, {"key": "D", "text": "UC & SUPL – Ca sử dụng & Yêu cầu bổ sung", "correct": false}]}, {"id": 2, "question": "Forward traceability (truy vết yêu cầu xuôi) đảm bảo điều gì?", "type": "single", "options": [{"key": "A", "text": "Mọi developer đều hiểu yêu cầu.", "correct": false}, {"key": "B", "text": "Không yêu cầu nào bị bỏ sót trong quá trình phân rã.", "correct": true}, {"key": "C", "text": "Không có dòng code nào lặp, hoặc thừa.", "correct": false}, {"key": "D", "text": "Mọi stakeholder đều đồng ý với yêu cầu.", "correct": false}]}, {"id": 3, "question": "Các phát biểu sau đúng hay sai về Tháp yêu cầu? (nhập đáp án Đúng, hoặc Sai)", "type": "tfinput", "statements": [{"text": "Backward traceability giúp ngăn chặn gold plating – tự thêm tính năng không được yêu cầu vào hệ thống.", "answer": "Đúng"}, {"text": "Traceability cho phép truy vết yêu cầu hai chiều: forward và backward.", "answer": "Đúng"}, {"text": "Tầng NEED trả lời câu hỏi “Tại sao chúng ta cần hệ thống này?”", "answer": "Đúng"}, {"text": "Tầng FEAT mô tả cách thức / giải pháp hệ thống thực hiện tính năng.", "answer": "Sai"}]}, {"id": 4, "question": "Các phát biểu sau đúng hay sai? (nhập đáp án Đúng, hoặc Sai)", "type": "tfinput", "statements": [{"text": "Trong tháp yêu cầu, tầng NEED gồm các \"Nhu cầu / yêu cầu nghiệp vụ\" nhằm trả lời câu hỏi \"Tại sao chúng ta cần hệ thống này? Vấn đề gì đang được giải quyết?\"", "answer": "Đúng"}, {"text": "Trong tháp yêu cầu, tầng FEAT – các nhóm chức năng chính mà hệ thống cần cung cấp và là tầng CAO NHẤT trong Tháp yêu cầu.", "answer": "Sai"}, {"text": "Một FEAT có thể sinh ra nhiều NEED. Ngược lại, một NEED thường chỉ phục vụ cho một hoặc một vài FEAT.", "answer": "Sai"}, {"text": "Trong tháp yêu cầu, tầng FEAT trả lời câu hỏi: \"Hệ thống cần có những khả năng gì để giải quyết vấn đề đã nêu ở tầng trên trong Tháp yêu cầu?\"", "answer": "Đúng"}]}, {"id": 5, "question": "Kéo/Thả ghép nối các loại phụ thuộc với mô tả phù hợp:", "type": "drag", "pairs": [["A không thể hoạt động nếu B chưa hoàn thành", "Hard Dependency"], ["A có thể chạy không cần B, nhưng trải nghiệm kém hơn", "Soft Dependency"], ["A và B có thể hoạt động song song nếu sử dụng kiến trúc microservices", "Không dùng"], ["A và B dùng chung dữ liệu, nếu thay đổi schema sẽ ảnh hưởng đến cả hai", "Data Dependency"]]}, {"id": 6, "question": "Kỹ thuật \"Hỏi ngược\" được dùng để làm gì?", "type": "single", "options": [{"key": "A", "text": "Phân biệt Problem (vấn đề) với Solution (giải pháp).", "correct": true}, {"key": "B", "text": "Đánh giá năng lực của developer và của customer.", "correct": false}, {"key": "C", "text": "Xác nhận ngân sách dự án.", "correct": false}, {"key": "D", "text": "Kiểm tra tính đúng đắn của giải pháp.", "correct": false}]}, {"id": 7, "question": "Đọc đoạn văn và cho biết các phát biểu sau đúng hay sai? Ngữ cảnh: Một nhóm phát triển ứng dụng đặt đồ ăn sử dụng NLP để phân tích 10.000 đánh giá trên Google Play Store. Họ phát hiện ra rằng, ngoài các phản nàn về “app chạy chậm” (đã biết), còn có một cụm ý kiến lớn về việc “không biết shipper đang ở đâu” và “ước gì có bản đồ theo dõi đơn hàng như Grab”. Tính năng theo dõi đơn hàng theo thời gian thực – vốn không nằm trong kế hoạch ban đầu, nhưng sau đó đã được thêm vào backlog và trở thành một trong những tính năng được yêu thích nhất của phiên bản tiếp theo.", "type": "tfinput", "statements": [{"text": "“Thời gian xử lý và trả về kết quả khi người dùng Thanh toán không vượt quá 1.5 giây trong điều kiện vận hành thường” – là một NEED được khám phá thủ công từ phỏng vấn, không phải từ việc phân tích dữ liệu.", "answer": "Sai"}, {"text": "“Theo dõi đơn hàng theo thời gian thực” - là một NEED được khám phá từ dữ liệu, không phải từ phỏng vấn.", "answer": "Đúng"}]}, {"id": 8, "question": "Các phát biểu sau đúng hay sai? (Nhập đáp án Đúng, hoặc Sai)", "type": "tfinput", "statements": [{"text": "“Chúng tôi đang xây dựng hệ thống quản lý đào tạo cho một trường đại học 10.000 sinh viên. Hãy đề xuất 15 nhu cầu (NEED) mà hệ thống này cần giải quyết, phân loại theo stakeholder: sinh viên, giảng viên, phòng đào tạo, ban giám hiệu.” – Là một prompt yêu cầu LLM đóng vai một stakeholder cụ thể và liệt kê mong đợi của họ.", "answer": "Sai"}, {"text": "“Hãy đóng vai một sinh viên năm nhất chưa quen với quy trình đăng ký tín chỉ. Liệt kê 10 điều bạn mong đợi ở một hệ thống đăng ký môn học lý tưởng.” – Là một prompt yêu cầu LLM phân loại các NEED và loại bỏ những yêu cầu không cần thiết.", "answer": "Sai"}, {"text": "“Tôi sắp phỏng vấn Trưởng phòng Đào tạo về nhu cầu xây dựng hệ thống quản lý đào tạo. Hãy đề xuất 10 câu hỏi phỏng vấn bán cấu trúc, tập trung vào các điểm đau trong quy trình hiện tại.” – Là một prompt yêu cầu LLM sinh bộ câu hỏi gợi ý trước khi bạn phỏng vấn một stakeholder.", "answer": "Đúng"}, {"text": "“Đây là danh sách NEED cho hệ thống TMS. Hãy phân tích và cho biết: (a) nhóm stakeholder nào bị bỏ sót? (b) loại yêu cầu nào (FURPS+) chưa được đề cập? (c) có tính huống ngoại lệ nào chưa được xét đến không?” – Là một prompt yêu cầu LLM phát hiện các yêu cầu bị bỏ sót (gap analysis) từ danh sách NEED sơ bộ bạn đã cung cấp.", "answer": "Đúng"}]}, {"id": 9, "question": "Các phát biểu sau đúng hay sai? (nhập đáp án Đúng, hoặc Sai)", "type": "tfinput", "statements": [{"text": "LLM có xu hướng đưa ra câu trả lời “an toàn” và “hợp lý” – nó hiếm khi thách thức các giả định của bạn. Do đó, khi thu thập, phân tích yêu cầu đừng chỉ hỏi “Tôi có bỏ sót gì không?” – hãy yêu cầu LLM đóng vai trò phản biện: “Hãy đóng vai một stakeholder khó tính và chỉ trích danh sách NEED này.”", "answer": "Đúng"}, {"text": "LLM ngày nay có đầy đủ các kiến thức miền cụ thể, nó thông minh đến mức bạn không cần phải cung cấp kiến thức miền cho nó, LLM vẫn có thể suy luận ra kiến thức miền cụ thể chính xác nhất mà bạn không cần kiểm chứng, hay xác thực.", "answer": "Sai"}, {"text": "LLM biết về “hệ thống quản lý đào tạo nói chung”, nhưng không biết quy chế đào tạo tín chỉ cụ thể của một Trường Đại học. Những NEED liên quan đến quy định đặc thù phải đến từ stakeholder thật.", "answer": "Đúng"}, {"text": "LLM không bao giờ “bịa” ra các yêu cầu trong ngữ cảnh của bạn. Do đó, bạn yên tâm không cần phải kiểm chứng các đề xuất từ LLM với stakeholder thật.", "answer": "Sai"}]}, {"id": 10, "question": "Kéo/Thả thông tin thích hợp vào các chỗ trống trong phát biểu sau: Sentiment Analysis trong elicitation giúp xác định (1) của người dùng từ dữ liệu phi cấu trúc. Hạn chế khi dùng với tiếng Việt là (2) do hầu hết các công cụ được huấn luyện trên tiếng Anh; các sắc thái như mỉa mai dễ bị phân loại sai. Từ khóa: điểm đau (pain points), thời gian chậm, độ chính xác thấp hơn, sắc thái, nét mặt, bị.", "type": "drag", "pairs": [["điểm đau (pain points)", "(1)"], ["độ chính xác thấp hơn", "(2)"], ["thời gian chậm", "Không dùng"], ["sắc thái", "Không dùng"], ["nét mặt", "Không dùng"], ["bị", "Không dùng"]]}, {"id": 11, "question": "Trong một buổi phỏng vấn stakeholder, tỉ lệ thời gian lý tưởng stakeholder nên nói là: ______?", "type": "single", "options": [{"key": "A", "text": "90–95%", "correct": false}, {"key": "B", "text": "30–40%", "correct": false}, {"key": "C", "text": "70–80%", "correct": true}, {"key": "D", "text": "50–60%", "correct": false}]}, {"id": 12, "question": "Với kỹ thuật Brainstorming, hai pha chính trong phiên làm việc cần tiến hành là gì?", "type": "single", "options": [{"key": "A", "text": "Phân tích và Tổng hợp", "correct": false}, {"key": "B", "text": "Đề xuất và Phê duyệt", "correct": false}, {"key": "C", "text": "Phân kỳ (Divergent) và Hội tụ (Convergent)", "correct": true}, {"key": "D", "text": "Thu thập và Đặc tả", "correct": false}]}, {"id": 13, "question": "Trong MoSCoW, chữ “M” viết tắt của từ nào?", "type": "single", "options": [{"key": "A", "text": "Mandatory – Bắt buộc", "correct": false}, {"key": "B", "text": "Must have – Bắt buộc phải có", "correct": true}, {"key": "C", "text": "Most important – Quan trọng nhất", "correct": false}, {"key": "D", "text": "Maybe – Có thể làm", "correct": false}]}, {"id": 14, "question": "Design Thinking (lấy con người làm trung tâm) thường bắt đầu bằng câu hỏi nào?", "type": "single", "options": [{"key": "A", "text": "\"Ngân sách dự án mà khách hàng cần chi trả là bao nhiêu?\"", "correct": false}, {"key": "B", "text": "\"Công nghệ nào là tốt nhất với người dùng?\"", "correct": false}, {"key": "C", "text": "\"Chúng ta nên xây dựng cái gì?\"", "correct": false}, {"key": "D", "text": "\"Người dùng của chúng ta là ai và họ đang gặp vấn đề gì?\"", "correct": true}]}, {"id": 15, "question": "Cho trước tình huống: Một trong những công việc tốn thời gian nhất sau mỗi buổi phỏng vấn là chép biên bản. Một buổi phỏng vấn 45 phút có thể mất 2-3 giờ để BA chép lại đầy đủ, chưa tính đến thời gian tóm tắt, trích xuất yêu cầu, phát hiện mâu thuẫn... Sau khi có bản transcript, LLM có thể giúp BA làm gì? (Chọn 3 đáp án đúng)", "type": "multi", "options": [{"key": "A", "text": "Trích xuất NEED: Từ bản ghi này, hãy trích xuất tất cả các NEED được đề cập. Với mỗi NEED, trích dẫn nguyên văn nội của stakeholder (kèm timestamp nếu có).", "correct": true}, {"key": "B", "text": "KHÔNG THỂ phát hiện mâu thuẫn: Đây là bản ghi của 3 buổi phỏng vấn với 3 stakeholder khác nhau. Hãy xác định những điểm mà các stakeholder có ý kiến trái ngược nhau. Đây là câu hỏi mà AI thường cho ra kết quả không chính xác.", "correct": false}, {"key": "C", "text": "Tóm tắt: Đây là bản ghi phỏng vấn 45 phút với Trưởng phòng Đào tạo. Hãy tóm tắt lại thành 5-7 điểm chính liên quan đến yêu cầu hệ thống.", "correct": true}, {"key": "D", "text": "Soạn câu hỏi follow-up: Từ bản ghi này, hãy đề xuất 5 câu hỏi follow-up mà tôi nên hỏi trong buổi phỏng vấn tiếp theo để làm rõ những điểm còn mơ hồ.", "correct": true}]}, {"id": 16, "question": "Tháp yêu cầu (Requirements Pyramid) gồm mấy tầng yêu cầu?", "type": "single", "options": [{"key": "A", "text": "6 tầng", "correct": true}, {"key": "B", "text": "3 tầng", "correct": false}, {"key": "C", "text": "4 tầng", "correct": false}, {"key": "D", "text": "5 tầng", "correct": false}]}, {"id": 17, "question": "Tầng nào trong tháp yêu cầu trả lời câu hỏi \"Tại sao chúng ta cần hệ thống này?\"", "type": "single", "options": [{"key": "A", "text": "FEAT – Tính năng sản phẩm.", "correct": false}, {"key": "B", "text": "NEED – Nhu cầu / Yêu cầu nghiệp vụ.", "correct": true}, {"key": "C", "text": "Design & Code – Thiết kế và Lập trình.", "correct": false}, {"key": "D", "text": "UC & SUPL – Ca sử dụng & Yêu cầu bổ sung.", "correct": false}]}, {"id": 18, "question": "Cho trước tình huống: Yêu cầu không chỉ được thể hiện qua lời nói, mà còn qua cảm xúc. Khi một người dùng viết: “Tôi GHÉT cái cách mà app này cứ mỗi lần cập nhật là mất hết dữ liệu rồi!!!” – bản không cần NLP để biết họ đang tức giận. Nhưng khi bạn có 50.000 bình luận, việc đọc từng cái một là không khả thi. Trong RE, Sentiment Analysis (phân tích cảm xúc) có thể giúp bạn giải quyết 50.000 bình luận này như thế nào? (Chọn 3 đáp án đúng nhất)", "type": "multi", "options": [{"key": "A", "text": "So sánh cảm xúc giữa các nhóm người dùng: Có phải người dùng iOS hài lòng hơn người dùng Android? Người dùng mới bởi rối hơn người dùng lâu năm? Phát hiện này có thể dẫn đến các NEED và tối ưu nền tảng cụ thể.", "correct": true}, {"key": "B", "text": "Theo dõi sự thay đổi cảm xúc theo thời gian: Sau khi phát hành bản cập nhật, sentiment của người dùng về một tính năng cụ thể thay đổi như thế nào? Tốt lên hay xấu đi? Đây là tín hiệu sớm cho thấy yêu cầu đã được thực hiện đúng hay chưa.", "correct": true}, {"key": "C", "text": "Xác định điểm đau ưu tiên cao: Không phải mọi phản nàn đều có mức độ nghiêm trọng như nhau. Một tính năng bị thiếu có thể nhận được nhiều bình luận “trung tính” (“có thì tốt, không có cũng được”), trong khi một lỗi gây mất dữ liệu sẽ tạo ra phản ứng “cực kỳ tiêu cực”. Sentiment analysis giúp phân biệt hai loại này.", "correct": true}, {"key": "D", "text": "Sentiment Analysis phân tích và trả về kết quả tối ưu, đặc biệt với các bình luận bằng tiếng Việt. Do đó, với dữ liệu tiếng Việt, ĐỘ CHÍNH XÁC sẽ cao hơn, đặc biệt là với sắc thái mỉa mai, châm biếm.", "correct": false}]}, {"id": 19, "question": "Các phát biểu sau đúng hay sai? (nhập đáp án Đúng, hoặc Sai)", "type": "tfinput", "statements": [{"text": "LLM có xu hướng “Phản biện quá mức” và thường xuyên thách thức giả định của người dùng, điều này khiến người dùng không thoải mái.", "answer": "Sai"}, {"text": "LLM có thể thay thế hoàn toàn việc phỏng vấn stakeholder thật.", "answer": "Sai"}, {"text": "Khi dùng LLM cho elicitation, nên chạy cùng prompt với 2–3 LLM khác nhau và so sánh kết quả.", "answer": "Sai"}, {"text": "NLP có thể tự động trích xuất feature request từ hàng nghìn app reviews.", "answer": "Đúng"}]}, {"id": 20, "question": "Kỹ thuật phỏng vấn được khuyến nghị nhiều nhất cho thu thập yêu cầu (Elicitation) là gì?", "type": "single", "options": [{"key": "A", "text": "Phỏng vấn có cấu trúc (Structured)", "correct": false}, {"key": "B", "text": "Phỏng vấn bán cấu trúc (Semistructured)", "correct": true}, {"key": "C", "text": "Phỏng vấn nhóm (Group interview)", "correct": false}, {"key": "D", "text": "Phỏng vấn không cấu trúc (Unstructured)", "correct": false}]}, {"id": 21, "question": "Giả sử bạn vừa hoàn thành một buổi workshop RE với 10 stakeholder. Bạn có 4 giờ ghi âm, 150 sticky notes, và một bảng trắng đầy chữ. Trước đây, bạn thường dành 2–3 ngày để nghe lại băng ghi âm và chép biên bản, gõ lại từng sticky note vào Excel, phân loại thủ công yêu cầu, và tổng hợp viết thành báo cáo. Hiện tại, AI có thể làm gì để hỗ trợ bạn? (Chọn 3 đáp án đúng nhất)", "type": "multi", "options": [{"key": "A", "text": "AI có thể phân tích kết quả buổi workshop để trích rút các yêu cầu, và phân loại yêu cầu một cách nhanh chóng.", "correct": true}, {"key": "B", "text": "LLM có thể giúp bạn khám phá và brainstorm yêu cầu, phân tích cảm xúc (sentiment analysis) để xác định điểm đau, dịch và tóm tắt kết quả phỏng vấn, ghi âm và tổng hợp thành báo cáo.", "correct": true}, {"key": "C", "text": "AI có thể hỗ trợ bạn phân tích phản hồi người dùng ở quy mô lớn bằng NLP.", "correct": true}, {"key": "D", "text": "AI có thể thay bạn làm hết các công việc này, đồng thời thay bạn đánh giá, và ra quyết định khi cần thiết. Do kết quả đầu ra của AI có thể xem là \"sự thật\" mà không cần kiểm chứng.", "correct": false}]}];
+const QUESTIONS_PTYC_B3 = [{"id":1,"question":"RMP (Requirement Management Plan) là gì?","type":"single","options":[{"key":"A","text":"Tài liệu mô tả cách thức tổ chức, thực hiện và kiểm soát các hoạt động RE","correct":true},{"key":"B","text":"Tài liệu đặc tả yêu cầu phi chức năng theo FURPS+","correct":false},{"key":"C","text":"Tài liệu mô tả các yêu cầu chức năng của hệ thống","correct":false},{"key":"D","text":"Danh sách các NEED đã được ưu tiên theo MoSCoW","correct":false}]},{"id":2,"question":"Nội dung nào sau đây KHÔNG thuộc phạm vi xây dựng của một Kế hoạch Quản lý Yêu cầu (Requirements Management Plan - RMP) tiêu chuẩn?","type":"single","options":[{"key":"A","text":"Chiến lược và công cụ quản lý truy xuất nguồn gốc yêu cầu (Traceability Strategy).","correct":false},{"key":"B","text":"Quy trình xử lý và phê duyệt khi có yêu cầu thay đổi (Change Control Process).","correct":false},{"key":"C","text":"Thuật toán và mô hình học máy chi tiết được dùng để tối ưu hóa cơ sở dữ liệu (Technical Implementation).","correct":true},{"key":"D","text":"Danh sách các thuộc tính yêu cầu cần theo dõi như độ ưu tiên, trạng thái, người sở hữu (Requirements Attributes).","correct":false}]},{"id":3,"question":"Trong RMP cho DevOps, thành phần nào được bổ sung so với RMP truyền thống?","type":"single","options":[{"key":"A","text":"Các yêu cầu vận hành (giám sát, logging, alerting, rollback)","correct":true},{"key":"B","text":"Tiêu chí chấp nhận yêu cầu","correct":false},{"key":"C","text":"Phân công vai trò RE Lead và BA","correct":false},{"key":"D","text":"Ma trận traceability dự kiến","correct":false}]},{"id":4,"question":"Khác với SRS lưu trữ nội dung chi tiết của hệ thống, (1) là tài liệu định nghĩa (2) xuyên suốt vòng đời dự án, giúp kiểm soát sự thay đổi và duy trì độ truy xuất nguồn gốc của yêu cầu.","type":"drag","pairs":[["Kế hoạch quản lý yêu cầu (RMP)","(1)"],["Quy trình và công cụ quản lý","(2)"]]},{"id":5,"question":"Các phát biểu sau đúng hay sai?","type":"tfinput","statements":[{"text":"CMMI yêu cầu phải có RMP để đạt Mức 2 (Managed) - Quản lý yêu cầu như một Process Area then chốt.","answer":"Đúng"},{"text":"RMP mô tả các yêu cầu chức năng và phi chức năng của hệ thống.","answer":"Sai"},{"text":"RMP cho dự án Agile 5–9 người thường chỉ dài 2–3 trang, tập trung vào DoR, DoD, công cụ, nhịp sự kiện RE.","answer":"Đúng"},{"text":"RMP là tài liệu tĩnh, không cần cập nhật sau khi đã được phê duyệt.","answer":"Sai"}]},{"id":6,"question":"Kéo/Thả nối thành phần RMP với mô tả công việc.","type":"drag","pairs":[["Xác định BA là người thu thập yêu cầu, Tech Lead thẩm định tính khả thi, và Product Owner là người có quyền phán quyết cuối cùng.","Phân công Vai trò & Trách nhiệm (Roles & Responsibilities)"],["Quyết định sử dụng Jira để quản lý Product Backlog, Confluence làm kho tri thức và Figma cho sơ đồ Mockup.","Chiến lược công cụ & Hạ tầng (Tooling Strategy)"],["Thiết lập bộ kiểm tra checklist để đảm bảo mọi User Story đạt chuẩn INVEST trước khi đưa vào Sprint Backlog.","Tiêu chí chất lượng yêu cầu (Requirements Quality Criteria)"],["Lập quy trình xử lý khi khách hàng muốn bổ sung tính năng mới, hoặc muốn thay đổi yêu cầu.","Cơ chế kiểm soát thay đổi (Change Control Mechanism)"]]},{"id":7,"question":"BPMN là viết tắt của cụm từ nào?","type":"single","options":[{"key":"A","text":"Business Process Model and Notation","correct":true},{"key":"B","text":"Business Planning Model Network","correct":false},{"key":"C","text":"Business Process Management Notation","correct":false},{"key":"D","text":"Best Practice Modeling Norm","correct":false}]},{"id":8,"question":"Trong BPMN, phần tử nào đại diện cho điểm rẽ nhánh hoặc hội tụ trong quy trình?","type":"single","options":[{"key":"A","text":"Gateway (hình thoi)","correct":true},{"key":"B","text":"Event (hình tròn)","correct":false},{"key":"C","text":"Activity (hình chữ nhật bo góc)","correct":false},{"key":"D","text":"Data Object (biểu tượng tài liệu)","correct":false}]},{"id":9,"question":"Trong BPMN, Exclusive Gateway tương đương với cấu trúc lập trình nào?","type":"single","options":[{"key":"A","text":"if-else","correct":true},{"key":"B","text":"Hàm đệ quy","correct":false},{"key":"C","text":"Vòng lặp for","correct":false},{"key":"D","text":"try-catch","correct":false}]},{"id":10,"question":"Khi vẽ sơ đồ BPMN, để mô tả sự trao đổi thông tin hoặc tín hiệu giữa hai quy trình nằm ở hai Pool độc lập khác nhau (ví dụ: giữa “Khách hàng” và “Hệ thống Bán hàng”), bạn bắt buộc phải sử dụng loại đường liên kết nào?","type":"single","options":[{"key":"A","text":"Association (Liên kết dữ liệu)","correct":false},{"key":"B","text":"Conditional Flow (Luồng điều kiện)","correct":false},{"key":"C","text":"Sequence Flow (Luồng thực thi)","correct":false},{"key":"D","text":"Message Flow (Luồng thông điệp)","correct":true}]},{"id":11,"question":"Khi đọc sơ đồ quy trình BPMN 2.0, một hoạt động (Activity) dạng hình chữ nhật bo góc có hình dấu cộng (+) nhỏ ở mép dưới đại diện cho đối tượng nào?","type":"single","options":[{"key":"A","text":"Một Call Activity gọi đến một quy trình toàn cục độc lập ngoài hệ thống.","correct":false},{"key":"B","text":"Một Sub-process thu gọn (Collapsed Sub-process) có thể phân rã thành quy trình con chi tiết hơn.","correct":true},{"key":"C","text":"Một Task lặp (Loop Activity) thực hiện nhiều lần theo điều kiện.","correct":false},{"key":"D","text":"Một Sub-process mở rộng (Expanded Sub-process) hiển thị toàn bộ luồng công việc bên trong.","correct":false}]},{"id":12,"question":"Các phát biểu sau đúng hay sai?","type":"tfinput","statements":[{"text":"Data Object và Data Store trong BPMN chỉ dùng để trang trí cho sơ đồ trực quan, hoàn toàn không hỗ trợ việc xác định yêu cầu dữ liệu (Data Requirements) hay mô hình hóa CSDL (ERD).","answer":"Sai"},{"text":"Gateway và điều kiện trên nhánh dẫn đến Business Rules (luật nghiệp vụ).","answer":"Đúng"},{"text":"Một Task trong BPMN (đặc biệt là User Task hoặc Service Task) thường được phân rã thành một hoặc nhiều Use Case / User Story chi tiết để mô tả chức năng hệ thống.","answer":"Đúng"},{"text":"Sự xuất hiện của Message Flow (đường nét đứt) giữa hai Pool độc lập phản ánh nhu cầu giao tiếp giữa các hệ thống, gợi ý trực tiếp về các Yêu cầu Tích hợp (Integration Requirements) hoặc giao diện API.","answer":"Đúng"}]},{"id":13,"question":"Khi ứng dụng Mô hình ngôn ngữ lớn (LLM) để tự động khởi tạo sơ đồ BPMN từ tài liệu mô tả quy trình nghiệp vụ bằng văn bản, thách thức/hạn chế cốt lõi nào sau đây đòi hỏi Business Analyst (BA) bắt buộc phải thẩm định lại kết quả?","type":"single","options":[{"key":"A","text":"LLM chỉ có khả năng sinh ra định nghĩa XML mức Executable mà không thể tạo cấu trúc sơ đồ hình ảnh trực quan (Graphical Layout).","correct":false},{"key":"B","text":"Hiện tượng ảo giác (Hallucination) khiến LLM tự tạo thêm các bước/quy tắc nghiệp vụ nghe rất logic nhưng không hề có trong mô tả thực tế.","correct":true},{"key":"C","text":"LLM yêu cầu phải có dữ liệu nhật ký sự kiện (Event Logs) từ hệ thống ERP/CRM mới có thể suy ra dòng chảy quy trình.","correct":false},{"key":"D","text":"Mô hình ngôn ngữ chỉ hỗ trợ bóc tách quy trình tuyến tính, hoàn toàn không thể nhận diện các cổng phân nhánh (Gateways).","correct":false}]},{"id":14,"question":"Bạn sở hữu một tệp dữ liệu nhật ký sự kiện (event_log.csv) gồm 10.000 dòng trích xuất từ hệ thống TMS cũ với các trường thông tin chuẩn: CaseID, Activity, Timestamp, User. Khi đưa tệp dữ liệu này vào công cụ Khai phá Quy trình (Process Mining), những Phát hiện (Insights) và Yêu cầu Phần mềm (Requirements) tương ứng cho hệ thống mới nào dưới đây là ĐÚNG và BẢN CHẤT? (Chọn 3 đáp án đúng nhất)","type":"multi","options":[{"key":"A","text":"Insight về Điểm nghẽn và Thao tác Thất bại: ... Yêu cầu: Hiển thị cảnh báo trực quan các môn bị trùng lịch hoặc hết chỗ ngay từ danh sách chọn môn...","correct":true},{"key":"B","text":"Insight về Hiệu năng và Độ tin cậy: ... Yêu cầu: Nâng giới hạn thời gian chờ (Timeout) lên 60 giây và tích hợp tính năng tự động lưu giỏ hàng...","correct":true},{"key":"C","text":"Insight về Trải nghiệm Luồng chuyển tab: ... Yêu cầu: Tích hợp trực tiếp màn hình Thời khóa biểu xem trước... để loại bỏ thao tác chuyển trang.","correct":true},{"key":"D","text":"Insight về Cảm xúc và Mức độ Hài lòng: Thuật toán Process Mining tự động phân tích tần số nhấp chuột (Click rate) trong file log để kết luận rằng 45% sinh viên cảm thấy “bực bội và căng thẳng”... Yêu cầu: Bổ sung giao diện thay đổi màu sắc theo cảm xúc...","correct":false}]},{"id":15,"question":"Cho trước tình huống: Bạn có một file CSV chứa 10.000 dòng event log từ hệ thống TMS cũ... LLM phân tích... nhận diện ra mẫu chuỗi (Pattern): Gần 80% học viên không truy cập hệ thống trong 3 tuần đầu, nhưng lại thực hiện dồn dập chuỗi các thao tác... trong vòng 6 tiếng trước thời hạn đóng bài học (Deadline). Để giải quyết triệt để hiện tượng học viên “học nhồi nhét” phút chót và rủi ro sập máy chủ do lượng truy cập tăng đột biến, hệ thống TMS mới cần bổ sung các Yêu cầu Phần mềm (Software Requirements) nào sau đây? (Chọn 3 đáp án đúng)","type":"multi","options":[{"key":"A","text":"Tự động Cảnh báo Rủi ro Không hoàn thành: Hệ thống tự động phát hiện và gửi danh sách “Học viên có nguy cơ trễ hạn”...","correct":true},{"key":"B","text":"Điều phối Tiến độ Học tập và Nhắc nhở Thông minh: Tự động phân bổ bài học theo từng chặng... đặt khóa thời gian...","correct":true},{"key":"C","text":"Đảm bảo Khả năng Mở rộng và Chịu tải Hệ thống: Hệ thống hạ tầng phải có khả năng tự động mở rộng tài nguyên (Auto-scaling)...","correct":true},{"key":"D","text":"Thu thập và Cảnh báo Phản hồi Khóa học: Tự động hiển thị cửa sổ khảo sát chất lượng bài giảng ngay khi học viên hoàn thành từng bài học.","correct":false}]},{"id":16,"question":"Chọn phát biểu đúng về việc ứng dụng Trí tuệ nhân tạo (AI/LLM) và Khai phá quy trình trong các giai đoạn của quy trình Kỹ nghệ yêu cầu? (Chọn 3 đáp án đúng)","type":"multi","options":[{"key":"A","text":"Giai đoạn sau dự án (Vận hành & Cải tiến liên tục): Định kỳ phân tích dữ liệu Event Logs bằng Process Mining giúp phát hiện các điểm nghẽn mới (bottlenecks) hoặc hành vi lệch quy chuẩn (deviations); mỗi phát hiện này là cơ sở định lượng cho một Yêu cầu Thay đổi (Change Request) tiềm năng.","correct":true},{"key":"B","text":"Khả năng nhận thức và thấu hiểu cảm xúc (Self-awareness & Empathy): Các mô hình LLM hiện nay đã phát triển trí tuệ cảm xúc thực sự (EQ) và ý thức tự thân. Khi LLM phản hồi “Tôi hiểu cảm giác của bạn”, nó đang thể hiện sự thấu hiểu tâm lý thực sự, vì vậy AI có thể thay thế hoàn toàn BA trong việc đồng cảm và thu thập yêu cầu từ Stakeholders.","correct":false},{"key":"C","text":"Giai đoạn trong dự án (Phân tích & Thẩm định yêu cầu): BA có thể dùng LLM để khởi tạo nhanh bản thảo sơ đồ BPMN từ biên bản phỏng vấn nhằm tiết kiệm thời gian, sau đó áp dụng Conformance Checking để đối chiếu mô hình thiết kế (To-Be) với vết sự kiện thực tế khi hệ thống mới vận hành.","correct":true},{"key":"D","text":"Giai đoạn tiền dự án (Khám phá & Thu thập yêu cầu): Nếu dự án tiến hành nâng cấp hoặc thay thế hệ thống cũ, BA nên chạy Process Discovery để tái lập chính xác quy trình thực tế (As-Is) trước khi thiết kế hệ thống mới, tránh việc “tự động hóa” một quy trình vốn đã bị lỗi thời hoặc bất hợp lý.","correct":true}]},{"id":17,"question":"Mức mô hình hóa BPMN nào được dùng phổ biến nhất trong giai đoạn thu thập và phân tích ban đầu?","type":"single","options":[{"key":"A","text":"Formal (Hình thức)","correct":false},{"key":"B","text":"Executable (Thực thi)","correct":false},{"key":"C","text":"Descriptive (Mô tả)","correct":true},{"key":"D","text":"Analytical (Phân tích)","correct":false}]},{"id":18,"question":"Hãy kéo các Mô tả hoạt động thực tế ở danh sách bên dưới thả vào đúng Loại process mining (Khai phá quy trình) tương ứng. Thẻ “Khám phá danh sách người dùng” là thẻ gây nhiễu, không sử dụng.","type":"drag","pairs":[["Đối sánh giữa dòng vết sự kiện thực tế trong Event Logs với mô hình BPMN chuẩn (To-Be) để chỉ ra các điểm vi phạm quy định, bỏ qua bước duyệt hoặc đi sai luồng.","Conformance Checking (Kiểm tra độ tuân thủ)"],["Dùng dữ liệu Event Logs để gắn thêm các chỉ số thời gian chờ, điểm nghẽn (bottleneck), chi phí và tần suất thực thi lên mô hình BPMN hiện có nhằm tối ưu hóa quy trình.","Process Enhancement (Nâng cao/Tối ưu quy trình)"],["Chỉ từ event logs có thể tự động sinh ra sơ đồ quy trình BPMN","Process Discovery (Khám phá quy trình)"],["Khám phá danh sách người dùng. (Thẻ gây nhiễu — không sử dụng)","Không dùng"]]}];
+const PTYC_LESSON_QUESTIONS = {1: QUESTIONS_PTYC, 2: QUESTIONS_PTYC_B2, 3: QUESTIONS_PTYC_B3};
+let currentCourse = 'history';
+let currentLesson = 1;
+
+let mode = "practice";
+let current = 0;
+let score = 0;
+let streak = 0;
+let bestStreak = 0;
+let correctCount = 0;
+let wrongCount = 0;
+let timer = null;
+let timeLeft = 30;
+let locked = false;
+let soundOn = true;
+let selected = new Set();
+let dragAnswers = {};
+let fillAnswer = "";
+let userAnswers = [];
+let shuffled = [];
+let selectedTime = 30;
+let shuffleQuestions = false;
+let shuffleAnswers = true;
+
+const TIME_PRESETS = [10,15,20,30,45,60,90,120,180,300];
+
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
+
+function getActiveLessons(){
+  return currentCourse==="history" ? LESSON_QUESTIONS : PTYC_LESSON_QUESTIONS;
+}
+function selectCourse(course){
+  currentCourse=course;
+  document.getElementById("courseHistoryTab").classList.toggle("active",course==="history");
+  document.getElementById("coursePtycTab").classList.toggle("active",course==="ptyc");
+  document.getElementById("courseTitle").textContent =
+    course==="history" ? "Lịch sử Đảng Cộng sản Việt Nam" : "Phân tích và yêu cầu";
+  document.getElementById("courseCount").textContent =
+    course==="history"
+      ? "Đã mở Bài 1, Bài 2, Bài 3, Bài 4 và Bài 5 · 199 câu hỏi"
+      : "Đã mở Bài 1, Bài 2 và Bài 3 · 64 câu hỏi";
+  currentLesson=1;
+  renderLessons();
+}
+function renderLessons(){
+  const grid=document.getElementById("lessonGrid");
+  grid.innerHTML="";
+  const active = getActiveLessons();
+  const availableLessons = Object.keys(active).map(Number).sort((a,b)=>a-b);
+  const totalQuestions = availableLessons.reduce((sum,n)=>sum+(active[n]?.length||0),0);
+  const allCard=document.createElement("div");
+  allCard.className="lesson all-lessons";
+  allCard.innerHTML=`<div class="lesson-number">ĐỀ TỔNG HỢP</div>
+    <h3>Tất cả bài trong môn này</h3>
+    <p>${availableLessons.length} bài đã có câu hỏi · ${totalQuestions} câu · Trộn câu hỏi từ các bài trong môn hiện tại</p>`;
+  allCard.onclick=()=>selectAllLessons();
+  grid.appendChild(allCard);
+  const info = currentCourse==="history" ? {
+    1:["Cơ sở hình thành Đảng Cộng sản Việt Nam","42 câu · Trắc nghiệm · Kéo thả · Điền từ"],
+    2:["Đảng lãnh đạo đấu tranh giành chính quyền (1930–1945)","44 câu · Trắc nghiệm · Nhiều đáp án · Đúng/Sai · Kéo thả · Điền từ"],
+    3:["Kháng chiến chống thực dân Pháp (1945–1954)","40 câu · Trắc nghiệm · Nhiều đáp án · Đúng/Sai · Kéo thả"],
+    4:["Kháng chiến chống Mỹ cứu nước (1954–1975)","40 câu · Trắc nghiệm · Nhiều đáp án · Đúng/Sai · Kéo thả · Điền từ"],
+    5:["Đại hội IV, V và xây dựng đất nước sau thống nhất (1975–1986)","33 câu · Trắc nghiệm · Nhiều đáp án · Kéo thả"],
+    6:["Chưa mở","Sẽ bổ sung sau khi học xong bài này."]
+  } : {
+    1:["Cơ sở về Kỹ nghệ yêu cầu và AI trong RE","25 câu · Trắc nghiệm · Nhập Đúng/Sai · Kéo thả"],
+    2:["Phân tích yêu cầu và ứng dụng AI trong RE","21 câu · Trắc nghiệm · Nhiều đáp án · Nhập Đúng/Sai · Kéo thả"],
+    3:["Quản lý yêu cầu, BPMN và khai phá quy trình","18 câu · Trắc nghiệm · Nhiều đáp án · Nhập Đúng/Sai · Kéo thả"],
+    4:["Chưa mở","Sẽ bổ sung sau khi học xong bài này."],
+    5:["Chưa mở","Sẽ bổ sung sau khi học xong bài này."],
+    6:["Chưa mở","Sẽ bổ sung sau khi học xong bài này."],
+    7:["Chưa mở","Sẽ bổ sung sau khi học xong bài này."],
+    8:["Chưa mở","Sẽ bổ sung sau khi học xong bài này."],
+    9:["Chưa mở","Sẽ bổ sung sau khi học xong bài này."]
+  };
+  const max = currentCourse==="history" ? 6 : 9;
+  for(let i=1;i<=max;i++){
+    const available=!!active[i];
+    const div=document.createElement("div");
+    div.className="lesson "+(available?"active":"disabled");
+    div.innerHTML=`<div class="lesson-number">BÀI ${i}</div>
+      <h3>${info[i][0]}</h3>
+      <p>${info[i][1]}</p>`;
+    if(available) div.onclick=()=>selectLesson(i);
+    grid.appendChild(div);
+  }
+}
+function selectLesson(n){
+  const active=getActiveLessons();
+  if(!active[n]) return;
+  currentLesson=n;
+  document.getElementById("setupTitle").textContent=`Thiết lập Bài ${n}`;
+  document.getElementById("setupOverlay").style.display="flex";
+  chooseMode("practice");
+  renderTimeChoices();
+}
+function selectAllLessons(){
+  currentLesson="all";
+  const count=Object.values(getActiveLessons()).reduce((sum,qs)=>sum+qs.length,0);
+  document.getElementById("setupTitle").textContent=`Thiết lập đề tổng hợp · ${count} câu`;
+  document.getElementById("setupOverlay").style.display="flex";
+  chooseMode("practice");
+  renderTimeChoices();
+}
+function lessonLabel(){return currentLesson==="all"?"Tất cả bài":`Bài ${currentLesson}`;}
+renderLessons();
+
+function showIntro(){
+  alert(currentCourse==="history"
+    ? "Web ôn tập Lịch sử Đảng. Hiện đã có Bài 1, Bài 2, Bài 3 và Bài 4."
+    : "Web ôn tập Phân tích và yêu cầu. Hiện đã có Bài 1 và Bài 2."); 
+}
+
+function toggleSound(){
+  soundOn=!soundOn;
+  document.getElementById("soundBtn").textContent=soundOn?"🔊 Âm thanh":"🔇 Tắt âm thanh";
+}
+
+function tone(freq,duration,type="sine"){
+  if(!soundOn) return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    const ctx=new AC(), osc=ctx.createOscillator(), gain=ctx.createGain();
+    osc.type=type; osc.frequency.value=freq;
+    gain.gain.setValueAtTime(.0001,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+.02);
+    gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime+duration+.03);
+  }catch(e){}
+}
+function soundCorrect(){tone(720,.12);setTimeout(()=>tone(980,.14),90)}
+function soundWrong(){tone(230,.22,"sawtooth")}
+function soundTick(){tone(420,.05)}
+function soundFinish(){tone(620,.12);setTimeout(()=>tone(820,.12),120);setTimeout(()=>tone(1100,.2),240)}
+
+function openSetup(preferredMode="practice"){
+  const source=getActiveLessons();
+  const total=currentLesson==="all"?Object.values(source).reduce((sum,qs)=>sum+qs.length,0):((source[currentLesson]||[]).length);
+  document.getElementById("setupTitle").textContent=`Thiết lập ${lessonLabel()}${currentLesson==="all"?` · ${total} câu`:``}`;
+  document.getElementById("setupOverlay").style.display="flex";
+  chooseMode(preferredMode);
+  renderTimeChoices();
+}
+function closeSetup(){document.getElementById("setupOverlay").style.display="none";}
+function chooseMode(v){
+  mode=v;
+  document.getElementById("modePractice").classList.toggle("active",v==="practice");
+  document.getElementById("modeExam").classList.toggle("active",v==="exam");
+}
+function renderTimeChoices(){
+  document.getElementById("timeGrid").innerHTML=TIME_PRESETS.map(t=>`<button class="setting-option time-option ${selectedTime===t?"active":""}" onclick="chooseTime(${t})">${t}s</button>`).join("");
+}
+function chooseTime(t){
+  if(!Number.isFinite(t) || t<5 || t>600)return;
+  selectedTime=Math.round(t);
+  document.getElementById("customTime").value="";
+  renderTimeChoices();
+}
+function toggleSetting(id){
+  if(id==="shuffleQuestions") shuffleQuestions=!shuffleQuestions;
+  if(id==="shuffleAnswers") shuffleAnswers=!shuffleAnswers;
+  document.getElementById(id).classList.toggle("on",id==="shuffleQuestions"?shuffleQuestions:shuffleAnswers);
+}
+function shuffleArray(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function startConfiguredQuiz(){
+  closeSetup();
+  startQuiz(mode);
+}
+function startQuiz(selectedMode){
+  mode=selectedMode; current=0; score=0; streak=0; bestStreak=0;
+  correctCount=0; wrongCount=0; userAnswers=[]; locked=false;
+  const lessonQuestions=getActiveLessons();
+  const sourceQuestions=currentLesson==="all"
+    ? Object.keys(lessonQuestions).sort((a,b)=>Number(a)-Number(b)).flatMap(n=>lessonQuestions[n])
+    : (lessonQuestions[currentLesson] || QUESTIONS);
+  shuffled=shuffleQuestions?shuffleArray(sourceQuestions):[...sourceQuestions];
+  if(shuffleAnswers){
+    shuffled=shuffled.map(q=>({...q,options:q.options&&q.options.length?shuffleArray(q.options):q.options}));
+  }else{
+    shuffled=shuffled.map(q=>({...q,options:q.options?[...q.options]:q.options}));
+  }
+  document.getElementById("home").style.display="none";
+  document.getElementById("result").style.display="none";
+  document.getElementById("quizShell").style.display="block";
+  document.getElementById("modeLabel").textContent=mode==="exam"?"Thi thử":"Luyện tập";
+  document.getElementById("resultTitle").textContent=`Hoàn thành ${lessonLabel()}`;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  clearInterval(timer);
+  locked=false; selected=new Set(); dragAnswers={}; fillAnswer=""; window.tfAnswer={}; window.tfInputAnswer={}; window.fmAnswer=[];
+  const q=shuffled[current];
+  document.getElementById("qCounter").textContent=`Câu ${current+1}/${shuffled.length}`;
+  document.getElementById("score").textContent=score;
+  document.getElementById("streak").textContent=streak;
+  document.getElementById("progressFill").style.width=`${((current+1)/shuffled.length)*100}%`;
+
+  const card=document.getElementById("questionCard");
+  let typeText=q.type==="single"?"Chọn một đáp án":q.type==="multi"?"Chọn nhiều đáp án":q.type==="drag"?"Kéo thả":(q.type==="tf"||q.type==="tfinput")?(q.type==="tfinput"?"Nhập Đúng / Sai":"Đúng / Sai"):q.type==="fillmulti"?"Điền từ":"Điền từ";
+
+  let html=`<span class="q-type">${typeText}</span>
+    <div class="question">${esc(q.question)}</div>`;
+
+  if(q.type==="drag"){
+    html+=renderDrag(q);
+  }else if(q.type==="fillmulti"){
+    html+=renderFillMulti(q);
+  }else if(q.type==="tf"){
+    html+=renderTF(q);
+  }else if(q.type==="tfinput"){
+    html+=renderTFInput(q);
+  }else if(q.type==="fill"){
+    html+=renderFill(q);
+  }else{
+    const need=q.options.filter(o=>o.correct).length;
+    if(need>1) html+=`<div class="helper">Chọn đúng ${need} đáp án rồi bấm “Kiểm tra”.</div>`;
+    html+=`<div class="options">`;
+    q.options.forEach(o=>{
+      html+=`<button class="option" id="opt-${o.key}" onclick="selectOption('${o.key}')">
+        <span class="letter">${o.key}</span>${esc(o.text)}
+      </button>`;
+    });
+    html+=`</div>`;
+  }
+
+  html+=`<div class="feedback" id="feedback"></div>
+    <div class="actions">
+      <div class="action-left">
+        <div class="timer" id="timer">⏱ <span>${timeLeft}</span>s</div>
+      </div>
+      <div>
+        ${q.type==="single" && q.options.filter(o=>o.correct).length===1
+          ? `<span style="color:#7b86a0;font-size:13px">Chọn đáp án để tự chuyển câu</span>`
+          : `<button class="check-btn" id="checkBtn" onclick="checkCurrent()" disabled>Kiểm tra</button>`}
+      </div>
+    </div>`;
+  card.innerHTML=html;
+
+  if(q.type==="drag") setupDrag();
+  startTimer();
+}
+
+function renderDrag(q){
+  // Đúng theo dạng bảng trong tài liệu: người học lấy từng đáp án ở ngân hàng
+  // rồi kéo vào đúng CỘT/nhóm tương ứng. Mỗi cột có thể nhận nhiều đáp án.
+  const categories=[];
+  q.pairs.forEach(pair=>{
+    if(q.blankDrag){
+      if(/^\(\d+\)$/.test(String(pair[1])) && !categories.includes(pair[1])) categories.push(pair[1]);
+    }else{
+      if(!categories.includes(pair[1])) categories.push(pair[1]);
+    }
+  });
+
+  const shuffledItems=[...q.pairs]
+    .map((pair, originalIndex)=>({pair, originalIndex}))
+    .sort(()=>Math.random()-.5);
+
+  const items=shuffledItems.map(({pair, originalIndex})=>`
+    <div class="drag-item"
+         draggable="true"
+         data-id="${originalIndex}"
+         data-text="${esc(pair[0])}">
+      ${esc(pair[0])}
+    </div>`).join("");
+
+  const zones=categories.map((category, i)=>`
+    <div class="dropzone drag-column" data-category="${esc(category)}">
+      <h4>${i+1}) ${esc(category)}</h4>
+      <div class="drop-target column-target" data-category="${esc(category)}">
+        <span class="drop-placeholder">Kéo đáp án vào cột này</span>
+      </div>
+    </div>`).join("");
+
+  return `
+    <div class="helper">Lấy đáp án ở phần bên dưới và kéo vào đúng cột tương ứng.</div>
+    <div class="drag-grid">${zones}</div>
+    <div class="drag-bank">
+      <div class="drag-bank-title">Đáp án để kéo</div>
+      <div class="drag-items" id="dragItems">${items}</div>
+    </div>`;
+}
+
+function bindDragItem(el){
+  el.addEventListener("dragstart",e=>{
+    if(locked){ e.preventDefault(); return; }
+    e.dataTransfer.effectAllowed="move";
+    e.dataTransfer.setData("text/plain", el.dataset.id);
+    e.dataTransfer.setData("answerText", el.dataset.text || el.textContent.trim());
+    el.classList.add("dragging");
+  });
+  el.addEventListener("dragend",()=>el.classList.remove("dragging"));
+}
+
+function setupDrag(){
+  document.querySelectorAll(".drag-item").forEach(bindDragItem);
+
+  document.querySelectorAll(".drop-target").forEach(zone=>{
+    zone.addEventListener("dragover",e=>{
+      e.preventDefault();
+      if(locked)return;
+      e.dataTransfer.dropEffect="move";
+      zone.classList.add("drag-over");
+    });
+    zone.addEventListener("dragleave",()=>zone.classList.remove("drag-over"));
+    zone.addEventListener("drop",e=>{
+      e.preventDefault();
+      zone.classList.remove("drag-over");
+      if(locked)return;
+
+      const id=e.dataTransfer.getData("text/plain");
+      const answerText=e.dataTransfer.getData("answerText");
+      if(id==="" || answerText==="")return;
+
+      // Tìm đáp án đang được kéo (có thể đang ở ngân hàng hoặc cột khác).
+      const source=document.querySelector(`.drag-item[data-id="${CSS.escape(id)}"]`);
+      if(!source)return;
+
+      // Không cho một đáp án xuất hiện đồng thời ở nhiều cột.
+      document.querySelectorAll(`.drop-target .drag-item[data-id="${CSS.escape(id)}"]`).forEach(el=>el.remove());
+
+      source.remove();
+
+      // Tạo lại đáp án ngay trong cột đích.
+      const placed=document.createElement("div");
+      placed.className="drag-item placed-answer";
+      placed.draggable=true;
+      placed.dataset.id=id;
+      placed.dataset.text=answerText;
+      placed.textContent=answerText;
+      bindDragItem(placed);
+
+      const placeholder=zone.querySelector(".drop-placeholder");
+      if(placeholder) placeholder.remove();
+      zone.appendChild(placed);
+      zone.classList.add("filled");
+      updateCheck();
+    });
+  });
+}
+
+function clearDropTarget(zone, returnToBank=true){
+  const placed=[...zone.querySelectorAll(".drag-item")];
+  placed.forEach(el=>{
+    const id=el.dataset.id, text=el.dataset.text;
+    el.remove();
+    if(returnToBank && id && text)addDragItemBack(id,text);
+  });
+  zone.classList.remove("filled");
+  if(!zone.querySelector(".drop-placeholder")){
+    zone.innerHTML=`<span class="drop-placeholder">Kéo đáp án vào cột này</span>`;
+  }
+}
+
+function addDragItemBack(id,text){
+  const bank=document.getElementById("dragItems");
+  if(!bank || !id || !text)return;
+  if(bank.querySelector(`.drag-item[data-id="${CSS.escape(id)}"]`))return;
+
+  const el=document.createElement("div");
+  el.className="drag-item";
+  el.draggable=true;
+  el.dataset.id=id;
+  el.dataset.text=text;
+  el.textContent=text;
+  bindDragItem(el);
+  bank.appendChild(el);
+}
+
+function normalizeTF(v){
+  const s=String(v||"").trim().toLowerCase();
+  if(s==="đ" || s==="dung" || s==="đúng") return "đúng";
+  if(s==="s" || s==="sai") return "sai";
+  return s;
+}
+function renderTFInput(q){
+  return `<div class="helper">Nhập <b>Đúng</b> hoặc <b>Sai</b> vào ô tương ứng cho từng nhận định.</div>
+    <div class="tf-input-list">${q.statements.map((st,i)=>`
+      <div class="tf-input-row">
+        <div class="tf-input-number">${i+1}.</div>
+        <div class="tf-input-text">${esc(st.text)}</div>
+        <input class="tf-answer-input" id="tf-input-${i}" type="text" autocomplete="off"
+          placeholder="Nhập Đúng hoặc Sai"
+          oninput="inputTF(${i},this.value)">
+      </div>`).join("")}</div>`;
+}
+function inputTF(i,v){
+  if(locked)return;
+  if(!window.tfInputAnswer) window.tfInputAnswer={};
+  window.tfInputAnswer[i]=v;
+  updateCheck();
+}
+function renderTF(q){
+  return `<div class="helper">Chọn Đúng hoặc Sai cho từng nhận định.</div>
+    <div class="tf-list">${q.statements.map((st,i)=>`
+      <div class="tf-row" data-index="${i}">
+        <div class="tf-index">${i+1}</div>
+        <div class="tf-text">${esc(st.text)}</div>
+        <div class="tf-actions">
+          <button class="tf-btn" data-val="Đúng" onclick="chooseTF(${i},'Đúng')">Đúng</button>
+          <button class="tf-btn" data-val="Sai" onclick="chooseTF(${i},'Sai')">Sai</button>
+        </div>
+      </div>`).join('')}</div>`;
+}
+function chooseTF(i,v){
+  if(locked)return;
+  if(!window.tfAnswer) window.tfAnswer={};
+  window.tfAnswer[i]=v;
+  const row=document.querySelector(`.tf-row[data-index="${i}"]`);
+  if(row){
+    row.classList.add('answered');
+    row.querySelectorAll('.tf-btn').forEach(b=>b.classList.toggle('selected',b.dataset.val===v));
+  }
+  updateCheck();
+}
+function renderFillMulti(q){
+  const blanks=q.answers.map((a,i)=>`<button class="blank fm-blank" data-index="${i}" onclick="clearFillMulti(${i})">(${i+1}) Chưa chọn</button>`).join('');
+  return `<div class="helper">Chọn từng cụm từ để điền vào các chỗ trống theo thứ tự.</div>
+    <div class="fillmulti-prompt">${esc(q.prompt)}</div>
+    <div class="fm-blanks">${blanks}</div>
+    <div class="wordbank">${q.choices.map((w,i)=>`<button class="word" data-word-index="${i}" onclick="chooseFillMulti(${i})">${esc(w)}</button>`).join('')}</div>`;
+}
+function chooseFillMulti(i){
+  if(locked)return;
+  if(!window.fmAnswer) window.fmAnswer=[];
+  const word=shuffled[current].choices[i];
+  let idx=window.fmAnswer.findIndex(v=>!v);
+  if(idx<0) idx=window.fmAnswer.length;
+  if(idx>=shuffled[current].answers.length)return;
+  window.fmAnswer[idx]=word;
+  document.querySelectorAll('.fm-blank').forEach((b,j)=>{b.textContent=window.fmAnswer[j] ? `(${j+1}) ${window.fmAnswer[j]}` : `(${j+1}) Chưa chọn`;});
+  updateCheck();
+}
+function clearFillMulti(i){
+  if(locked)return;
+  if(!window.fmAnswer)return;
+  window.fmAnswer[i]='';
+  document.querySelectorAll('.fm-blank').forEach((b,j)=>{b.textContent=window.fmAnswer[j] ? `(${j+1}) ${window.fmAnswer[j]}` : `(${j+1}) Chưa chọn`;});
+  updateCheck();
+}
+function renderFill(q){
+  const words=q.choices || (q.id===41
+    ? ["đế quốc Mỹ","chủ nghĩa tư bản","thực dân Pháp","chủ nghĩa đế quốc","đế quốc chủ nghĩa Pháp"]
+    : ["nông dân","tư sản","công nhân","trí thức","Vô sản"]);
+
+  return `<div class="helper">Chọn một đáp án để điền vào chỗ trống.</div>
+    <div class="fillbox"><span>Đáp án:</span><div class="blank" id="blank">Chưa chọn</div></div>
+    <div class="wordbank">${words.map(w=>`<button class="word" onclick="chooseFill('${esc(w)}')">${esc(w)}</button>`).join("")}</div>`;
+}
+
+function chooseFill(v){
+  if(locked)return;
+  fillAnswer=v;
+  document.getElementById("blank").textContent=v;
+  updateCheck();
+}
+
+function selectOption(key){
+  if(locked)return;
+  const q=shuffled[current];
+  const multi=q.options.filter(o=>o.correct).length>1;
+  if(multi){
+    if(selected.has(key)) selected.delete(key); else selected.add(key);
+    q.options.forEach(o=>{
+      const el=document.getElementById("opt-"+o.key);
+      if(el) el.classList.toggle("selected",selected.has(o.key));
+    });
+    updateCheck();
+    const need=q.options.filter(o=>o.correct).length;
+    if(selected.size===need) setTimeout(()=>checkCurrent(),260);
+  }else{
+    selected=new Set([key]);
+    q.options.forEach(o=>{
+      const el=document.getElementById("opt-"+o.key);
+      if(el) el.classList.remove("selected");
+    });
+    document.getElementById("opt-"+key).classList.add("selected");
+    setTimeout(()=>checkCurrent(),260);
+  }
+}
+
+function updateCheck(){
+  const btn=document.getElementById("checkBtn");
+  if(!btn)return;
+  const q=shuffled[current];
+  let ready=false;
+  if(q.type==="multi") ready=selected.size>0;
+  if(q.type==="drag"){
+    const allPlaced=document.querySelectorAll(".drop-target .placed-answer").length===q.pairs.length;
+    ready=allPlaced;
+  }
+  if(q.type==="fill") ready=fillAnswer!=="";
+  if(q.type==="fillmulti") ready=(window.fmAnswer||[]).length===q.answers.length && q.answers.every((_,i)=>String(window.fmAnswer[i]||'').trim()!=="");
+  if(q.type==="tf") ready=Object.keys(window.tfAnswer||{}).length===q.statements.length;
+  if(q.type==="tfinput") ready=q.statements.every((_,i)=>String((window.tfInputAnswer||{})[i]||"").trim()!=="");
+  btn.disabled=!ready;
+}
+
+function startTimer(){
+  timeLeft=selectedTime;
+  const el=document.getElementById("timer");
+  el.innerHTML=`⏱ <span>${timeLeft}</span>s`;
+  el.classList.remove("danger");
+  timer=setInterval(()=>{
+    if(locked)return;
+    timeLeft--;
+    const t=document.getElementById("timer");
+    if(!t)return;
+    t.querySelector("span").textContent=timeLeft;
+    if(timeLeft<=5)t.classList.add("danger");
+    if(timeLeft<=5 && timeLeft>0)soundTick();
+    if(timeLeft<=0){
+      clearInterval(timer); soundWrong(); handleResult(false,true);
+    }
+  },1000);
+}
+
+function getCorrectKeys(q){
+  return q.options.filter(o=>o.correct).map(o=>o.key);
+}
+
+function checkCurrent(){
+  if(locked)return;
+  const q=shuffled[current];
+  let isCorrect=false;
+
+  if(q.type==="single" || q.type==="multi"){
+    const chosen=[...selected].sort();
+    const correct=getCorrectKeys(q).sort();
+    isCorrect=chosen.length===correct.length && chosen.every((v,i)=>v===correct[i]);
+  }else if(q.type==="fill"){
+    isCorrect = fillAnswer.trim()===String(q.answerText).trim();
+  }else if(q.type==="fillmulti"){
+    isCorrect = (window.fmAnswer||[]).length===q.answers.length && q.answers.every((a,i)=>String(window.fmAnswer[i]||'').trim()===String(a).trim());
+  }else if(q.type==="tf"){
+    isCorrect = q.statements.every((st,i)=>window.tfAnswer[i]===st.answer);
+  }else if(q.type==="tfinput"){
+    isCorrect = q.statements.every((st,i)=>normalizeTF(window.tfInputAnswer?.[i])===normalizeTF(st.answer));
+  }else if(q.type==="drag"){
+    isCorrect=true;
+    const categoryOfPair=q.pairs.map(pair=>pair[1]);
+    document.querySelectorAll(".drop-target").forEach(zone=>{
+      const category=zone.dataset.category;
+      zone.querySelectorAll(".placed-answer").forEach(item=>{
+        const id=Number(item.dataset.id);
+        if(categoryOfPair[id]!==category) isCorrect=false;
+      });
+    });
+    if(document.querySelectorAll(".drop-target .placed-answer").length!==q.pairs.length) isCorrect=false;
+  }
+
+  handleResult(isCorrect,false);
+}
+
+function handleResult(isCorrect,timeout){
+  locked=true; clearInterval(timer);
+  const q=shuffled[current];
+  userAnswers[current]={question:q,user:isCorrect?"Đúng":"Sai"};
+
+  if(isCorrect){
+    correctCount++; streak++; bestStreak=Math.max(bestStreak,streak);
+    score += 100 + Math.max(0,streak-1)*10 + Math.max(0,timeLeft)*2;
+    soundCorrect();
+    showFeedback("✓ Chính xác!","ok");
+    if(streak>=2) showStreak();
+  }else{
+    wrongCount++; streak=0;
+    soundWrong();
+    showFeedback(timeout?"⏰ Hết giờ!":"✗ Chưa đúng!","bad");
+  }
+  document.getElementById("score").textContent=score;
+  document.getElementById("streak").textContent=streak;
+
+  // Tô màu đáp án đúng/sai cho câu trắc nghiệm.
+  if(q.type==="single" || q.type==="multi"){
+    const correct=getCorrectKeys(q);
+    q.options.forEach(o=>{
+      const el=document.getElementById("opt-"+o.key);
+      if(!el)return;
+      el.classList.add("locked");
+      if(o.correct)el.classList.add("correct");
+      if(selected.has(o.key) && !o.correct)el.classList.add("wrong");
+    });
+  }
+
+  setTimeout(nextQuestion,900);
+}
+
+function showFeedback(text,cls){
+  const f=document.getElementById("feedback");
+  if(f){f.textContent=text;f.className="feedback "+cls;}
+}
+function showStreak(){
+  const p=document.getElementById("streakPop");
+  p.textContent=`🔥 ${streak} câu đúng liên tiếp!`;
+  p.style.display="block";
+  setTimeout(()=>p.style.display="none",850);
+}
+
+function nextQuestion(){
+  if(current<shuffled.length-1){
+    current++; renderQuestion();
+  }else finishQuiz();
+}
+
+function finishQuiz(){
+  clearInterval(timer); soundFinish();
+  document.getElementById("quizShell").style.display="none";
+  document.getElementById("result").style.display="block";
+  document.getElementById("finalScore").textContent=score;
+  document.getElementById("correctCount").textContent=correctCount;
+  document.getElementById("wrongCount").textContent=wrongCount;
+  document.getElementById("bestStreak").textContent=bestStreak;
+  const percent=Math.round(correctCount/shuffled.length*100);
+  document.getElementById("resultText").textContent=`Bạn đúng ${correctCount}/${shuffled.length} câu (${percent}%).`;
+}
+
+function showReview(){
+  const r=document.getElementById("review");
+  r.style.display="block";
+  r.innerHTML="<h3>Đáp án</h3>";
+  shuffled.forEach((q,i)=>{
+    let ans="";
+    if(q.type==="single"||q.type==="multi") ans=q.options.filter(o=>o.correct).map(o=>o.key+". "+o.text).join("<br>");
+    else if(q.type==="fill") ans=String(q.answerText);
+    else if(q.type==="fillmulti") ans=q.answers.map((a,i)=>`(${i+1}) ${a}`).join("<br>");
+    else if(q.type==="tf") ans=q.statements.map((st,i)=>`${i+1}. ${st.answer}`).join("<br>");
+    else ans=q.pairs.map(p=>p[0]+" → "+p[1]).join("<br>");
+    r.innerHTML+=`<div class="review-item"><div class="q">Câu ${q.id}. ${esc(q.question)}</div><div class="a right"><b>Đáp án:</b> ${ans}</div></div>`;
+  });
+}
+
+function goHome(){
+  clearInterval(timer);
+  document.getElementById("setupOverlay").style.display="none";
+  document.getElementById("result").style.display="none";
+  document.getElementById("quizShell").style.display="none";
+  document.getElementById("home").style.display="block";
+  window.scrollTo(0,0);
+}
+function goHomeFromQuiz(){goHome();}
+</script>
+</body>
+</html>
